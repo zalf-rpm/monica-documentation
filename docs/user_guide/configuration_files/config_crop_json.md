@@ -884,35 +884,32 @@ Example:
 
 Automatically applies irrigation when the plant-available soil water falls to or below a configured threshold.
 
-Irrigation can be restricted by:
+The trigger applies water only while a crop is growing and its temperature sum is within the inclusive range `HeatSumIrrigationStart` to `HeatSumIrrigationEnd`. The workstep checks the trigger within the configured date range. With `irrigateWhenCrop: true`, it also checks for a growing crop and applies any configured stage limits.
 
-- crop presence
-- crop developmental stage
-- a start and/or stop date
-- the crop-specific irrigation temperature sum window
+When `irrigateWhenCrop` is `false`, set `endDate` so the workstep can finish. Without an end date, MONICA warns that the crop rotation can stop after its first cycle.
 
 When irrigation water is applied successfully, the workstep fires the `AutomaticIrrigation` event.
 
-| Parameter name     | Type        | Unit | Default | Required? | Example                       | Description                                                                                                                              |
-|--------------------|-------------|------|---------|-----------|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| **`type`**         | String      |      |         | Yes       | `"type": "AutomaticIrrigation"` | Workstep type                                                                                                                          |
-| **`date`**         | String      | ISO date | unset | No        | `"date": "0000-06-15"` | Fixed execution date. When supplied, the workstep is dated and its automatic conditions are not used for scheduling.                                         |
-| **`irrigateCrop`** | Boolean     |      | `false` | No        | `"irrigateCrop": true`        | If `true`, irrigation is evaluated only while a crop is growing. Supplying `startStage` or `endStage` automatically enables this option. |
-| **`startStage`**   | Integer     |      | unset   | No        | `"startStage": 4`             | First developmental stage during which automatic irrigation is active                                                                    |
-| **`endStage`**     | Integer     |      | unset   | No        | `"endStage": 4`               | Last developmental stage during which automatic irrigation is active. The stage is included in the active range.                         |
-| **`parameters`**   | JSON object |      |         | Yes       | (See table below)             | Configures the soil moisture threshold, irrigation amount, date range, evaluation depth, and irrigation water composition                |
+| Parameter name         | Type        | Unit     | Default | Required? | Example                         | Description                                                                                                                                                              |
+|------------------------|-------------|----------|---------|-----------|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`type`**             | String      |          |         | Yes       | `"type": "AutomaticIrrigation"` | Workstep type                                                                                                                                                            |
+| **`date`**             | String      | ISO date | unset   | No        | `"date": "0000-06-15"`          | Fixed execution date. When supplied, the workstep is dated and its automatic conditions are not used for scheduling.                                                     |
+| **`irrigateWhenCrop`** | Boolean     |          | `false` | No        | `"irrigateWhenCrop": true`      | Requires a growing crop before checking the trigger. Specifying `startStage` or `endStage` automatically sets `irrigateWhenCrop` to `true`. Also accepts `irrigateCrop`. |
+| **`startStage`**       | Integer     |          | unset   | No        | `"startStage": 4`               | First developmental stage during which automatic irrigation is active. Stage numbers starts at 1.                                                                                                 |
+| **`endStage`**         | Integer     |          | unset   | No        | `"endStage": 6`                 | Last developmental stage during which automatic irrigation is active. The stage is included in the active range.                                                                                                  |
+| **`parameters`**       | JSON object |          |         | Yes       | (See table below)               | Configures the soil moisture threshold, irrigation amount, date range, evaluation depth, and irrigation water composition                                                |
 
 #### `parameters` object
 
-| Parameter name                 | Type        | Unit     | Default | Required? | Example                                | Description                                                                                                                        |
-|--------------------------------|-------------|----------|---------|-----------|----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **`startDate`**                  | String      | ISO date |         | No          | `"startDate": "0000-09-23"`            | First date on which automatic irrigation may be applied. Absolute and relative dates are supported.                                |
-| **`stopDate`**                   | String      | ISO date |         | No          | `"stopDate": "0001-08-25"`             | Last date on which automatic irrigation may be applied. The specified date is included. Absolute and relative dates are supported. |
-| **`amount`**                     | Number      | mm       | unset   | Alternative | `"amount": [17, "mm"]`                 | Fixed amount of irrigation water to apply when the threshold is reached                                                            |
-| **`set_to_%nFC`**                | Number      | % nFC    | unset   | Alternative | `"set_to_%nFC": [100, "%"]`            | Calculates and applies the water needed to restore plant-available soil water to the specified percentage of nFC                   |
-| **`trigger_if_nFC_below_%`**   | Number      | % nFC    | unset   | Yes       | `"trigger_if_nFC_below_%": [90, "%"]`  | Triggers irrigation when plant-available soil water is at or below the specified percentage of usable field capacity (nFC)         |
-| **`calc_nFC_until_depth_m`**     | Number      | m        | `0.3`   | No          | `"calc_nFC_until_depth_m": [0.3, "m"]` | Soil depth over which plant-available water is evaluated and, for `set_to_%nFC`, restored                                          |
-| **`irrigationParameters`**       | JSON object |          |         | No          | See below                              | Configures the composition of the irrigation water                                                                                 |
+| Parameter name               | Type        | Unit     | Default | Required?   | Example                                | Description                                                                                                                                                                                                                         |
+|------------------------------|-------------|----------|---------|-------------|----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`startDate`**              | String      | ISO date |         | No          | `"startDate": "0000-09-23"`            | First date on which automatic irrigation may be applied. Absolute and relative dates are supported.                                                                                                                                 |
+| **`endDate`**                | String      | ISO date |         | Conditional | `"endDate": "0001-08-25"`              | Last date on which automatic irrigation may be applied. The specified date is included. Absolute and relative dates are supported. Required for the workstep to finish when `irrigateWhenCrop` is `false`. Also accepts `stopDate`. |
+| **`amount`**                 | Number      | mm       | unset   | Alternative | `"amount": [17, "mm"]`                 | Fixed amount of irrigation water to apply when the threshold is reached                                                                                                                                                             |
+| **`set_to_%nFC`**            | Number      | % nFC    | unset   | Alternative | `"set_to_%nFC": [100, "%"]`            | Calculates and applies the water needed to restore plant-available soil water to the specified percentage of nFC                                                                                                                    |
+| **`trigger_if_nFC_below_%`** | Number      | % nFC    | unset   | Yes         | `"trigger_if_nFC_below_%": [90, "%"]`  | Triggers irrigation when plant-available soil water is at or below the specified percentage of usable field capacity (nFC)                                                                                                          |
+| **`calc_nFC_until_depth_m`** | Number      | m        | `0.3`   | No          | `"calc_nFC_until_depth_m": [0.3, "m"]` | Soil depth over which plant-available water is evaluated and, for `set_to_%nFC`, restored                                                                                                                                           |
+| **`irrigationParameters`**   | JSON object |          |         | No          | See below                              | Configures the composition of the irrigation water                                                                                                                                                                                  |
 
 #### `irrigationParameters` object
 
@@ -925,12 +922,12 @@ Example:
 ```json
 {
   "type": "AutomaticIrrigation",
-  "irrigateCrop": true,
+  "irrigateWhenCrop": true,
   "startStage": 4,
   "endStage": 6,
   "parameters": {
     "startDate": "0000-09-23",
-    "stopDate": "0001-08-25",
+    "endDate": "0001-08-25",
     "amount": [17, "mm"],
     "trigger_if_nFC_below_%": [90, "%"],
     "calc_nFC_until_depth_m": [0.3, "m"],
