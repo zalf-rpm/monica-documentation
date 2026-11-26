@@ -359,15 +359,15 @@ The general forms are:
 ```
 
 ```json
-["OutputName", [FIRST_LAYER, LAST LAYER]]
+["OutputName", [FIRST_LAYER, LAST_LAYER]]
 ```
 
 ```json
-["OutputName", [FIRST_LAYER, LAST LAYER, "LAYER_OPERATION"]]
+["OutputName", [FIRST_LAYER, LAST_LAYER, "LAYER_OPERATION"]]
 ```
 
 ```json
-["OutputName", [FIRST_LAYER, LAST LAYER, "LAYER_OPERATION"], "TIME_OPERATION"]
+["OutputName", [FIRST_LAYER, LAST_LAYER, "LAYER_OPERATION"], "TIME_OPERATION"]
 ```
 
 and, for organ-specific outputs:
@@ -1091,13 +1091,13 @@ Automatic irrigation is enabled with `UseAutomaticIrrigation`. Its default is `f
 
 When `amount` is greater than zero, MONICA applies that fixed amount and ignores `set_to_%nFC`. Otherwise, `set_to_%nFC` can refill the affected layers to the requested percentage of plant-available water capacity. The same depth, `calc_nFC_until_depth_m`, is used both to calculate the trigger and, in refill mode, to select the layers to refill.
 
-Irrigation is possible only while a crop is growing and its current temperature sum lies within the inclusive range `HeatSumIrrigationStart` to `HeatSumIrrigationEnd`. These two parameters are defined in the active crop's cultivar configuration. If supplied, `startDate` and `stopDate` additionally restrict irrigation to an inclusive calendar-date range.
+Irrigation is possible only while a crop is growing and its current temperature sum lies within the inclusive range `HeatSumIrrigationStart` to `HeatSumIrrigationEnd`. These two parameters are defined in the active crop's cultivar configuration. If supplied, `startDate` and `endDate` additionally restrict irrigation to an inclusive calendar-date range.
 
 | Key                          | Default  | Unit         | Description                                                                                                          |
 |------------------------------|----------|--------------|----------------------------------------------------------------------------------------------------------------------|
 | **`UseAutomaticIrrigation`** | `false`  |              | Enables or disables automatic irrigation                                                                             |
 | **`startDate`**              | unset    | ISO date     | First irrigation date. Absolute dates only.                                                                          |
-| **`stopDate`**               | unset    | ISO date     | Last irrigation date. Absolute dates only.                                                                           |
+| **`endDate`**                | unset    | ISO date     | Last irrigation date. Absolute dates only. Also accepts `stopDate`.                                                  |
 | **`amount`**                 | unset    | mm           | Fixed irrigation amount. When greater than zero, `set_to_%nFC` is ignored.                                           |
 | **`set_to_%nFC`**            | unset    | % nFC        | Refill target used when no positive fixed `amount` is configured.                                                    |
 | **`threshold`**              | unset    | fraction nFC | Legacy trigger. Prefer `trigger_if_nFC_below_%`.                                                                     |
@@ -1115,7 +1115,7 @@ When `amount` is greater than zero, MONICA applies that fixed amount whenever th
   "UseAutomaticIrrigation": true,
   "AutoIrrigationParams": {
     "startDate": "2024-05-01",
-    "stopDate": "2024-08-31",
+    "endDate": "2024-08-31",
     "amount": [17, "mm"],
     "trigger_if_nFC_below_%": [50, "%"],
     "calc_nFC_until_depth_m": [0.3, "m"]
