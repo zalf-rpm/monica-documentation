@@ -272,5 +272,5 @@ same in MONICA 3 and 4.
 | `NFert` | kgN ha-1 | mineral N fertilisation |
 | `N2O`, `NH3`, `Denit` | kgN ha-1 | N2O, NH3 volatilisation, denitrification |
 | `NEP`, `NEE`, `Rh` | kgC ha-1 | net ecosystem production and exchange, heterotrophic respiration |
-| `Tmin`, `Tavg`, `Tmax`, `Precip`, `Globrad`, `Wind`, `Relhumid`, `Sunhours` | | today's weather |
+| `Tmin`, `Tavg`, `Tmax` / `Precip` / `Globrad` / `Wind` / `Relhumid` / `Sunhours` | °C / mm / MJ m-2 / m s-1 / % / h | today's weather |
 | `AtmCO2` | ppm | atmospheric CO2 |
