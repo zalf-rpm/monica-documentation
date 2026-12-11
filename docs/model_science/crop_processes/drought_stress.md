@@ -17,9 +17,14 @@ $$A_{gm} = A_g \cdot \zeta_w \,\,\,\,\,\,\,\,\,\,\,\,  \zeta_w < \bar{\zeta}_w$$
 $A_{gm}$ Amount of assimilates $[kg \, CO_2 \, ha^{-1} \, d^{-1}]$<br>
 $A_g$ Gross CO<sub>2</sub> assimilation	$[kg \, CO_2 \, ha^{-1} \, d^{-1}]$<br>
 $\zeta_w$ Reduction factor drought stress<br>
-$\bar{\zeta}_w$	Crop- and stage-specific threshold for drought stress<br>
+$\bar{\zeta}_w$	Crop- and stage-specific threshold for drought stress (`drought_stress_threshold`, MONICA 3: `DroughtStressThreshold`)<br>
 
-Some crops react very sensitively to drought stress during bloom. Within a defined sensitive phase, drought reduces the fertility of the ovules.
+The assimilates are also multiplied by the field condition modifier (`field_condition_modifier`), the frost and the oxygen stress factors. With `use_water_deficit_response` off (simulation parameters; MONICA 3: `WaterDeficitResponseOn`) drought doesn't reduce growth.
+
+!!! info "Changed in MONICA 4 and 3.7"
+    How the transpiration deficit arises in the soil layers changed: see [Transpiration](transpiration.md).
+
+Some crops react very sensitively to drought stress during bloom. Within a defined sensitive phase, drought reduces the fertility of the ovules (`drought_impact_on_fertility_factor`).
 
 ---
 

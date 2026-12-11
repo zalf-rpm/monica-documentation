@@ -4,11 +4,25 @@
 
 # MONICA: The Model for Nitrogen and Carbon Dynamics in Agro-Ecosystems
 
+!!! info "MONICA 4 - and the documentation of MONICA 3"
+    This is the documentation of **MONICA 4**, the next major version of MONICA,
+    with a new input format (*format 2*: one file per simulation, clear names,
+    values with units), new ways to specify outputs, and exchangeable process
+    modules. MONICA 4 is a re-implementation of MONICA in the
+    [Odin](https://odin-lang.org) programming language; for the same input it
+    gives the same results as MONICA 3, and it still reads MONICA 3's input
+    files. See [What's new in MONICA 4](user_guide/whats_new.md).
+
+    **Using MONICA 3** (the C++ versions up to 3.7.x, with `sim.json`,
+    `crop.json` and `site.json`)? Its documentation stays available:
+    **[MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/)**
+    (also in the version selector at the top of each page).
+
 ## Introduction
 
 This site is the official documentation of the MONICA model.
 
-MONICA is a **dynamic, process-based simulation model** which describes transport and bio-chemical turn-over of carbon, nitrogen and water in agro-ecosystems. On **daily time steps** the most important processes in soil and plant are modelled mechanistically. They are linked in such way that feed-back relations of the single processes are reproduced as close to nature as possible. MONICA works **one-dimensional** and represents a space of 1 m<sup>2</sup> surface area and 2 m depth.
+MONICA is a **dynamic, process-based simulation model** which describes transport and bio-chemical turn-over of carbon, nitrogen and water in agro-ecosystems. On **daily time steps** the most important processes in soil and plant are modelled mechanistically. They are linked in such way that feed-back relations of the single processes are reproduced as close to nature as possible. MONICA works **one-dimensional** and represents a space of 1 m<sup>2</sup> surface area and, by default, 2 m depth (20 soil layers of 10 cm; both can be configured).
 
 The acronym MONICA is derived from “**MO**del of **NI**trogen and **C**arbon dynamics in **A**gro-ecosystems”.
 
@@ -34,7 +48,7 @@ If oxygen is deficient, nitrate can be transformed into atmospheric nitrogen (de
 
 The crop’s biomass increases according to the daily radiation and temperature. A target and a critical nitrogen concentration are calculated for the plant tissue. The first serves the calculation of nitrogen uptake from the soil, while the second is used to determine nitrogen deficiency. In the latter case, similar to drought stress, the crop’s daily growth increment will be reduced. In daily time steps the root grows into depth. The calculated root biomass is distributed to the discrete soil layers accordingly. The calculation of water and nitrogen uptake by the plant considers this distribution and consumes from the respective soil layers. 
 
-At harvest, crop residues remain. They are decomposed and contribute to soil organic matter pools, nitrogen mineralisation, and CO<sub>2</sub> release. Every organic material has its own properties which determine its decay. That way a lettuce leaf will be mineralised much faster than wheat straw. Currently, MONICA is able to simulate eight different crops.
+At harvest, crop residues remain. They are decomposed and contribute to soil organic matter pools, nitrogen mineralisation, and CO<sub>2</sub> release. Every organic material has its own properties which determine its decay. That way a lettuce leaf will be mineralised much faster than wheat straw. The parameter collection [monica-parameters](https://github.com/zalf-rpm/monica-parameters) currently contains parameters for about 25 crop species with more than 50 cultivars - cereals, maize, potato, sugar beet, rape, legumes, grassland and cover crops among them.
 
 ---
 
@@ -71,9 +85,11 @@ MONICA has been applied so far in a range of research projects:
 
 ## Technical details
 
-MONICA was programmed in C++. This makes it easier to connect with other programs that work together with MONICA and ensures high performance. Simulations covering long periods of time can therefore be run in seconds.
+MONICA 3 was programmed in C++. MONICA 4 is a re-implementation in [Odin](https://odin-lang.org), a compiled systems programming language: the programs are single executables without further dependencies, run on Windows and Linux; simulations covering long periods of time run in seconds. With the same input, MONICA 4 gives the same results as MONICA 3; this is checked automatically for every change.
 
 MONICA’s construction is modular. A central control module manages crop management actions (sowing, fertilisation, irrigation, tillage, and harvest). These actions are sorted and assigned to the respective topical modules. The control module is also responsible for providing and outputting results. The topical modules calculate soil temperature, soil water dynamics, soil matter transport, soil organic matter turn-over, and crop growth. An additional central module saves relevant state variables for the respective soil layers.
+
+In MONICA 4, the soil temperature and the evapotranspiration can also be computed by other models in the [Crop2ML](https://crop2ml.org) format (for example from the AMEI model intercomparison): instead of MONICA's own code, or alongside it for comparison. See [Modules (Crop2ML)](user_guide/configuration/modules.md).
 
 ---
 
@@ -172,37 +188,45 @@ A DOI for the MONICA source code is not yet available. Until further notice, ple
 
 ---
 
-## **Quick Start for Windows Users**
+## Quick start
 
-### **1. Download and Extract**
+### 1. Download and extract
 
-- Get the latest **`monica_win64_<version>.zip`** from the [GitHub releases page](https://github.com/zalf-rpm/monica/releases).
-- Extract the ZIP file to a simple location, e.g.: `C:\monica\`
-- The folder structure should look like this:
+Get the latest package for your system from the [GitHub releases page](https://github.com/zalf-rpm/monica/releases):
+
+- **Windows** (x64, Windows 10 or newer): `monica_win64_<version>.zip`
+- **Linux** (x86-64, any distribution with glibc 2.28 or newer): `monica_linux-x64_<version>.zip`
+
+Extract it to a simple location, e.g. `C:\monica\` or `~/monica/`. Nothing needs to be installed. The folder looks like this:
+
 ```
-C:\monica
-├── bin
-├── documentation
-├── monica-parameters
-└── projects
-```
-
-### **2. Run the Example Simulation**
-
-- Open **Command Prompt** and navigate to the example project directory:
-```
-cd C:\monica\projects\Hohenfinow2-single-run
+monica
+├── bin                  monica-run and the MONICA servers
+├── documentation        the format 2 reference and its JSON Schema
+├── monica-parameters    crop, fertiliser and general parameters
+└── projects             examples, each with a README
 ```
 
-- Run the simulation by typing:
-```
-run_monica.cmd
-```
+### 2. Run the example simulation
 
-This automatically calls `monica-run.exe` from the `bin` folder and creates an output file named `sim-out.csv`.
+=== "Windows"
 
-### **3. Verify and Use**
+    ```
+    cd C:\monica\projects\Hohenfinow2-single-run
+    ..\..\bin\monica-run.exe hohenfinow2.jsonc
+    ```
 
--   If `sim-out.csv` appears, MONICA is working fine.
--	Users can now edit the `sim.json`, `crop.json`, `site.json`, and `climate.csv` files to run their own simulations.
--	*(Optional)* Add `C:\monica\bin` to the **PATH** and set **`MONICA_PARAMETERS=C:\monica\monica-parameters`**  to use MONICA system-wide.
+=== "Linux"
+
+    ```
+    cd ~/monica/projects/Hohenfinow2-single-run
+    ../../bin/monica-run hohenfinow2.jsonc
+    ```
+
+This runs seven years of a crop rotation at Hohenfinow (Germany) and writes `sim-out.csv`.
+
+### 3. Verify and use
+
+- If `sim-out.csv` appears, MONICA is working.
+- The whole simulation - climate, site and soil, crops, management and outputs - is in the one file `hohenfinow2.jsonc`. Copy the project folder and edit that file for your own simulations; the [configuration overview](user_guide/configuration/overview.md) explains it.
+- `projects/Hohenfinow2-format2-features` shows more of the format: shared files, several rotations, a climate scenario, and converting MONICA 3 input files.

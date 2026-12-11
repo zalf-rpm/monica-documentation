@@ -2,6 +2,16 @@
 
 This page lists the MONICA versions that have been made available as public releases. It is intended to help users identify a reproducible model version and understand important compatibility changes between releases.
 
+## MONICA 4 and MONICA 3
+
+| Line | Implementation | Status | Documentation |
+|---|---|---|---|
+| **MONICA 4.x** | [Odin](https://odin-lang.org) | 4.0 upcoming; the successor of MONICA 3 | this site |
+| **MONICA 3.7.x** | C++ | the last C++ line: bug-fix releases only after 4.0 | [MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/) |
+| MONICA 3.6 and older | C++ | no longer maintained | [MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/) |
+
+MONICA 4 is a re-implementation of MONICA 3.7 in the Odin programming language: for the same input it gives the same results as the C++ MONICA 3.7 (checked for every change against MONICA 3's test simulations), it still reads MONICA 3's input files, and it adds a new input format (format 2), new output possibilities, exchangeable process modules (Crop2ML) and single-file release packages for Windows and Linux. See [What's new in MONICA 4](whats_new.md), including the few model changes that only MONICA 4 has.
+
 ## Release identifiers
 
 A MONICA release can have three related identifiers:
@@ -18,6 +28,10 @@ The following table contains every release published on the [MONICA GitHub Relea
 
 | Version                                                                             | Git tag                     | Published  | Main changes or release note                                                                                                                                                                                                                                                                                                                                             |
 |-------------------------------------------------------------------------------------|-----------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 4.0 (upcoming)                                                                      | &ndash;                     | &ndash;    | MONICA in Odin: format 2, outputs by path and depth, Crop2ML modules, release packages for Windows and Linux. Same results as 3.7 for the same input (with 10 cm soil layers). See [What's new in MONICA 4](whats_new.md). |
+| [3.7.4](https://github.com/zalf-rpm/monica/releases/tag/3.7.4.updated_soil_organic_params) | `3.7.4.updated_soil_organic_params` | 2026-11-11 | Updated soil organic matter parameters (`general/soil-organic.json`, after Aiteew et al. 2024): more soil carbon, less N mineralisation, lower yields of crops relying on mineralised N. Three C++ fixes; the anoxia stress threshold (`TimeUnderAnoxiaThreshold`) defaults to 365 days, which practically switches oxygen stress off. Summarises 3.7.2 and 3.7.3. |
+| [3.7.1](https://github.com/zalf-rpm/monica/releases/tag/3.7.1.improved_merge_climate_data) | `3.7.1.improved_merge_climate_data` | 2026-10-29 | Fixes in evapotranspiration and soil moisture (CO<sub>2</sub> set at the start of the day, the evaporation reduction with the day's moisture, the same ET<sub>0</sub> in crop and soil moisture module). Several climate files are merged by element (replace, add, extend). |
+| [3.7.0](https://github.com/zalf-rpm/monica/releases/tag/3.7.0.cr_math) | `3.7.0.cr_math` | 2026-10-29 | Correctly rounded math functions (CORE-MATH): bit-identical results on Windows and Linux; results change slightly once. Needs an x86-64 CPU with FMA. monica-parameters is a submodule of the MONICA repository. |
 | [3.6.56](https://github.com/zalf-rpm/monica/releases/tag/3.6.56.OxygenDeficit_fix)  | `3.6.56.OxygenDeficit_fix`  | 2026-05-27 | Prevents negative oxygen stress factors during prolonged waterlogging and adds the optional `VanGenuchtenToth` method for estimating soil hydraulic properties                                                                                                                                                                                                           |
 | [3.6.54](https://github.com/zalf-rpm/monica/releases/tag/3.6.54.fixed_rounding_bug) | `3.6.54.fixed_rounding_bug` | 2026-03-26 | Adds automatic irrigation start dates, PASW-dependent root penetration, perennial crop dormancy parameters, configurable light extinction, flexible RCP input, and residue incorporation depth. It also fixes rounding overflow, negative yields, and transpiration and nitrogen stress outputs.                                                                         |
 | [3.6.32](https://github.com/zalf-rpm/monica/releases/tag/3.6.32.toth_ser_TUA)       | `3.6.32.toth_ser_TUA`       | 2025-02-24 | Adds the Toth method for estimating field capacity, saturation, and permanent wilting point. Adds the `TimeUnderAnoxia` output.                                                                                                                                                                                                                                          |
@@ -58,8 +72,16 @@ The following table contains every release published on the [MONICA GitHub Relea
 - Version 2.0.0 requires the JSON configuration format and crop reparameterization unless the parameters were already prepared for 2.0.0.
 - Version 3.6.12 contains model changes that can produce different results from 3.3.1 with the same inputs. Existing projects should be validated against measurements and may require reparameterization.
 - From 3.6.12 onward, public Windows builds use ZIP archives rather than the older installer workflow, allowing multiple versions to be kept side by side.
+- Versions 3.7.0, 3.7.1 and 3.7.4 each change results (math functions; evapotranspiration fixes; soil organic parameters) - see their release notes.
+- **MONICA 4.0** gives the same results as the C++ MONICA 3.7 for the same input and parameters, with the usual 10 cm soil layers - compared with the C++ code of the same state: the water uptake changes after 3.7.4 (see [What's new](whats_new.md#model-changes)) come with the next 3.7.x release. With other layer thicknesses MONICA 4 uses depths where MONICA 3 used layer numbers, so the results differ. MONICA 4 reads MONICA 3's input files (`sim.json`, `crop.json`, `site.json`, server requests) and its parameter files; `monica-run --convert` turns them into format 2. Parameter names changed (snake_case, switches start with `use_`); the MONICA 3 names are still read, with a warning - the [format 2 reference](../parameters/format2_reference.md) lists both.
+- A format 2 document that leaves out a parameter set gets MONICA's general parameters (`monica-parameters/general/*.json`). In MONICA 3, a missing set had the C++ code's built-in values, which partly differ.
+- The release packages of MONICA 4 contain the parameters of the `format2` branch of monica-parameters (the same values with format 2 names); MONICA 3 uses its `master` branch.
 
 ## Obtaining a release
+
+!!! note "MONICA 4"
+    Until MONICA 4.0 is released, MONICA 4 is developed on the branch `simplify_copilot` of the MONICA repository; it will become the default branch.
+
 
 Download packaged builds and their source archives from the [GitHub Releases page](https://github.com/zalf-rpm/monica/releases). To check out an exact source revision, use its complete tag. For example:
 

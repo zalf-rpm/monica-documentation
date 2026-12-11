@@ -1,30 +1,26 @@
-# Crop Parameters Overview
+# Crop parameters
 
-MONICA organizes crop-specific parameters into two main groups:
+MONICA organizes crop-specific parameters into three sets:
 
-- **Species-level parameters** describe properties shared by a crop species, such as wheat. 
-- **Cultivar-level parameters** describe properties of a particular cultivar or crop type, such as winter wheat.
+- **[Species parameters](species_parameters.md)** describe properties shared by a crop species, such as wheat.
+- **[Cultivar parameters](cultivar_parameters.md)** describe properties of a particular cultivar or crop type, such as winter wheat.
+- **[Residue parameters](crop_residue_parameters.md)** describe how the crop's residues decompose in the soil.
 
-A complete crop definition also contains a separate set fo **residue parameters**, which MONICA uses when processing crop residues.
-
-These parameter sets are linked to crop definitions in `crop.json`.
+Together they make a crop. In a format 2 document the crops are entries of the `library`, named by an id that the worksteps refer to.
 
 ---
 
-## Example: `crop.json`
+## Example: crops in the library
 
-The `crops` object defines crops that can be reference from the crop rotation. Each key is a user-defined crop code.
-
-```json
-{
+```jsonc
+"include_base_path": "${MONICA_PARAMETERS}/",
+"library": {
   "crops": {
     "WW": {
-      "is-winter-crop": true,
-      "cropParams": {
-        "species": ["include-from-file", "../monica-parameters/crops/wheat.json"],
-        "cultivar": ["include-from-file", "../monica-parameters/crops/wheat/winter-wheat.json"]
-      },
-      "residueParams": ["include-from-file", "../monica-parameters/crop-residues/wheat.json"]
+      "is_winter_crop": true,
+      "species": {"include": "crops/wheat.json"},
+      "cultivar": {"include": "crops/wheat/winter-wheat.json"},
+      "residue": {"include": "crop-residues/wheat.json"}
     }
   }
 }
@@ -32,49 +28,53 @@ The `crops` object defines crops that can be reference from the crop rotation. E
 
 In this example:
 
-- `WW` is a user-defined crop representing winter wheat.
-- `is-winter-crop` identifies the crop as a winter crop.
-- `species` references the species-level parameter file.
-- `cultivar` references the cultivar-level parameter file.
-- `residueParams` references the crop-residue parameter file.
+- `WW` is the id of a crop representing winter wheat. Ids are chosen by the document; they are not fixed identifiers built into MONICA.
+- `is_winter_crop` identifies the crop as a winter crop.
+- `species`, `cultivar` and `residue` are the three parameter sets, here included from the files of monica-parameters.
 
-> Crop codes such as WW are defined by the configuration. They are conventions used by a particular setup, not fixed identifiers built into MONICA.
+Each set can also be written inline (all its parameters as an object), or included with some values changed:
+
+```jsonc
+"cultivar": {
+  "include": "crops/wheat/winter-wheat.json",
+  "override": {"begin_sensitive_phase_heat_stress": [600, "°C d"]}
+}
+```
 
 ---
 
 ## Referencing a crop in the rotation
 
-A sowing workstep can reference a crop defined in the `crops` object:
+A sowing workstep names the crop by its id:
 
-```json
-{ "date": "1991-09-22", "type": "Sowing", "crop": ["ref", "crops", "WW"] }
+```jsonc
+{"date": "1991-09-22", "type": "Sowing", "crop": "WW"}
 ```
 
-The reference consists of:
+The same crop can be sown in several cultivation methods and rotations. A crop can also be given inline in the sowing, `"crop": {"is_winter_crop": true, "species": {...}, "cultivar": {...}, "residue": {...}}`.
 
-1. `ref`, which identifies the value as a reference
-2. `crops`, which identifies the object containing the crop definitions
-3. `WW`, which identifies the requested crop definition
-
-This allows the same crop definition to be reused in multiple crop rotations or sowing worksteps.
+!!! note "MONICA 3"
+    In MONICA 3 the crops were the `crops` object of `crop.json` (`"cropParams": {"species": ..., "cultivar": ...}`, `"residueParams": ...`), included with `["include-from-file", "..."]` and referenced with `["ref", "crops", "WW"]`. `monica-run --convert` turns such files into a format 2 document; see [Converting from MONICA 3](../../user_guide/configuration/converting_from_monica_3.md).
 
 ## Parameter loading
 
-When MONICA resolves the `WW` crop reference, it:
+When a sowing workstep sows `WW`, MONICA
 
-1. Loads the species-level parameters from `crops/wheat.json`.
-2. Loads the cultivar-level parameters from `crops/wheat/winter-wheat.json`.
-3. Merges both objects into the complete crop-parameter set.
-4. Loads the residue parameters from `crop-residues/wheat.json` as a separate parameter object.
-5. Uses the resulting crop definition when the sowing workstep is executed.
+1. reads the species parameters from `crops/wheat.json`,
+2. reads the cultivar parameters from `crops/wheat/winter-wheat.json`,
+3. merges both into the complete crop parameter set,
+4. reads the residue parameters from `crop-residues/wheat.json` as a separate set,
+5. and uses the resulting crop from the day of sowing.
 
-The species and cultivar parameters must be compatible. For example, arrays describing developmental stages or crop organs must have matching dimensions where required.
+The species and cultivar parameters must be compatible. For example, lists describing developmental stages or crop organs must have matching lengths where required.
+
+`monica-run --resolved resolved.jsonc sim.jsonc` writes the document MONICA runs, with every include read and every override applied, so the crop's final parameters can be checked.
 
 ---
 
 ## Residue parameters
 
-Residue parameters are not merged into the species and cultivar crop parameters. They remain a separate part of the crop definition.
+Residue parameters are not merged into the species and cultivar parameters. They remain a separate part of the crop.
 
 MONICA uses them when organic matter from the crop is returned to the soil, for example during:
 
@@ -89,34 +89,14 @@ The amount of residue returned to the soil can also depend on the management wor
 
 ## Resolving parameter-file paths
 
-Paths used by `include-from-file` may be absolute or relative. Relative paths are resolved using the include-file base path configured for the simulation.
-
-For example, a configuration may define:
-
-```json
-{"_include-file-base-path": "../monica-parameters"}
-```
-
-The crop definition can then use shorter paths:
-
-```json
-{
-  "cropParams": {
-    "species": ["include-from-file", "crops/wheat.json"],
-    "cultivar": ["include-from-file", "crops/wheat/winter-wheat.json"]
-  },
-  "residueParams": ["include-from-file", "crop-residues/wheat.json"]
-}
-```
-
-The exact base-path configuration can vary between MONICA integrations and simulation setups.
+An `include` is relative to the document's `include_base_path`, which defaults to `${MONICA_PARAMETERS}/` (the environment variable `MONICA_PARAMETERS`, or else the `monica-parameters` directory of the release package). A path may also be absolute, and `${VAR}` is replaced by the environment variable `VAR`. See [Parameter reference](../overview.md).
 
 ---
 
 ## Available crop parameter files
 
-The available parameter files are maintained in the [MONICA parameters repository](https://github.com/zalf-rpm/monica-parameters/tree/master/crops).
+The parameter files are maintained in [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2/crops); the `format2` branch has them in the format 2 names (the branch the release packages contain), `master` in the MONICA 3 names. MONICA 4 reads both.
 
-- **Species-level files** are the JSON files directly inside the `crops` directory (e.g., `crops/wheat.json`)
-- **Cultivar-level files** are located inside subfolders named after the crop species (e.g., `crops/wheat/winter-wheat.json`)
-- **Residue parameter files** are located in the `crop-residues` directory (e.g., `crop-residues/wheat.json`)
+- **Species files** are the JSON files directly inside the `crops` directory (e.g., `crops/wheat.json`).
+- **Cultivar files** are inside subdirectories named after the species (e.g., `crops/wheat/winter-wheat.json`).
+- **Residue files** are in the `crop-residues` directory (e.g., `crop-residues/wheat.json`).

@@ -6,7 +6,7 @@ $$\frac{\partial \theta c}{\partial t}  = \frac{\partial}{\partial z} \cdot \lef
 
 $\theta$ Soil moisture content $[m^{3} \, m^{-3}]$<br>
 $c$	Solute concentration $[kg \, m^{-3}]$<br>
-$D$	Effective dispersion coefficient $[m^{2} \, m^{-1}]$<br>
+$D$	Effective dispersion coefficient $[m^{2} \, d^{-1}]$<br>
 $z$	Soil depth $[m]$<br>
 $t$	Time $[d]$<br>
 
@@ -25,9 +25,9 @@ the effective dispersion coefficient:
 $$D = D_0 \cdot \frac{1}{\tau} + \alpha_v \cdot \left |  \frac{q}{\theta} \right |$$
 
 $D$	Effective dispersion coefficient $[m^2 \, d^{-1}]$<br>
-$D_0$ Diffusion coefficient in solution (0.000214) $[m^2 \, d^{-1}]$<br>
+$D_0$ Diffusion coefficient in solution (`diffusion_coefficient_standard`, MONICA 3: `DiffusionCoefficientStandard`, 0.000214) $[m^2 \, d^{-1}]$<br>
 $\tau$ Tortuosity $[m^2 \, m^{-2}]$<br>
-$\alpha_v$ Dispersion factor (0.05) $[m]$<br>
+$\alpha_v$ Dispersion length (`dispersion_length`, MONICA 3: `DispersionLength`, 0.049) $[m]$<br>
 $q$ Water flux density $[m \, d^{-1}]$<br>
 $\theta$ Volumetric water content $[m^3 \, m^{-3}]$<br>
 
@@ -37,7 +37,9 @@ $$\tau = \frac{\theta}{a \cdot e^{10 \cdot \theta}}$$
 
 $\tau$ Tortuosity $[m^2 \, m^{-2}]$<br>
 $\theta$ Volumetric water content $[m^3 \, m^{-3}]$<br>
-$a$ Factor (0.002)<br>
+$a$ Factor (`ad`, MONICA 3: `AD`, 0.002)<br>
+
+These parameters are the [soil transport parameters](../../parameters/soil_parameters/soil_transport_parameters.md). Nitrate below `leaching_depth` of the environment parameters (MONICA 3: `LeachingDepth`, 1.6 m) counts as leached.
 
 The convection-dispersion equation is solved using the explicit finite difference method.
 
@@ -72,6 +74,6 @@ $t$ Time $[d]$<br>
 In case of high water fluxes, the time step is reduced for numerical stability reasons.
 
 $t=1.0$	for q < 5.0 mm d–1	$[d]$<br>
-$t=0.5$	for q > 5.0 mm d–1 und q < 10.0 mm d–1 $[d]$<br>
-$t=0.25$ for q > 10.0 mm d––1 und q < 15.0 mm d–1 $[d]$<br>
+$t=0.5$	for q > 5.0 mm d–1 and q < 10.0 mm d–1 $[d]$<br>
+$t=0.25$ for q > 10.0 mm d–1 and q < 15.0 mm d–1 $[d]$<br>
 $t=0.125$ for q > 15.0 mm d–1 $[d]$<br>

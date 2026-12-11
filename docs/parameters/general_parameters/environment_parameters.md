@@ -1,28 +1,27 @@
-# Environment Parameters
+# Environment parameters
 
-The `EnvironmentParameters` JSON object defines environmental conditions used by MONICA, including atmospheric gas concentrations, groundwater dynamics, surface albedo, wind measurement height, nitrate leaching depth, and the numerical timestep factor used by several soil process modules.
+The environment parameters define environmental conditions used by MONICA: atmospheric gas concentrations, groundwater dynamics, surface albedo, wind measurement height, nitrate leaching depth, and the numerical time step factor used by several soil process modules.
 
-In a MONICA site configuration, these values normally appear under the `EnvironmentParameters` property.
+They are the set `parameters.environment` of a format 2 document (MONICA 3: `EnvironmentParameters` in `site.json`, usually included from `general/environment.json`). A document that leaves the set out gets MONICA's defaults, which are the values of `general/environment.json` (see [Parameter reference](../overview.md)). The examples are the values of that file on the `format2` branch of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2).
 
 ---
 
 ## List of environment parameters
 
-| Parameter Name             | Type             | Unit            | Description                                                                                                                                                                                                                                                                             | Example                           |
-|----------------------------|------------------|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
-| `Albedo`                   | Number           |                 | Fraction of incoming shortwave radiation reflected by the surface. The physically meaningful range is `0` (fully absorbed) to `1` (fully reflected).                                                                                                                                    | `"Albedo": 0.23`                  |
-| `rcp`                      | String or Number |                 | Representative Concentration Pathway used to estimate atmospheric CO<sub>2</sub> when neither climate data, a year-specific value, nor a positive fixed concentration is available. Supported scenarios are `rcp19`, `rcp26`, `rcp34`, `rcp45`, `rcp60`, `rcp70`, and `rcp85`.          | `"rcp": "rcp85"`                  |
-| `AtmosphericCO2`           | Number           | ppm             | Fixed atmospheric CO<sub>2</sub> concentration. Used when climate data contain no CO<sub>2</sub> value and `AtmosphericCO2s` contains no entry for the current year. Set to `0` to enable RCP-based calculation.                                                                        | `"AtmosphericCO2": 0`             |
-| `AtmosphericCO2s`          | Object           | ppm             | Mapping from calendar years to atmospheric CO<sub>2</sub> concentrations. Year-specific values take precedence over `AtmosphericCO2` and the RCP calculation, but not over CO<sub>2</sub> supplied by climate data.                                                                     | `"AtmosphericCO2s": {}`           |
-| `AtmosphericO3`            | Number           | ppb             | Fixed atmospheric ozone concentration. Used when climate data contain no ozone value and `AtmosphericO3s` contain no entry for the current year.                                                                                                                                        | `"AtmosphericO3": 0`              |
-| `AtmosphericO3s`           | Object           | ppb             | Mapping from calendar years to atmospheric ozone concentrations. Year-specific values take precedence over `AtmosphericO3`, but not over ozone supplied by climate data.                                                                                                                | `"AtmosphericO3s": {}`            |
-| `LeachingDepth`            | Number           | m               | Soil depth used to evaluate nitrate leaching and the associated lower-boundary water flux. It should be consistent with the depth and layer structure of the simulated soil profile.                                                                                                    | `"LeachingDepth": 1.6`            |
-| `MaxGroundwaterDepth`      | Number           | m below surface | Maximum annual groundwater depth below the soil surface. This is the deepest position of the groundwater table and should normally be greater than or equal to `MinGroundwaterDepth`.                                                                                                   | `"MaxGroundwaterDepth": 1.0`      |
-| `MinGroundwaterDepth`      | Number           | m below surface | Minimum annual groundwater depth below the soil surface. This is the shallowest position of the groundwater table and is reached approximately during `MinGroundwaterDepthMonth`.                                                                                                       | `"MinGroundwaterDepth": 0.5`      |
-| `MinGroundwaterDepthMonth` | Integer          | month           | Month during which the seasonal groundwater curve approximately reaches `MinGroundwaterDepth`. Use values from `1` to `12`.                                                                                                                                                             | `"MinGroundwaterDepthMonth": 3`   |
-| `WindSpeedHeight`          | Number           | m above ground  | Height at which the input wind speed was measured. MONICA uses this value when converting wind speed for evapotranspiration calculations.                                                                                                                                               | `"WindSpeedHeight": 2`            |
-| `timeStep`                 | Number           | d               | Numerical time-step factor used by several soil processes calculations, including soil temperature, soil moisture and frost, and nitrate transport. Use `1` with standard daily climate data. *Note: This parameter does not change the calendar interval of the main simulation loop.* | `"timeStep": 1`                   |
-| `type`                     | String           |                 | Declares that this JSON defines environment parameters                                                                                                                                                                                                                                  | `"type": "EnvironmentParameters"` |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `albedo` | number | 0-1 | Fraction of incoming shortwave radiation reflected by the surface. The physically meaningful range is `0` (fully absorbed) to `1` (fully reflected). | `Albedo` | `"albedo": 0.23` |
+| `rcp` | the RCP: `85`, `8.5`, `"rcp85"` (19, 26, 34, 45, 60, 70, 85) |  | Representative Concentration Pathway used to estimate atmospheric CO<sub>2</sub> when neither climate data, a year-specific value, nor a positive fixed concentration is available. Supported scenarios are `rcp19`, `rcp26`, `rcp34`, `rcp45`, `rcp60`, `rcp70`, and `rcp85`. |  | `"rcp": "rcp85"` |
+| `atmospheric_co2` | number | ppm | Fixed atmospheric CO<sub>2</sub> concentration. Used when climate data contain no CO<sub>2</sub> value and `atmospheric_co2_by_year` contains no entry for the current year. Set to `0` to enable RCP-based calculation. | `AtmosphericCO2` | `"atmospheric_co2": 0` |
+| `atmospheric_co2_by_year` | `{"year": ppm, ...}` | ppm | Mapping from calendar years to atmospheric CO<sub>2</sub> concentrations. Year-specific values take precedence over `atmospheric_co2` and the RCP calculation, but not over CO<sub>2</sub> supplied by climate data. | `AtmosphericCO2s`, `atmospheric_co2s` | `"atmospheric_co2_by_year": {}` |
+| `atmospheric_o3` | number | ppb | Fixed atmospheric ozone concentration. Used when climate data contain no ozone value and `atmospheric_o3_by_year` contain no entry for the current year. | `AtmosphericO3` |  |
+| `atmospheric_o3_by_year` | `{"year": ppb, ...}` | ppb | Mapping from calendar years to atmospheric ozone concentrations. Year-specific values take precedence over `atmospheric_o3`, but not over ozone supplied by climate data. | `AtmosphericO3s`, `atmospheric_o3s` |  |
+| `leaching_depth` | number | m | Soil depth used to evaluate nitrate leaching and the associated lower-boundary water flux. It should be consistent with the depth and layer structure of the simulated soil profile. | `LeachingDepth` | `"leaching_depth": 1.6` |
+| `max_groundwater_depth` | number | m | Maximum annual groundwater depth below the soil surface. This is the deepest position of the groundwater table and should normally be greater than or equal to `min_groundwater_depth`. | `MaxGroundwaterDepth` | `"max_groundwater_depth": 18` |
+| `min_groundwater_depth` | number | m | Minimum annual groundwater depth below the soil surface. This is the shallowest position of the groundwater table and is reached approximately during `min_groundwater_depth_month`. | `MinGroundwaterDepth` | `"min_groundwater_depth": 20` |
+| `min_groundwater_depth_month` | whole number |  | Month during which the seasonal groundwater curve approximately reaches `min_groundwater_depth`. Use values from `1` to `12`. | `MinGroundwaterDepthMonth` | `"min_groundwater_depth_month": 3` |
+| `wind_speed_height` | number | m | Height at which the input wind speed was measured. MONICA uses this value when converting wind speed for evapotranspiration calculations. | `WindSpeedHeight` | `"wind_speed_height": 2` |
+| `time_step` | number | d | Numerical time-step factor used by several soil processes calculations, including soil temperature, soil moisture and frost, and nitrate transport. Use `1` with standard daily climate data. *Note: This parameter does not change the calendar interval of the main simulation loop.* | `timeStep` | `"time_step": 1` |
 
 ---
 
@@ -31,11 +30,11 @@ In a MONICA site configuration, these values normally appear under the `Environm
 For every simulation date, MONICA selects atmospheric CO<sub>2</sub> using the following precedence:
 
 1. CO<sub>2</sub> supplied directly by the climate data.
-2. The value in `AtmosphericCO2s` for the current calendar year.
-3. An RCP-derived concentration when the fixed `AtmosphericCO2` value does not enable a fixed concentration.
-4. The fixed value in `AtmosphericCO2`.
+2. The value in `atmospheric_co2_by_year` for the current calendar year.
+3. An RCP-derived concentration when the fixed `atmospheric_co2` value does not enable a fixed concentration.
+4. The fixed value in `atmospheric_co2`.
 
-For normal configurations, set `AtmosphericCO2` to:
+For normal configurations, set `atmospheric_co2` to:
 
 - a realistic positive concentration, such as `400`, to use a fixed value,
 - or `0` to enable RCP-based calculation.
@@ -44,14 +43,14 @@ For normal configurations, set `AtmosphericCO2` to:
 
 ### Example
 
-```json
-{
-    "rcp": "rcp45",
-    "AtmosphericCO2": 0,
-    "AtmosphericCO2s": {
-        "2020": 412,
-        "2021": 414
-    }
+```jsonc
+"environment": {
+  "rcp": "rcp45",
+  "atmospheric_co2": 0,
+  "atmospheric_co2_by_year": {
+    "2020": 412,
+    "2021": 414
+  }
 }
 ```
 
@@ -69,8 +68,8 @@ In this example:
 MONICA selects atmospheric ozone using the following precedence:
 
 1. Ozone supplied directly by the climate data.
-2. The value in `AtmosphericO3s` for the current calendar year.
-3. The fixed value in `AtmosphericO3`.
+2. The value in `atmospheric_o3_by_year` for the current calendar year.
+3. The fixed value in `atmospheric_o3`.
 
 Unlike CO<sub>2</sub>, atmospheric ozone is not calculated from the selected RCP scenario.
 
@@ -78,13 +77,13 @@ Unlike CO<sub>2</sub>, atmospheric ozone is not calculated from the selected RCP
 
 ## Groundwater dynamics
 
-For each simulation date, MONICA first checks whether measured groundwater information is available for that exact date. Measured groundwater information is configured separately from the `EnvironmentParameters` object. When a measured value is available, MONICA uses it. Otherwise, it calculates groundwater depth from an annual sinusoidal curve defined by:
+For each simulation date, MONICA first checks whether measured groundwater information is available for that exact date. Measured groundwater information is configured separately, as `site.groundwater_information`. When a measured value is available, MONICA uses it. Otherwise, it calculates groundwater depth from an annual sinusoidal curve defined by:
 
-- `MaxGroundwaterDepth`
-- `MinGroundwaterDepth`
-- `MinGroundwaterDepthMonth`
+- `max_groundwater_depth`
+- `min_groundwater_depth`
+- `min_groundwater_depth_month`
 
-`MinGroundwaterDepthMonth` specifies approximately when the curve reaches `MinGroundwaterDepth`, the shallowest groundwater position. The curve reaches `MaxGroundwaterDepth`, the deepest position, approximately six months later. `MaxGroundwaterDepth` should therefore normally be greater than or equal to `MinGroundwaterDepth`.
+`min_groundwater_depth_month` specifies approximately when the curve reaches `min_groundwater_depth`, the shallowest groundwater position. The curve reaches `max_groundwater_depth`, the deepest position, approximately six months later. `max_groundwater_depth` should therefore normally be greater than or equal to `min_groundwater_depth`.
 
 !!! note "Groundwater depth terminology"
 
@@ -94,9 +93,9 @@ For each simulation date, MONICA first checks whether measured groundwater infor
 
     ```json
     {
-        "MaxGroundwaterDepth": 1.0,
-        "MinGroundwaterDepth": 0.5,
-        "MinGroundwaterDepthMonth": 3
+        "max_groundwater_depth": 1.0,
+        "min_groundwater_depth": 0.5,
+        "min_groundwater_depth_month": 3
     }
     ```
 
@@ -104,20 +103,26 @@ For each simulation date, MONICA first checks whether measured groundwater infor
 
 ---
 
-## Example: `environment.json`
+## Example: `general/environment.json`
 
 ```json
 {
-    "Albedo": 0.23,
-    "rcp": "rcp85",
-    "AtmosphericCO2": 0,
-    "AtmosphericCO2s": {},
-    "LeachingDepth": 1.6,
-    "MaxGroundwaterDepth": 1.0,
-    "MinGroundwaterDepth": 0.5,
-    "MinGroundwaterDepthMonth": 3,
-    "WindSpeedHeight": 2,
-    "timeStep": 1,
-    "type": "EnvironmentParameters"
+  "albedo": 0.23,
+  "rcp": "rcp85",
+  "atmospheric_co2": 0,
+  "x-0 means MONICA will calculate CO2 automatically, else use this value for whole simulation, unless more exact data are available": "",
+  "atmospheric_co2_by_year": {},
+  "x-year -> CO2-value pairs for yearly CO2 values": "",
+  "leaching_depth": 1.6,
+  "max_groundwater_depth": 18,
+  "min_groundwater_depth": 20,
+  "min_groundwater_depth_month": 3,
+  "wind_speed_height": 2,
+  "time_step": 1
 }
 ```
+
+The `x-...` keys are the explanations of the MONICA 3 file, kept by the converter; MONICA ignores keys that start with `x-`.
+
+!!! note
+    In this file the groundwater is far below the soil profile (18–20 m), so it has no effect. Its `max_groundwater_depth` (18 m) is smaller than its `min_groundwater_depth` (20 m), the reverse of the usual order.

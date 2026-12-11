@@ -36,9 +36,17 @@ The presence of a parameter set does not guarantee that it has been calibrated o
 
 **Which operating systems does MONICA support?**
 
-MONICA runs on **Windows** and **Linux**. 
+MONICA runs on **Windows** (x64) and **Linux** (x86-64).
 
-A pre-built Windows ZIP package is available from the [MONICA Releases page](https://github.com/zalf-rpm/monica/releases). Linux users currently compile MONICA from source. macOS is not officially supported or documented.
+MONICA 4 comes as ready-to-run packages for both: unpack the ZIP from the [MONICA Releases page](https://github.com/zalf-rpm/monica/releases) and run - on Linux on any distribution with glibc 2.28 or newer. macOS is not officially supported; MONICA can be [built from source](../user_guide/installation/building.md) there at your own risk.
+
+**What is the difference between MONICA 4 and MONICA 3?**
+
+MONICA 4 is MONICA re-implemented in the Odin programming language. For the same input it gives the same results as MONICA 3.7, and it still reads MONICA 3's input files. New are the input format (format 2), more output possibilities, exchangeable process modules and the release packages for Linux. See [What's new in MONICA 4](../user_guide/whats_new.md). The documentation of MONICA 3 stays available: [MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/).
+
+**Can I keep using my MONICA 3 files?**
+
+Yes. `monica-run sim.json` runs them as before. `monica-run --convert sim.jsonc sim.json` converts them into one format 2 file that gives the same results; see [Converting from MONICA 3](../user_guide/configuration/converting_from_monica_3.md).
 
 **Where can I find the MONICA parameter files?**
 
@@ -54,36 +62,30 @@ The repository contains:
 - general model parameters
 - example project configurations
 
+MONICA 4's release packages contain them in the format 2 names (branch `format2` of the repository). MONICA 4 reads both the old and the new names. It doesn't need the `general` and `soil` files: their values are built in, so a simulation only reads the crops and fertilisers it uses.
+
 ---
 
 ### Installation & Build
 
-**How do I install MONICA on Windows?**
+**How do I install MONICA?**
 
-Starting with MONICA 3.6.12, the Windows version is distributed as a ZIP archive rather than through a traditional installer.
+Download the package for your system from the [MONICA Releases page](https://github.com/zalf-rpm/monica/releases) and unpack it; no installation program is needed. See [Release packages](../user_guide/installation/release_packages.md).
+
+For MONICA 3 on Windows: starting with MONICA 3.6.12, the Windows version is distributed as a ZIP archive rather than through a traditional installer.
 
 Download the latest `monica_win64_<version>.zip` package from the [MONICA Releases page](https://github.com/zalf-rpm/monica/releases), then extract it to a convenient location, for example: `C:\monica\`. No installation program is required. A Windows quick start guide is also available on the [Overview](../index.md) page.
 
 For detailed instructions, see:
 
-- [Windows installation](../user_guide/installation/windows_installation.md)
-- [Windows compilation](../user_guide/installation/windows_compilation.md)
-- [Linux compilation](../user_guide/installation/linux_installation.md)
+- [Release packages (Windows, Linux)](../user_guide/installation/release_packages.md)
+- [Building from source](../user_guide/installation/building.md)
 - [Python support and dependencies](../user_guide/installation/dependencies_and_python.md)
 - [Troubleshooting installation and setup](../user_guide/troubleshooting/troubleshooting_installation.md)
 
-**How do I install MONICA on Linux?**
-
-A pre-built Linux package is not currently provided. Linux users must compile MONICA from source. See [Linux compilation](../user_guide/installation/linux_installation.md) for prerequisites and build instructions.
-
 **How do I compile MONICA from source?**
 
-Use the maintained compilation guides in this documentation:
-
-- [Compile MONICA on Windows](../user_guide/installation/windows_compilation.md)
-- [Compile MONICA on Linux](../user_guide/installation/linux_installation.md)
-
-The MONICA source repository and the `monica-parameters` repository are required. Additional build dependencies are described in the platform-specific guides.
+See [Building from source](../user_guide/installation/building.md): MONICA 4 builds on Linux and Windows with [pixi](https://pixi.sh), which fetches the compiler and all tools itself.
 
 ---
 
@@ -91,9 +93,9 @@ The MONICA source repository and the `monica-parameters` repository are required
 
 **How do I run MONICA as a standalone command-line application?**
 
-Use the `monica-run` executable with a simulation configuration file: `monica-run path/to/sim.json`
+Use the `monica-run` executable with a simulation file: `monica-run path/to/simulation.jsonc` (format 2) or `monica-run path/to/sim.json` (MONICA 3 files).
 
-See [Running MONICA from the Command Line](../user_guide/how_to_run/command_line.md) for command-line options and examples..
+See [Running MONICA from the Command Line](../user_guide/how_to_run/command_line.md) for command-line options and examples.
 
 **Can MONICA be run with Python?**
 
@@ -105,9 +107,7 @@ See [Running MONICA with the Python producer-consumer pipeline](../user_guide/ho
 
 **Can MONICA run in Docker?**
 
-Yes. The project publishes the `zalfrpm/monica-cluster` Docker image for running MONICA workers and associated proxy services.
-
-See [Running MONICA in Docker](../user_guide/how_to_run/docker.md) for available ports, environment variables, and example commands.
+Yes. A Docker image runs MONICA workers and the associated proxy services. See [Running MONICA in Docker](../user_guide/how_to_run/docker.md) for the image, ports, environment variables, and example commands.
 
 **How do I run MONICA on an HPC cluster?**
 
@@ -125,14 +125,11 @@ Related documentation includes:
 
 **Where is MONICA's configuration file format documented?**
 
-The Configuration section describes MONICA's main input files:
+In MONICA 4 a simulation is one file in format 2, described in the Configuration section, starting with the [configuration overview](../user_guide/configuration/overview.md). Every parameter is in the [Parameter Reference](../parameters/overview.md); an editor with JSON Schema support completes and checks the file while you type.
 
-- [Configuration overview](../user_guide/configuration_files/config_overview.md)
-- [sim.json](../user_guide/configuration_files/config_sim_json.md)
-- [crop.json](../user_guide/configuration_files/config_crop_json.md)
-- [site.json](../user_guide/configuration_files/config_site_json.md)
+MONICA 3's files (`sim.json`, `crop.json`, `site.json`) are described in the [MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/).
 
-A typical simulation also requires climate data and references to the necessary model parameter sets.
+A typical simulation also requires climate data.
 
 **What is the difference between species and cultivar parameters?**
 

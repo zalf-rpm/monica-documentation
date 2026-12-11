@@ -1,54 +1,46 @@
-# Crop Residue Parameters
+# Crop residue parameters
 
-This section describes the JSON properties used to configure crop residue parameters in MONICA. 
-
-Crop residue parameters determine how plant material is divided between added organic matter (AOM) pools, how those pools decompose, and how residue carbon and nitrogen enter the soil organic matter (SOM) model.
+Crop residue parameters determine how plant material is divided between added organic matter (AOM) pools, how those pools decompose, and how residue carbon and nitrogen enter the soil organic matter (SOM) model. They are the `residue` of a crop (see [Crop parameters](overview.md)).
 
 The parameters are used for material returned after harvest, cutting, root turnover, or incorporation of an entire crop.
 
+The tables list each parameter by its format 2 name, the unit MONICA 4 reads it in, and its MONICA 3 name, which MONICA 4 still reads (with a warning). The examples are the wheat values from `crop-residues/wheat.json` of the `format2` branch of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2).
+
 ---
 
-## JSON conventions
+## Conventions
 
-- `Number` means a JSON number and may contain an integer or decimal value.
-- Fractions are expressed on a scale from `0` to `1`.
-- Numeric parameters may be written directly:
-
-    ```json
-    "AOM_DryMatterContent": 1
-    ```
-
-- They may also include unit and description metadata:
+- *number* is any JSON number. Shares are fractions from `0` to `1` (`[80, "%"]` gives a percentage).
+- A number is in the unit shown; it may also be written with its unit:
 
     ```json
-    "AOM_DryMatterContent": [1.0, "kg DM kg FM-1", "Dry matter content of added organic matter"]
+    "aom_dry_matter_content": [1.0, "kg DM kg FM-1"]
     ```
 
-- MONICA reads the first numeric element. Unit and description strings are not validated, intepreted, or converted. Values must therefore already use the units documented below.
-- Missing numeric parameters generally retain their default value of zero. A zero value is not necessarily meaningful or safe for every parameter.
+    MONICA 4 checks the unit and converts it if it fits (an error if it doesn't). MONICA 3 files also had a description as a third element, `[1.0, "kg DM kg FM-1", "Dry matter content ..."]`; MONICA 4 still reads such a value, the description is ignored.
+- Parameters that are left out keep their default value, zero for most of them. A zero value is not necessarily meaningful or safe for every parameter.
 
 ---
 
 ## General parameters
 
-| Parameter Name | Type    | Unit | Description                                                                            | Example                           |
-|----------------|---------|------|----------------------------------------------------------------------------------------|-----------------------------------|
-| `type`         | String  |      | Serialization metadata identifying the object as crop residue parameters               | `"type": "CropResidueParameters"` |
-| `species`      | String  |      | Crop species associated with the residue parameter set                                 | `"species": "wheat"`              |
-| `residueType`  | String  |      | Optional identifier for the residue type or parameter variant, such as straw or roots. | `"residueType": ""`               |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `species` | text |  | Crop species associated with the residue parameter set |  | `"species": "wheat"` |
+| `residue_type` | text |  | Optional identifier for the residue type or parameter variant, such as straw or roots. | `residueType` | `"residue_type": ""` |
 
 ---
 
 ## Residue composition
 
-| Parameter Name         | Type   | Unit          | Description                                                                                                                                                                                                                         | Example                     |
-|------------------------|--------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|
-| `AOM_DryMatterContent` | Number | kg DM kg-1 FM | Residue dry-matter fraction relative to fresh mass. A value of `1` represents completely dry material.                                                                                                                              | `"AOM_DryMatterContent": 1` |
-| `CorgContent`          | Number | kg C kg-1 DM  | Organic carbon content per unit residue dry matter. If the value is missing, zero, or negative, MONICA uses `0.45 kg C kg-1 DM`.                                                                                                    | `"CorgContent": 0.46`       |
-| `NConcentration`       | Number | kg N kg-1 DM  | Nitrogen concentration used to derive the organic-pool C:N balance. When residues originate from a simulated crop, MONICA normally supplies the crop's dynamically calculated residue N concentration instead of this static value. | `"NConcentration": 0.005`   |
-| `AOM_NH4Content`       | Number | kg N kg-1 DM  | Ammonium nitrogen content per unit residue dry matter. This nitrogen is added directly to the soil ammonium pool.                                                                                                                   | `"AOM_NH4Content": 0.0002`  |
-| `AOM_NO3Content`       | Number | kg N kg-1 DM  | Nitrate nitrogen content per unit residue dry matter. This nitrogen is added directly to the soil nitrate pool.                                                                                                                     | `"AOM_NO3Content": 0.0001`  |
-| `AOM_CarbamidContent`  | Number | kg N kg-1 DM  | Carbamide/urea nitrogen content per unit residue dry matter. This is normally zero for crop residues.                                                                                                                               | `"AOM_CarbamidContent": 0`  |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `aom_dry_matter_content` | number | kgDM kgFM-1 | Residue dry-matter fraction relative to fresh mass. A value of `1` represents completely dry material. | `AOM_DryMatterContent` | `"aom_dry_matter_content": [1, "kg DM kg FM-1"]` |
+| `organic_carbon_content` | number | kgC kgDM-1 | Organic carbon content per unit residue dry matter. If the value is missing, zero, or negative, MONICA uses `0.45 kg C kg-1 DM`. | `CorgContent`, `corg_content` | `"organic_carbon_content": [0.46, "kg C kg DM-1"]` |
+| `n_concentration` | number | kgN kgDM-1 | Nitrogen concentration used to derive the organic-pool C:N balance. When residues originate from a simulated crop, MONICA normally supplies the crop's dynamically calculated residue N concentration instead of this static value. | `NConcentration` | `"n_concentration": [0.005, "kg N kg DM-1"]` |
+| `aom_nh4_content` | number | kgN kgDM-1 | Ammonium nitrogen content per unit residue dry matter. This nitrogen is added directly to the soil ammonium pool. | `AOM_NH4Content` | `"aom_nh4_content": [0.0002, "kg N kg DM-1"]` |
+| `aom_no3_content` | number | kgN kgDM-1 | Nitrate nitrogen content per unit residue dry matter. This nitrogen is added directly to the soil nitrate pool. | `AOM_NO3Content` | `"aom_no3_content": [0.0001, "kg N kg DM-1"]` |
+| `aom_urea_content` | number | kgN kgDM-1 | Carbamide/urea nitrogen content per unit residue dry matter. This is normally zero for crop residues. | `AOM_CarbamidContent`, `aom_carbamid_content` |  |
 
 ---
 
@@ -56,25 +48,25 @@ The parameters are used for material returned after harvest, cutting, root turno
 
 Residue organic carbon is divided between a rapidly decomposing AOM pool and a slowly decomposing AOM pool.
 
-| Parameter Name        | Type   | Unit    | Description                                                                         | Example                       |
-|-----------------------|--------|---------|-------------------------------------------------------------------------------------|-------------------------------|
-| `PartAOM_to_AOM_Fast` | Number | kg kg-1 | Fraction of the residue organic matter assigned to the rapidly decomposing AOM pool | `"PartAOM_to_AOM_Fast": 0.12` |
-| `PartAOM_to_AOM_Slow` | Number | kg kg-1 | Fraction of the residue organic matter assigned to the slowly decomposing AOM pool  | `"PartAOM_to_AOM_Slow": 0.88` |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `part_aom_to_aom_fast` | number | kg kg-1 | Fraction of the residue organic matter assigned to the rapidly decomposing AOM pool | `PartAOM_to_AOM_Fast` | `"part_aom_to_aom_fast": [0.12, "kg kg-1"]` |
+| `part_aom_to_aom_slow` | number | kg kg-1 | Fraction of the residue organic matter assigned to the slowly decomposing AOM pool | `PartAOM_to_AOM_Slow` | `"part_aom_to_aom_slow": [0.88, "kg kg-1"]` |
 
 These two fractions should normally sum to `1`:
 
 ```
-PartAOM_to_AOM_Fast + PartAOM_to_AOM_Slow = 1
+part_aom_to_aom_fast + part_aom_to_aom_slow = 1
 ```
 
 ---
 
 ## Decomposition coefficients
 
-| Parameter Name             | Type   | Unit | Description                                                                                  | Example                              |
-|----------------------------|--------|------|----------------------------------------------------------------------------------------------|--------------------------------------|
-| `AOM_FastDecCoeffStandard` | Number | d-1  | Decomposition rate coefficient of the rapidly decomposing AOM pool under standard conditions | `"AOM_FastDecCoeffStandard": 0.012`  |
-| `AOM_SlowDecCoeffStandard` | Number | d-1  | Decomposition rate coefficient of the slowly decomposing AOM pool under standard conditions  | `"AOM_SlowDecCoeffStandard": 0.0012` |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `aom_fast_decomposition_coeff_standard` | number | d-1 | Decomposition rate coefficient of the rapidly decomposing AOM pool under standard conditions | `AOM_FastDecCoeffStandard`, `aom_fast_dec_coeff_standard` | `"aom_fast_decomposition_coeff_standard": [0.012, "d-1"]` |
+| `aom_slow_decomposition_coeff_standard` | number | d-1 | Decomposition rate coefficient of the slowly decomposing AOM pool under standard conditions | `AOM_SlowDecCoeffStandard`, `aom_slow_dec_coeff_standard` | `"aom_slow_decomposition_coeff_standard": [0.0012, "d-1"]` |
 
 Actual decomposition is additionally affected by environmental conditions and soil organic matter model parameters.
 
@@ -82,12 +74,12 @@ Actual decomposition is additionally affected by environmental conditions and so
 
 ## AOM carbon-to-nitrogen ratios
 
-| Parameter Name      | Type   | Unit | Description                                                                                                                                                                                                                       | Example                   |
-|---------------------|--------|------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|
-| `CN_Ratio_AOM_Fast` | Number |      | Carbon to nitrogen ratio of the rapidly decomposing AOM pool. For crop residues, set this to `0`. MONICA then calculates the fast-pool C:N ratio dynamically from the residue carbon and supplied residue nitrogen concentration. | `"CN_Ratio_AOM_Fast": 0`  |
-| `CN_Ratio_AOM_Slow` | Number |      | Carbon to nitrogen ratio of the slowly decomposing AOM pool. This value must be greater than zero when `PartAOM_to_AOM_Slow` is greater than zero.                                                                                | `"CN_Ratio_AOM_Slow": 80` |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `cn_ratio_aom_fast` | number | 1 | Carbon to nitrogen ratio of the rapidly decomposing AOM pool. For crop residues, set this to `0`. MONICA then calculates the fast-pool C:N ratio dynamically from the residue carbon and supplied residue nitrogen concentration. | `CN_Ratio_AOM_Fast` | `"cn_ratio_aom_fast": [0, "1"]` |
+| `cn_ratio_aom_slow` | number | 1 | Carbon to nitrogen ratio of the slowly decomposing AOM pool. This value must be greater than zero when `part_aom_to_aom_slow` is greater than zero. | `CN_Ratio_AOM_Slow` | `"cn_ratio_aom_slow": 80` |
 
-### `CN_Ratio_AOM_Fast = 0`
+### `cn_ratio_aom_fast = 0`
 
 MONICA uses a fast-pool C:N ratio of zero as a marker that the material is a crop residue.
 
@@ -97,28 +89,28 @@ For crop residues, MONICA calculates the fast-pool C:N ratio dynamically from:
 - residue dry-matter content
 - the supplied residue nitrogen concentration
 - the fast and slow AOM allocation fractions
-- `CN_Ratio_AOM_Slow`
+- `cn_ratio_aom_slow`
 - the configured maximum C:N ratio of the fast AOM pool
 
-A nonzero `CN_Ratio_AOM_Fast` causes the material to follow the fixed C:N organic fertilizer pathway instead. Therefore, crop residue files should normally use:
+A nonzero `cn_ratio_aom_fast` causes the material to follow the fixed C:N organic fertilizer pathway instead. Therefore, crop residue files should normally use:
 
 ```json
-"CN_Ratio_AOM_Fast": [0, "", "Calculated dynamically for crop residues"]
+"cn_ratio_aom_fast": 0
 ```
 
 ---
 
 ## Transfer to soil microbial biomass
 
-| Parameter Name             | Type   | Unit    | Description                                                                         | Example                           |
-|----------------------------|--------|---------|-------------------------------------------------------------------------------------|-----------------------------------|
-| `PartAOM_Slow_to_SMB_Fast` | Number | kg kg-1 | Fraction of decomposed slow-ppol AOM routed to the fast soil microbial biomass pool | `"PartAOM_Slow_to_SMB_Fast": 0.5` |
-| `PartAOM_Slow_to_SMB_Slow` | Number | kg kg-1 | Fraction of decomposed slow-pool AOM routed to the slow soil microbial biomass pool | `"PartAOM_Slow_to_SMB_Slow": 0.5` |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `part_aom_slow_to_smb_fast` | number | kg kg-1 | Fraction of decomposed slow-ppol AOM routed to the fast soil microbial biomass pool | `PartAOM_Slow_to_SMB_Fast` | `"part_aom_slow_to_smb_fast": [0.5, "kg kg-1"]` |
+| `part_aom_slow_to_smb_slow` | number | kg kg-1 | Fraction of decomposed slow-pool AOM routed to the slow soil microbial biomass pool | `PartAOM_Slow_to_SMB_Slow` | `"part_aom_slow_to_smb_slow": [0.5, "kg kg-1"]` |
 
 These fractions should normally sum to `1`:
 
 ```
-PartAOM_Slow_to_SMB_Fast + PartAOM_Slow_to_SMB_Slow = 1
+part_aom_slow_to_smb_fast + part_aom_slow_to_smb_slow = 1
 ```
 
 ---
@@ -134,18 +126,18 @@ This applies to operations such as:
 - incorporating the current crop
 - transferring dead root biomass to soil organic matter
 
-In these cases, the calculated crop-residue N concentration is passed to the soil organic matter model, and the static `NConcentration` property in the residue file does not determine the residue N concentration.
+In these cases, the calculated crop-residue N concentration is passed to the soil organic matter model, and the static `n_concentration` property in the residue file does not determine the residue N concentration.
 
-`NConcentration` can still be relevant when the parameter object is applied through a generic organic matter or organic fertilizer workflow.
+`n_concentration` can still be relevant when the parameter object is applied through a generic organic matter or organic fertilizer workflow.
 
 ---
 
 ## Default organic carbon content
 
-If `CorgContent` is missing or not greater than zero, MONICA uses:
+If `organic_carbon_content` is missing or not greater than zero, MONICA uses:
 
 ```
-CorgContent = 0.45 kg C kg⁻¹ DM
+organic_carbon_content = 0.45 kg C kg⁻¹ DM
 ```
 
 A positive value explicitly supplied in the JSON overrides this fallback.
@@ -154,32 +146,33 @@ A positive value explicitly supplied in the JSON overrides this fallback.
 
 ## Available crop residue files
 
-The [`crop-residues` directory in the `monica-parameters` repository](https://github.com/zalf-rpm/monica-parameters/tree/master/crop-residues) contains residue parameter sets for wheat, maize, rye, potato, clover-grass ley, and many other crops.
+The [`crop-residues` directory of monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2/crop-residues) (branch `format2`; `master` has the same sets with the MONICA 3 names) contains residue parameter sets for wheat, maize, rye, potato, clover-grass ley, and many other crops.
 
 ---
 
-## Example: wheat residue parameters
+## Example: `crop-residues/wheat.json`
 
 ```json
 {
-    "AOM_DryMatterContent": [1, "kg DM kg FM-1", "Dry matter content of added organic matter"],
-    "AOM_FastDecCoeffStandard": [0.012, "d-1", "Decomposition rate coefficient of fast AOM at standard conditions"],
-    "AOM_NH4Content": [0.0002, "kg N kg DM-1", "Ammonium content in added organic matter"],
-    "AOM_NO3Content": [0.0001, "kg N kg DM-1", "Nitrate content in added organic matter"],
-    "AOM_SlowDecCoeffStandard": [0.0012, "d-1", "Decomposition rate coefficient of slow AOM at standard conditions"],
-    "CN_Ratio_AOM_Fast": [0, "", "C to N ratio of the rapidly decomposing AOM pool"],
-    "CN_Ratio_AOM_Slow": [80, "", "C to N ratio of the slowly decomposing AOM pool"],
-    "NConcentration": [0.005, "kg N kg DM-1", "Nitrogen content in added organic matter"],
-    "CorgContent": [0.46, "kg C kg DM-1", "Carbon content in added organic matter"],
-    "PartAOM_Slow_to_SMB_Fast": [0.5, "kg kg-1", "Part of AOM slow consumed by fast soil microbial biomass"],
-    "PartAOM_Slow_to_SMB_Slow": [0.5, "kg kg-1", "Part of AOM slow consumed by slow soil microbial biomass"],
-    "PartAOM_to_AOM_Fast": [0.12, "kg kg-1", "Part of AOM that is assigned to the rapidly decomposing pool"],
-    "PartAOM_to_AOM_Slow": [0.88, "kg kg-1", "Part of AOM that is assigned to the slowly decomposing pool"],
-    "residueType": "",
-    "species": "wheat",
-    "type": "CropResidueParameters"
+  "aom_dry_matter_content": [1, "kg DM kg FM-1"],
+  "aom_fast_decomposition_coeff_standard": [0.012, "d-1"],
+  "aom_nh4_content": [0.0002, "kg N kg DM-1"],
+  "aom_no3_content": [0.0001, "kg N kg DM-1"],
+  "aom_slow_decomposition_coeff_standard": [0.0012, "d-1"],
+  "cn_ratio_aom_fast": [0, "1"],
+  "cn_ratio_aom_slow": 80,
+  "n_concentration": [0.005, "kg N kg DM-1"],
+  "organic_carbon_content": [0.46, "kg C kg DM-1"],
+  "part_aom_slow_to_smb_fast": [0.5, "kg kg-1"],
+  "part_aom_slow_to_smb_slow": [0.5, "kg kg-1"],
+  "part_aom_to_aom_fast": [0.12, "kg kg-1"],
+  "part_aom_to_aom_slow": [0.88, "kg kg-1"],
+  "residue_type": "",
+  "species": "wheat"
 }
 ```
+
+`species` and `residue_type` name the residue; MONICA doesn't use them in the simulation.
 
 ---
 
@@ -187,22 +180,21 @@ The [`crop-residues` directory in the `monica-parameters` repository](https://gi
 
 Before using a crop residue parameter object, verify that:
 
-- `AOM_DryMatterContent` lies between `0` and `1`.
-- `CorgContent` lies between `0` and `1`, or is omitted to use the `0.45` fallback.
-- `NConcentration`, `AOM_NH4Content`, `AOM_NO3Content`, and `AOM_CarbamidContent` are non-negative.
-- `PartAOM_to_AOM_Fast` and `PartAOM_to_AOM_Slow` lie between `0` and `1`.
-- `PartAOM_to_AOM_Fast` + `PartAOM_to_AOM_Slow` normally equals `1`.
-- `AOM_FastDecCoeffStandard` and `AOM_SlowDecCoeffStandard` are non-negative.
-- `CN_Ratio_AOM_Fast` is `0` for crop residues.
-- `CN_Ratio_AOM_Slow` is greater than zero when the slow-pool fraction is greater than zero.
-- `PartAOM_Slow_to_SMB_Fast` and `PartAOM_Slow_to_SMB_Slow` lie between `0` and `1`.
-- `PartAOM_Slow_to_SMB_Fast` + `PartAOM_Slow_to_SMB_Slow` normally equals `1`.
-- All values already use the documented units because unit strings are not interpreted or converted.
+- `aom_dry_matter_content` lies between `0` and `1`.
+- `organic_carbon_content` lies between `0` and `1`, or is omitted to use the `0.45` fallback.
+- `n_concentration`, `aom_nh4_content`, `aom_no3_content`, and `aom_urea_content` are non-negative.
+- `part_aom_to_aom_fast` and `part_aom_to_aom_slow` lie between `0` and `1`.
+- `part_aom_to_aom_fast` + `part_aom_to_aom_slow` normally equals `1`.
+- `aom_fast_decomposition_coeff_standard` and `aom_slow_decomposition_coeff_standard` are non-negative.
+- `cn_ratio_aom_fast` is `0` for crop residues.
+- `cn_ratio_aom_slow` is greater than zero when the slow-pool fraction is greater than zero.
+- `part_aom_slow_to_smb_fast` and `part_aom_slow_to_smb_slow` lie between `0` and `1`.
+- `part_aom_slow_to_smb_fast` + `part_aom_slow_to_smb_slow` normally equals `1`.
+- Values with a unit use one that fits the parameter (MONICA 4 reports an error otherwise).
 
 ---
 
 ## Current implementation limitations
 
-- `CorgContent` is read from JSON and used during normal execution, but it is not currently included in the Cap'n Proto organic matter parameter schema. Reconstructing residue parameters through that schema can therefore lose the configured value and cause MONICA to use the `0.45` fallback.
-- `AOM_CarbamidContent` is accepted as JSON input and used by the soil organic matter model. However, the current JSON serializer mistakenly emits a duplicate `AOM_NO3Content` property instead of emitting `AOM_CarbamidContent`.
-- For simulated crop residues, the crop's calculated residue N concentration normally overrides the static `NConcentration` value.
+- For simulated crop residues, the crop's calculated residue N concentration normally overrides the static `n_concentration` value.
+- When MONICA writes residue parameters in the MONICA 3 names (a saved model state), `aom_urea_content` is missing (MONICA 3 wrote `AOM_NO3Content` twice instead; MONICA 4 reproduces this). A state saved and loaded again therefore has no urea in such a set.

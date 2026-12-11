@@ -1,4 +1,4 @@
-site_name: MONICA Documentation
+site_name: MONICA 4 Documentation
 site_description: Model for Nitrogen and Carbon in Agro-ecosystems
 site_url: https://zalf-rpm.github.io/monica-documentation/
 repo_url: https://github.com/zalf-rpm/monica-documentation
@@ -18,6 +18,9 @@ theme:
 
 extra:
   generator: false
+  version:
+    provider: mike
+    default: latest
 
 markdown_extensions:
   - toc:
@@ -46,45 +49,52 @@ nav:
   - Overview: index.md
   - User Guide:
       - Overview: user_guide/overview.md
+      - What's new in MONICA 4: user_guide/whats_new.md
       - Installation:
-          - Windows installation: user_guide/installation/windows_installation.md
-          - Windows compilation: user_guide/installation/windows_compilation.md
-          - Linux compilation: user_guide/installation/linux_installation.md
-          - Python Support and Dependencies: user_guide/installation/dependencies_and_python.md
+          - Release packages (Windows, Linux): user_guide/installation/release_packages.md
+          - Building from source: user_guide/installation/building.md
+          - Python support and dependencies: user_guide/installation/dependencies_and_python.md
       - Run MONICA:
-          - Running MONICA from the Command Line: user_guide/how_to_run/command_line.md
+          - Running MONICA from the command line: user_guide/how_to_run/command_line.md
           - Running MONICA in Docker: user_guide/how_to_run/docker.md
-          - Running with Python producer-consumer pipeline: user_guide/how_to_run/python_producer_consumer.md
+          - Running with the Python producer-consumer pipeline: user_guide/how_to_run/python_producer_consumer.md
           - Running MONICA via Rundeck: user_guide/how_to_run/rundeck.md
-      - Configuration:
-          - Overview: user_guide/configuration_files/config_overview.md
-          - sim.json: user_guide/configuration_files/config_sim_json.md
-          - crop.json: user_guide/configuration_files/config_crop_json.md
-          - site.json: user_guide/configuration_files/config_site_json.md
+      - Configuration (format 2):
+          - Overview: user_guide/configuration/overview.md
+          - Run and climate: user_guide/configuration/run_and_climate.md
+          - Site and soil: user_guide/configuration/site_and_soil.md
+          - Model parameters: user_guide/configuration/parameters.md
+          - Library, rotations and worksteps: user_guide/configuration/rotations_and_worksteps.md
+          - Outputs: user_guide/configuration/outputs.md
+          - Modules (Crop2ML): user_guide/configuration/modules.md
+          - Converting from MONICA 3: user_guide/configuration/converting_from_monica_3.md
       - Advanced and Distributed Execution:
-          - MONICA server: user_guide/advanced/monica_server.md
+          - MONICA servers: user_guide/advanced/monica_server.md
           - HPC clusters: user_guide/advanced/hpc.md
           - Singularity: user_guide/advanced/singularity.md
       - MONICA Versions: user_guide/versions.md
       - Troubleshooting:
           - Installation and setup issues: user_guide/troubleshooting/troubleshooting_installation.md
   - Parameter Reference:
+      - Overview: parameters/overview.md
       - Crop Parameters:
           - Overview: parameters/crop_parameters/overview.md
           - Species parameters: parameters/crop_parameters/species_parameters.md
           - Cultivar parameters: parameters/crop_parameters/cultivar_parameters.md
           - Crop residue parameters: parameters/crop_parameters/crop_residue_parameters.md
-      - Soil parameters: 
+      - Soil parameters:
           - Soil organic parameters: parameters/soil_parameters/soil_organic_parameters.md
           - Soil moisture parameters: parameters/soil_parameters/soil_moisture_parameters.md
           - Soil temperature parameters: parameters/soil_parameters/soil_temperature_parameters.md
           - Soil transport parameters: parameters/soil_parameters/soil_transport_parameters.md
-      - Management parameters: 
+      - Management parameters:
           - Mineral fertiliser parameters: parameters/management_parameters/mineral_fertiliser_parameters.md
           - Organic fertiliser parameters: parameters/management_parameters/organic_fertiliser_parameters.md
-      - General parameters: 
-          - Environmental parameters: parameters/general_parameters/environment_parameters.md
-          - Crop parameters: parameters/general_parameters/crop_parameters.md
+      - General parameters:
+          - Environment parameters: parameters/general_parameters/environment_parameters.md
+          - Crop module parameters: parameters/general_parameters/crop_parameters.md
+          - Simulation parameters: parameters/general_parameters/simulation_parameters.md
+      - All names (format 2 reference): parameters/format2_reference.md
   - Validation and Testing: model_testing_and_applications.md
   - Model Science and Algorithm:
       - Soil Processes:

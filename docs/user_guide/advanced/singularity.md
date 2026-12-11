@@ -1,6 +1,6 @@
 # Running MONICA on HPC with Singularity
 
-This guide describes how to run MONICA in an HPC environment using Singularity.
+This guide describes how to run MONICA's Docker image in an HPC environment using Singularity (Apptainer).
 
 The recommended setup uses:
 
@@ -8,6 +8,15 @@ The recommended setup uses:
 - one or more worker jobs on compute nodes, which execute simulations
 
 The same container image is used for both components.
+
+!!! note "MONICA 4"
+    MONICA 4's programs are self-contained Linux executables that need nothing but glibc, so on a cluster a container is optional: the workers and proxies can also run directly from a shared folder ([HPC clusters](hpc.md)). The container setup below works for MONICA 3 and MONICA 4 images alike - they have the same layout, environment variables and ports ([Docker](../how_to_run/docker.md)).
+
+    The images on Docker Hub (`zalfrpm/monica-cluster`) contain MONICA 3 at the time of writing. A MONICA 4 image built locally ([Building from source](../installation/building.md#8-docker)) can be turned into a Singularity image with
+
+    ```bash
+    singularity build /shared/apps/monica/monica-odin.sif docker-daemon://zalfrpm/monica-odin:latest
+    ```
 
 ---
 
@@ -39,7 +48,7 @@ You need:
 Choose a MONICA version that exists as a Docker Hub tag:
 
 ```bash
-VERSION=2.2.1.170
+VERSION=3.6.60.sand_or_clay_0_fix   # a tag of zalfrpm/monica-cluster
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 singularity pull --name "$IMAGE" "docker://zalfrpm/monica-cluster:${VERSION}"
@@ -48,7 +57,7 @@ singularity pull --name "$IMAGE" "docker://zalfrpm/monica-cluster:${VERSION}"
 Store the resulting image in a shared, read-only location:
 
 ```bash
-/shared/apps/monica/monica-cluster_2.2.1.170.sif
+/shared/apps/monica/monica-cluster_3.6.60.sand_or_clay_0_fix.sif
 ```
 
 Verify that the image is available on a compute node:
@@ -79,6 +88,8 @@ The following paths are used inside the container:
 
 The host directories must be accessible and writable by the user running Singularity.
 
+If the requests *include* parameter files (`{"include": "crops/wheat.json"}`, typical for format 2 requests), the workers need the parameters too: bind a shared copy of [monica-parameters](https://github.com/zalf-rpm/monica-parameters) and point `MONICA_PARAMETERS` to it, e.g. add `/shared/data/monica-parameters:/monica-parameters` to the worker's `-B` list and `export SINGULARITYENV_MONICA_PARAMETERS=/monica-parameters`. Requests with all parameter sets inline (typical for MONICA 3 producers) don't need this.
+
 ---
 
 ## 5. Run the Proxy
@@ -103,7 +114,7 @@ Create `run_monica_proxy.sh`:
 #SBATCH --output=monica_proxy_%x_%j.out
 #SBATCH --error=monica_proxy_%x_%j.err
 
-VERSION=2.2.1.170
+VERSION=3.6.60.sand_or_clay_0_fix   # a tag of zalfrpm/monica-cluster
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 LOG_DIR="$HOME/log/supervisor/monica/proxy"
@@ -132,7 +143,7 @@ sbatch run_monica_proxy.sh
 Find the node running the proxy:
 
 ```bash
-squeue -u "$USER" -n monica_proxy -o "%.18i %.20j %.20 B %.10T"
+squeue -u "$USER" -n monica_proxy -o "%.18i %.20j %.20B %.10T"
 ```
 
 Use the node hostname as `PROXY_SERVER` in the worker script. Confirm that the hostname is resolvable and reachable from compute nodes.
@@ -159,7 +170,7 @@ Create `run_monica_worker.sh`:
 #SBATCH --output=monica_worker_%x_%j.out
 #SBATCH --error=monica_worker_%x_%j.err
 
-VERSION=2.2.1.170
+VERSION=3.6.60.sand_or_clay_0_fix   # a tag of zalfrpm/monica-cluster
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 # Replace this with the hostname or IP address of the proxy node
@@ -213,7 +224,7 @@ done
 On a node where direct execution is permitted:
 
 ```shell
-VERSION=2.2.1.170
+VERSION=3.6.60.sand_or_clay_0_fix   # a tag of zalfrpm/monica-cluster
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 PROXY_SERVER=<proxy-hostname-or-ip>
@@ -266,5 +277,5 @@ Common problems include:
 - using a climate-data path that is not shared across compute nodes
 - insufficient permissions on the mounted log directory
 - firewall rules blocking ports `6677` or `7788`
-- requesting fewer CPUs that the configured `monica_instances` value
+- requesting fewer CPUs than the configured `monica_instances` value
 - using a Docker image tag that does not exist

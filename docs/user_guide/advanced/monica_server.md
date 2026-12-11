@@ -1,324 +1,258 @@
-# Understanding the MONICA Server
+# MONICA servers
 
-## ZeroMQ
+Besides `monica-run`, which runs a simulation from a file, MONICA can run as a **server**: it waits for simulation requests, runs them and sends back the results. That is how large numbers of simulations are run - from a [producer-consumer pipeline](../how_to_run/python_producer_consumer.md), in [Docker](../how_to_run/docker.md) or on an [HPC cluster](hpc.md).
 
-[ZeroMQ](https://zeromq.org/) is a messaging library available for many platforms and programming languages. It provides message-based communication between processes and programs.
+| Program | What |
+|---------|------|
+| `monica-zmq-server` | MONICA as a [ZeroMQ](https://zeromq.org) server (JSON messages) |
+| `monica-zmq-proxy` | distributes requests over many ZeroMQ servers and collects their results |
+| `monica-capnp-server` | MONICA as a [Cap'n Proto](https://capnproto.org) service |
+| `monica-capnp-fbp-component` | MONICA as a component of a flow-based programming (FBP) pipeline |
 
-MONICA uses ZeroMQ to exchange JSON messages. A simulation request is an `Env` JSON object containing the information required to run a simulation, including:
+All of them run the same MONICA as `monica-run`, with the same results.
 
-- climate data or climate CSV files paths
-- soil parameters
-- crop parameters
-- simulation configuration
-- requested output events
+---
 
-Climate data can be supplied directly in the message. Alternatively, the MONICA server can load climate data from a CSV string or from one or more CSV file paths.
+## 1. Requests and replies
 
-The `monica-zmq-server` process normally behaves as a stateless worker: 
+### Format 2 and MONICA 3 requests
 
-1. receive one simulation request
-2. runs the simulation
-3. return the result
-4. wait for the next request
+A request is a **format 2 document** - the same as a file for `monica-run` ([Configuration](../configuration/overview.md)) - with everything the server can't read itself inline: the weather as `"climate": {"text": "..."}` or `"data"`, or climate files the server can read. Parameter sets the request *includes* (`{"include": "crops/wheat.json"}`) the server reads from its own parameter directory (`MONICA_PARAMETERS`).
 
-The result is also encoded as JSON. It contains the outputs requested through the simulation configuration, especially `sim.output.events`. Results can additionally contain warnings, errors, and custom identifiers.
+Two keys exist only for servers:
 
-ZeroMQ messages may also be used for control messages, such as `finish` message used to stop a server.
+| Key | Meaning |
+|-----|---------|
+| `custom_id` | any JSON value; returned with the result as `customId`, so a consumer knows which simulation a result belongs to. `{"nodata": true}` (ZeroMQ) returns at once without running. |
+| `shared_id` | (ZeroMQ) a routing id, sent ahead of the result as a message frame - for consumers with a DEALER socket that only want their own results |
+
+MONICA 3's requests (`"type": "Env"`, with `customId` and `sharedId`) still work: the server converts them and gives the same results. The option `--old-env` phases them out without changing the clients at once:
+
+| Option | Effect |
+|--------|--------|
+| `--old-env accept` | (default) MONICA 3 requests are converted and run |
+| `--old-env warn` | they are converted and run, with a warning in each result |
+| `--old-env reject` | they are refused with an error |
+
+`monica-run --resolved request.json env.json` turns a MONICA 3 request saved as a file into a format 2 request (keeping its `custom_id`).
+
+### Results
+
+```jsonc
+{
+  "type": "Output",
+  "customId": {"sowing_year": 1991},
+  "data": [                         // one entry per output event of the request
+    {"origSpec": "\"crop\"", "outputIds": [...], "results": [...]}
+  ],
+  "errors": [],                     // a failed simulation: its errors, no data
+  "warnings": []                    // e.g. old parameter names in the request
+}
+```
+
+With `"rows_as_objects": true` in the request's `output` section, each row of `results` is an object keyed by column name; otherwise `results` has one list per column. `zalfmas_common.model.monica_io` writes them as CSV ([Python support](../installation/dependencies_and_python.md)).
+
+---
+
+## 2. ZeroMQ
+
+[ZeroMQ](https://zeromq.org/) is a messaging library for many languages. MONICA's ZeroMQ server exchanges JSON messages: it receives a request, runs it, sends the result and waits for the next one. One `monica-zmq-server` runs one simulation at a time; to use several cores, start several servers (workers).
 
 ### Addresses and socket roles
 
-ZeroMQ addresses use the following form:
+ZeroMQ addresses look like `transport://host:port`, e.g. `tcp://my-domain.example:6666`. A process that *provides* an endpoint **binds** it; `tcp://*:6666` binds on all network interfaces. A process that uses it **connects** to a concrete host: `tcp://localhost:6666`. A wildcard address (`tcp://*:...`) can only be bound, never connected to.
 
+Both sides must also use matching socket types: REQ/REP for request-reply, PUSH/PULL for a pipeline, ROUTER/DEALER for proxies. ZeroMQ queues messages until a connection exists, so the order in which processes start doesn't matter much.
+
+### `monica-zmq-server` options
+
+| Option | Long option | Default | Description |
+|--------|-------------|---------|-------------|
+| `-h` | `--help` | | show the options |
+| `-v` | `--version` | | show MONICA's and ZeroMQ's versions |
+| `-d` | `--debug` | off | debug output |
+| `-s [ADDRESS]` | `--serve-address` | `tcp://*:6666` | request-reply mode: bind a REP socket |
+| `-p [ADDRESSES]` | `--proxy-address` | `tcp://localhost:6666` | worker mode: connect to a proxy's backend (several addresses separated by commas) |
+| `-i ADDRESSES` | `--input-address` | `tcp://localhost:6666` | pipeline mode: where requests come from |
+| `-bi` / `-ci` | `--bind-input` / `--connect-input` | connect | bind or connect the input socket |
+| `-o ADDRESSES` | `--output-address` | `tcp://localhost:7777` | pipeline mode: where results go (PUSH socket) |
+| `-or ADDRESSES` | `--router-output-address` | | pipeline mode: results through a ROUTER socket |
+| `-bo` / `-co` | `--bind-output` / `--connect-output` | connect | bind or connect the output socket |
+| `-c ADDRESS` | `--control-address` | `tcp://localhost:8888` | subscribe to control messages (`finish` stops the server) |
+| | `--old-env accept\|warn\|reject` | `accept` | MONICA 3 requests: convert, convert with a warning, or refuse |
+| | `--set-cache-mb N` | `64` | memory for parameter sets sent by hash; `0`: no cache |
+
+### Request-reply mode: one server
+
+```bash
+monica-zmq-server -s                       # binds tcp://*:6666
+monica-zmq-server -s tcp://*:5555          # another port
 ```
-transport://host:port
+
+A client connects a REQ socket to `tcp://<server>:6666`, sends a request and waits for its result. Several servers on one host need different ports, and the client must spread the requests over them itself.
+
+### Pipeline mode: separate sockets for requests and results
+
+```bash
+monica-zmq-server -bi -i tcp://*:6666 -bo -o tcp://*:7777
 ```
 
-For example:
+- `-bi -i tcp://*:6666`: bind a PULL socket for requests on port 6666,
+- `-bo -o tcp://*:7777`: bind a PUSH socket for results on port 7777.
 
-```
-tcp://my-domain.example:6666
-```
+A producer connects a PUSH socket to port 6666, a consumer a PULL socket to port 7777. The [producer-consumer example](../how_to_run/python_producer_consumer.md) works like this.
 
-This means that TCP is used to connect to port `6666` on `my-domain.example`.
+The server can also *connect* to endpoints that another process binds (e.g. proxies):
 
-A process the provides an endpoint usually uses `bind`:
-
-```
-tcp://*:6666
+```bash
+monica-zmq-server -ci -i tcp://proxy-host:6677 -co -o tcp://proxy-host:7788
 ```
 
-The `*` means that the process binds to all available network interfaces. A client or worker normally uses `connect` with a concrete hostname or IP address:
+(`-ci` and `-co` are the defaults; connect addresses must name a host, not `*`.)
 
-```
-tcp://localhost:6666
-```
+### Many servers behind proxies
 
-`tcp://*:<port>` is a bind address and must not be used as a connect address.
-
-The communicating processes must agree on both:
-
-- the address and transport
-- compatible ZeroMQ socket patterns, such as `REQ/REP` or `PUSH/PULL`
-
-A ZeroMQ connection may be established before either side is running. ZeroMQ queues messages while the connection is being established, subject to the normal socket and queue limitations.
-
----
-
-### Pipeline mode
-
-In pipeline mode, a producer sends jobs to one or more workers, and workers send results to one or more consumers.
-
-The following diagram shows the PULL/PUSH pipeline configuration:
+`monica-zmq-proxy` binds a *frontend* and a *backend* port and passes messages between them. With two proxies, any number of workers can be started and stopped while producers and consumers keep their addresses:
 
 ```mermaid
-%%{init: {
-  "theme": "base",
-  "flowchart": {
-    "htmlLabels": true,
-    "curve": "linear",
-    "nodeSpacing": 40,
-    "rankSpacing": 35
-  },
-  "themeVariables": {
-    "fontFamily": "inherit",
-    "lineColor": "#546e7a",
-    "edgeLabelBackground": "#ffffff"
-  }
-}}%%
-
-flowchart TB
-    producer(["Producer<br/><b>PUSH</b>"])
-    inputProxy["ZeroMQ<br/>Proxy"]
-
-    worker1["<b>PULL</b><br/>Worker 1<br/><b>PUSH</b>"]
-    worker2["<b>PULL</b><br/>Worker 2<br/><b>PUSH</b>"]
-    workerN["<b>PULL</b><br/>Worker n<br/><b>PUSH</b>"]
-
-    outputProxy["ZeroMQ<br/>Proxy"]
-    consumer(["<b>PULL</b><br/>Consumer"])
-
-    producer -->|Jobs| inputProxy
-
-    inputProxy --> worker1
-    inputProxy --> worker2
-    inputProxy --> workerN
-
-    worker1 --> outputProxy
-    worker2 --> outputProxy
-    workerN --> outputProxy
-
-    outputProxy -->|Results| consumer
-
-    classDef endpoint fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b1b1b
-    classDef proxy fill:#f5f7f8,stroke:#546e7a,stroke-width:1.5px,color:#263238
-    classDef worker fill:#ffffff,stroke:#43a047,stroke-width:1.5px,color:#263238
-
-    class producer,consumer endpoint
-    class inputProxy,outputProxy proxy
-    class worker1,worker2,workerN worker
-
-    linkStyle default stroke:#546e7a,stroke-width:1.5px
+flowchart LR
+    P(["Producer<br/>PUSH"]) -->|"connect :6666"| IP["Input proxy<br/>frontend 6666 / backend 6677"]
+    IP -->|"connect :6677"| W1["Worker 1"]
+    IP --> W2["Worker 2"]
+    IP --> WN["Worker n"]
+    W1 -->|"connect :7788"| OP["Output proxy<br/>frontend 7788 / backend 7777"]
+    W2 --> OP
+    WN --> OP
+    OP -->|"connect :7777"| C(["Consumer<br/>PULL"])
 ```
 
-The diagram uses PULL/PUSH sockets. Start the proxy with `-pps` or `--pull-push-sockets` when using this topology. The proxy's default socket configuration is ROUTER/DEALER and requires compatible clients.
+```bash
+monica-zmq-proxy -pps -f 6666 -b 6677                               # input proxy
+monica-zmq-proxy -pps -f 7788 -b 7777                               # output proxy
+monica-zmq-server -i tcp://proxy-host:6677 -o tcp://proxy-host:7788   # each worker
+```
 
-The input proxy distributes jobs among connected MONICA workers. Each worker runs one simulation at a time and sends its result to the output proxy. The output proxy forwards results to the consumer.
+`-pps` (`--pull-push-sockets`) makes the proxy use PULL/PUSH sockets, as this topology needs. This is the setup of the [Docker image](../how_to_run/docker.md) and of the [HPC setup](hpc.md).
 
-This architecture makes it possible to run multiple MONICA workers in parallel. Multiple producers can send jobs through the input proxy. Multiple consumers can receive results through the output proxy, although aggregation is often easier with a single consumer.
+The proxy's default sockets are ROUTER/DEALER, for request-reply clients spread over workers: clients send REQ requests to the frontend (default port 5555), workers connect with `-p`:
 
-The producer can become a bottleneck if it must construct all simulation environments in one process. This can be addressed by using multiple producers or by moving part of the preparation work elsewhere.
+```bash
+monica-zmq-proxy                                    # frontend 5555, backend 5566
+monica-zmq-server -p tcp://proxy-host:5566          # each worker
+```
+
+### `monica-zmq-proxy` options
+
+| Option | Long option | Default | Description |
+|--------|-------------|---------|-------------|
+| `-h` | `--help` | | show the options |
+| `-v` | `--version` | | show the version |
+| `-pps` | `--pull-push-sockets` | | PULL/PUSH sockets for frontend/backend |
+| `-prs` | `--pull-router-sockets` | | PULL/ROUTER sockets |
+| `-fst TYPE` | `--frontend-socket-type` | `ROUTER` | frontend socket type |
+| `-bst TYPE` | `--backend-type` | `DEALER` | backend socket type |
+| `-f PORT` | `--frontend-port` | `5555` | frontend port |
+| `-b PORT` | `--backend-port` | `5566` | backend port |
+| `-c [PORT]` | `--start-control-node` | `8888` | start a control node on this port |
+| `-d` | `--debug` | | debug output |
+| `-p` | `--pipeline-ports` | | deprecated; the same as `-pps` |
 
 ---
 
-## Running single server in request-reply mode
+## 3. Parameter sets by hash
 
-The simplest server configuration uses ZeroMQ request-reply messaging.
+Most of a request is parameter sets that are the same in every request: the soil profile, the general parameters, the crops. Any of them - a set in `parameters`, `site.soil_profile` (the whole list or a layer), a crop's `species`, `cultivar` or `residue`, a fertiliser - may be sent as its hash instead:
 
-Start the server with its default address:
-
-```
-C:\> monica-zmq-server -s
-```
-
-The server binds a `REP` socket to:
-
-```
-tcp://*:6666
+```jsonc
+{"sha256": "<hash>"}                              // the set the server already has
+{"sha256": "<hash>", "override": {...}}           // with some values changed
 ```
 
-A client must connect to the server using a compatible `REQ` socket:
+The hash is the SHA-256 of the set's canonical JSON text (keys sorted, `", "` and `": "` as separators, numbers and strings written in a fixed way).
 
-```
-tcp://localhost:6666
-```
+The server keeps every set it receives in full, by its hash, in one cache for all requests (it computes the hashes itself, so a hash always means the same content). The cache is limited by `--set-cache-mb N` (default 64 MB, `0`: none); the least recently used sets are dropped first. A request with a hash the server doesn't have isn't run - the result has an error and lists the missing hashes:
 
-The client sends one JSON request and waits for the corresponding JSON response.
-
-A different address can be supplied with `-s` or `--serve-address`:
-
-```
-C:\> monica-zmq-server -s tcp://*:5555
+```jsonc
+{"type": "Output", "customId": ..., "errors": [...], "unknown_hashes": ["5ae2..."]}
 ```
 
-The server now binds to port `5555`.
+and the client sends the request again with those sets in full. `zalfmas_common.model.monica_format2.SetsByHash` does all of this for a client ([Python support](../installation/dependencies_and_python.md#zalfmas-common)):
+
+```python
+from zalfmas_common.model.monica_format2 import SetsByHash
+
+sets = SetsByHash()                 # one per server
+def send(request):                  # request dict -> reply dict, e.g. over a REQ socket
+    socket.send_json(request)
+    return socket.recv_json()
+reply = sets.send(request, send)
+```
+
+Each server - each worker behind a proxy - has its own cache, so behind a proxy a request may reach a worker that doesn't know the sets yet and is sent twice. In a pipeline, where results go to another process, the producer never sees `unknown_hashes`: send the sets in full there. For the Hohenfinow2 example request this saves about 70 % (15.8 KB in full, 4.6 KB by hash). `monica-run` has no cache: a set by hash is an error there.
 
 ---
 
-## Running a single server in pipeline mode
+## 4. Climate and soil from Cap'n Proto services
 
-Pipeline mode uses separate sockets for receiving jobs and sending results.
+Instead of carrying the data, a request can name Cap'n Proto services (by *sturdy ref*) to read the weather and the soil profile from:
 
-To make MONICA bind both endpoints:
-
-```
-C:\> monica-zmq-server -bi -i tcp://*:6666 -bo -o tcp://*:7777
-```
-
-The options mean:
-
-- `-bi`: bind the input socket
-- `-i`: input address
-- `-bo`: bind the output socket
-- `-o`: output address
-
-The input socket uses a `PULL` socket and receives jobs. The output socket uses a `PUSH` socket and sends results.
-
-A producer can connect to the input endpoint:
-
-```
-tcp://localhost:6666
+```jsonc
+"climate": {"capnp": "capnp://<vat id>@host:port/<token>"},   // or a list of them
+"site": {"soil_profile": "capnp://host:port", ...}
 ```
 
-A consumer can connect to the output endpoint:
-
-```
-tcp://localhost:7777
-```
+The ZeroMQ and Cap'n Proto servers, the FBP component and `monica-run` connect to the service, restore the token (without a token, the service is the connection's bootstrap capability) and read a climate `TimeSeries` or a soil `Profile`. Climate from services can be combined with `climate.files`: the services' data is merged in and wins on days both have. MONICA 3 requests do the same with a `capnp://...` in `pathToClimateCSV` and as `SoilProfileParameters`. A service that can't be reached is an error in the result.
 
 ---
 
-## Connecting the server to externally bound endpoints
-
-A MONICA worker can instead connect to endpoints bound by other processes:
+## 5. The Cap'n Proto server
 
 ```
-C:\> monica-zmq-server -ci -i tcp://*:5555 -co -o tcp://*:5556
+monica-capnp-server [options]
 ```
 
-The options mean:
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--help` | | show the options (`-h` is `--host`!) |
+| `-v`, `--version` | | show the version |
+| `-d`, `--debug` | | debug output |
+| `-n`, `--name NAME` | | the service's name |
+| `--description TEXT` | | the service's description |
+| `-h`, `--host HOST` | `localhost` | host or IP address to bind to |
+| `-p`, `--port PORT` | `6666` | port; `0` picks a free one |
+| `-t`, `--srt TOKEN` | a new UUID | a fixed sturdy ref token |
+| `--serve-as-bootstrap` | | serve MONICA itself as the bootstrap capability: clients connect to `capnp://host:port` without a token |
+| `--output_srs` | | print the sturdy ref clients should connect to |
+| `--schemas DIR` | built in | other Cap'n Proto schemas than the built-in ones |
+| `--old-env accept\|warn\|reject` | `accept` | MONICA 3 requests: as for the ZeroMQ server |
+| `--set-cache-mb N` | `64` | the parameter set cache, as for the ZeroMQ server |
 
-- `-ci`: connect the input socket
-- `-i`: input address
-- `-co`: connect the output socket
-- `-o`: output address
-
-In this configuration, another process must bind the endpoints, for example:
-
+```bash
+$ monica-capnp-server -p 6666 --output_srs
+monicaSR=capnp://localhost:6666/6b88cd98-f250-493e-8c6c-9433ae1dac73
 ```
-tcp://*:5555
-tcp://*:5556
+
+A client restores the token through the server's Restorer and calls `run` with the request as JSON text (`env.rest`, a `StructuredText` of type `json`); the result comes back the same way. The schemas are those of [mas_capnproto_schemas](https://github.com/zalf-rpm/mas_capnproto_schemas) (`model/model.capnp`); they are built into the server, so no schema files are needed. In Python, `pycapnp` and `zalfmas_common` connect to sturdy refs.
+
+The C++ server's options for registering with a MAS service registry (`--registrar_sr`, `--reg_name`, ...) are accepted but have no effect.
+
+### The FBP component
+
+`monica-capnp-fbp-component` is MONICA as a component of a flow-based pipeline of ZALF's MAS infrastructure: it reads requests (`Env`) from its `env` input port, runs them, and writes the results (JSON text) to its `result` output port.
+
+```bash
+monica-capnp-fbp-component -O                       # its description and default configuration (JSON)
+monica-capnp-fbp-component --env_in_sr <SR> --result_out_sr <SR> [--config_in_sr <SR>]
 ```
 
-The MONICA processes must connect using a concrete address such as:
-
-```
-tcp://localhost:5555
-tcp://localhost:5556
-```
-
-Do not use `tcp://*:<port>` with `-ci` or `-co`. Wildcard addresses are for binding only.
+or with a single sturdy ref to a port-infos reader as the argument, as the MAS FBP runtime starts components. The configuration (`conf` port) can take the request from an attribute (`from_attr`), send the result in one (`to_attr`), or use an external MONICA service (`monica_sr`).
 
 ---
 
-## Running multiple servers with ZeroMQ proxies
+## 6. Running many servers
 
-For larger workloads, multiple MONICA workers can be connected through two ZeroMQ proxies:
+- [Docker](../how_to_run/docker.md): proxies and workers in one container.
+- [HPC clusters](hpc.md) and [Singularity](singularity.md): proxies on one node, workers on compute nodes.
+- [Rundeck](../how_to_run/rundeck.md) (ZALF): the cluster setup from a web form.
 
-- an input proxy distributes jobs to workers
-- an output proxy collects worker results and forwards them to consumers
-
-The following example uses PULL/PUSH sockets.
-
-Start the input proxy:
-
-```
-C:\> monica-zmq-proxy -pps -f 6666 -b 6677
-```
-
-Start the output proxy:
-
-```
-C:\> monica-zmq-proxy -pps -f 7788 -b 7777
-```
-
-The options are:
-
-- `-pps`: use PULL/PUSH sockets
-- `-f`: frontend port
-- `-b`: backend port
-
-The resulting topology is:
-
-```mermaid
-flowchart TB
-
-    Producer([Producer])
-    Workers([Workers])
-    Consumer([Consumer])
-
-    subgraph Output["Output Proxy"]
-        direction TB
-        OF["Frontend<br/><code>tcp://localhost:7788</code>"]
-        OB["Backend<br/><code>tcp://localhost:7777</code>"]
-    end
-    
-    subgraph Input["Input Proxy"]
-        direction TB
-        IF["Frontend<br/><code>tcp://localhost:6666</code>"]
-        IB["Backend<br/><code>tcp://localhost:6677</code>"]
-    end
-
-    Producer -->|connect| IF
-    Workers -->|connect| IB
-
-    Workers -->|connect| OF
-    Consumer -->|connect| OB
-```
-
-Start each MONICA worker with:
-
-```
-C:\> monica-zmq-server -ci -i tcp://localhost:6677 -co -o tcp://localhost:7788
-```
-
-The producer connects to port `6666` and sends jobs. The workers connect to port `6677`, process the jobs, and send results to port `7788`. The consumer connects to port `7777` and receives the results.
-
-The proxies bind their frontend and backend ports, while producers, consumers, and MONICA workers connect to them. This allows the proxy processes and worker pool to remain running while producers and consumers are started or restarted independently.
-
-The proxy executable defaults to ROUTER/DEALER sockets. When using the PULL/PUSH topology shown above, start it with `-pps`. The older `-p` option is retained for compatibility but is deprecated.
-
----
-
-## Running multiple servers with Docker
-
-The repository includes a Docker-based setup that starts:
-
-- an input proxy
-- an output proxy
-- a configurable number of MONICA worker processes
-
-The number of workers can be configured through the `monica_instances` environment variable. 
-
-The default Docker configuration starts three workers. The default container ports are:
-
-| Purpose                      | Port   |
-|------------------------------|--------|
-| Producer-facing input proxy  | `6666` |
-| Worker-facing input proxy    | `6677` |
-| Consumer-facing output proxy | `7777` |
-
-The Docker workers connect to the internal proxy addresses, while producers and consumers connect to the externally exposed producer and consumer ports.
-
-Refer to the repository's Docker configuration for the current image, environment variables, startup command, and port mappings.
-
-For additional details, see the [ZeroMQ documentation](https://zguide.zeromq.org/).
+For more about ZeroMQ, see the [ZeroMQ guide](https://zguide.zeromq.org/).

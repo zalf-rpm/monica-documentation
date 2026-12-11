@@ -1,0 +1,178 @@
+# Simulation parameters
+
+The simulation parameters switch the crop's responses on and off and configure MONICA's automatic management: automatic irrigation and the automatic N<sub>min</sub> fertilisation. They are the set `parameters.simulation` of a format 2 document. In MONICA 3 they were top-level keys of `sim.json` (`NitrogenResponseOn`, `UseAutomaticIrrigation`, ...); MONICA 4 still reads those names, with a warning.
+
+The simulation's dates (`run.start`, `run.end`) and the soil layers (`site.number_of_layers`, `site.layer_thickness`) are not part of this set in format 2; see [Run and climate](../../user_guide/configuration/run_and_climate.md) and [Site and soil](../../user_guide/configuration/site_and_soil.md).
+
+```jsonc
+"parameters": {
+  "simulation": {
+    "use_secondary_yields": true,
+    "use_nitrogen_response": true,
+    "use_water_deficit_response": true,
+    "use_emergence_moisture_control": true,
+    "use_emergence_flooding_control": true,
+
+    // MONICA's automatic irrigation
+    "use_automatic_irrigation": false,
+    "automatic_irrigation_parameters": {
+      "irrigation_parameters": {
+        "nitrate_concentration": [0, "mg dm-3"],
+        "sulfate_concentration": [0, "mg dm-3"]
+      },
+      "amount": [17, "mm"],
+      "trigger_below_nfc": 0.35
+    },
+
+    // automatic fertilising via the Nmin method
+    "use_n_min_fertilizing": false,
+    "n_min_parameters": {"min": 40, "max": 120, "delay": 10},
+    "n_min_fertilizer": "AN", // an id in library.mineral_fertilizers
+    "n_min_fertilizing_doy": 89
+  }
+}
+```
+
+(from the example `Hohenfinow2-single-run/hohenfinow2.jsonc` of the release package)
+
+---
+
+## Switches and settings
+
+| Format 2 name | Value | Default | Description | MONICA 3 name |
+|---|---|---|---|---|
+| `use_nitrogen_response` | true/false | `true` | Whether nitrogen availability affects crop growth. When enabled, nitrogen shortage can reduce crop development and biomass growth. When disabled, crop growth is not reduced by nitrogen stress, but nitrogen uptake and soil nitrogen processes remain active. | `NitrogenResponseOn` |
+| `use_water_deficit_response` | true/false | `true` | Whether water availability affects crop growth. When enabled, water deficit can reduce crop growth. When disabled, crop growth is not reduced by water stress, but soil water calculations, transpiration, and water uptake remain active. | `WaterDeficitResponseOn` |
+| `use_emergence_moisture_control` | true/false | `true` | Whether topsoil moisture restricts crop emergence. When enabled, emergence progresses only if the topsoil is neither too dry nor above field capacity. | `EmergenceMoistureControlOn` |
+| `use_emergence_flooding_control` | true/false | `true` | Whether standing surface water restricts crop emergence. When enabled, emergence progresses only if the surface water storage is below 0.001 mm. | `EmergenceFloodingControlOn` |
+| `use_frost_kill` | true/false | `true` | Whether frost damage affects crop growth. When enabled, exposure below the crop's lethal temperature threshold progressively reduces assimilation. | `FrostKillOn` |
+| `use_secondary_yields` | true/false | `true` | Whether secondary yields are removed from the harvest residues. When enabled, both primary and secondary yields are excluded from the residue biomass; when disabled, only the primary yield is, and the secondary yield's biomass stays in the residues. | `UseSecondaryYields` |
+| `use_automatic_irrigation` | true/false | `false` | Enables MONICA's automatic irrigation, configured by `automatic_irrigation_parameters` (below). | `UseAutomaticIrrigation` |
+| `automatic_irrigation_parameters` | object |  | The automatic irrigation (below). | `AutoIrrigationParams` |
+| `use_n_min_fertilizing` | true/false | `false` | Enables the automatic N<sub>min</sub> fertilisation, configured by `n_min_parameters`, `n_min_fertilizer` and `n_min_fertilizing_doy` (below). | `UseNMinMineralFertilisingMethod` |
+| `n_min_parameters` | object |  | The limits of the N<sub>min</sub> fertilisation (below). | `NMinUserParams` |
+| `n_min_fertilizer` | object or id |  | The mineral fertiliser of the N<sub>min</sub> fertilisation: an id of `library.mineral_fertilizers`, or a [mineral fertiliser](../management_parameters/mineral_fertiliser_parameters.md) set inline. | `NMinFertiliserPartition` |
+| `n_min_fertilizing_doy` | whole number |  | For winter crops, the day of the year on which the N<sub>min</sub> fertilisation is calculated. | `JulianDayAutomaticFertilising` |
+| `evapotranspiration_method` | text |  `"Penman-Monteith"` | `"FAO-56-Dual"` switches to the FAO-56 dual crop coefficient method, which partitions evapotranspiration into soil evaporation and transpiration. Its options are in the [soil moisture parameters](../soil_parameters/soil_moisture_parameters.md#new-in-monica-4). | `evapotranspiration-method` |
+| `use_automatic_harvest_trigger` | true/false | `false` | Read, but not used by MONICA. Automatic harvests are `AutomaticHarvest` worksteps. | `UseAutomaticHarvestTrigger` |
+| `serialized_state` | object |  | Saving the model's state at the end of a run and starting from a saved state (below; not yet in MONICA 4). | `serializedMonicaState` |
+
+---
+
+## Automatic irrigation
+
+`use_automatic_irrigation` switches the automatic irrigation on, `automatic_irrigation_parameters` configures it. (An `AutomaticIrrigation` workstep does the same for a part of a rotation; its `parameters` have the same keys.)
+
+When `amount` is greater than zero, MONICA applies that fixed amount; otherwise `fill_to_nfc` refills the layers down to `critical_moisture_depth` to that fraction of the plant-available water capacity (nFC). The same depth is used to calculate the trigger.
+
+Irrigation is possible only while a crop is growing and its temperature sum lies within the inclusive range `heat_sum_irrigation_start` to `heat_sum_irrigation_end` of the crop's [cultivar parameters](../crop_parameters/cultivar_parameters.md). `start_date` and `end_date` restrict it further to a range of dates.
+
+| Format 2 name | Value | Unit | Default | Description | MONICA 3 name |
+|---|---|---|---|---|---|
+| `start_date` | date |  | unset | First possible irrigation date. | `startDate` |
+| `end_date` | date |  | unset | Last possible irrigation date. | `endDate`, `stopDate` |
+| `amount` | number | mm | unset | Fixed irrigation amount. When greater than zero, `fill_to_nfc` is ignored. | `amount` |
+| `fill_to_nfc` | number | 0-1 | unset | Refill target, a fraction of the nFC, used when no positive `amount` is given. | `set_to_%nFC` (in percent) |
+| `trigger_below_nfc` | number | 0-1 | unset | Irrigate when the plant-available water is at or below this fraction of the nFC. Required: without it nothing is irrigated. | `threshold` (a fraction), `trigger_if_nFC_below_%` (in percent) |
+| `critical_moisture_depth` | number | m | `0.3` | Depth over which the plant-available water is evaluated; in refill mode also the layers that are refilled. | `calc_nFC_until_depth_m` |
+| `min_days_between_irrigation_events` | whole number | d | `0` | Read, but not used by MONICA. | `minDaysBetweenIrrigationEvents` |
+| `irrigation_parameters` | object |  |  | The irrigation water (below). | `irrigationParameters` |
+
+The irrigation water, `irrigation_parameters` (the same object is the `parameters` of an `Irrigation` workstep):
+
+| Format 2 name | Value | Unit | Default | Description | MONICA 3 name |
+|---|---|---|---|---|---|
+| `nitrate_concentration` | number | mg L-1 | `0` | Nitrate concentration of the irrigation water. | `nitrateConcentration` |
+| `sulfate_concentration` | number | mg L-1 | `0` | Sulfate concentration of the irrigation water. Currently not used by MONICA. | `sulfateConcentration` |
+| `is_drip_irrigation` | true/false |  | `false` | FAO-56 dual Kc only: drip irrigation, whose wetted fraction is reduced by the crop's soil cover (FAO-56 §8.3) on days without rain. | `isDripIrrigation` |
+| `fw` | number | 0-1 |  | FAO-56 dual Kc only: the fraction of the soil surface wetted by the irrigation, for the soil evaporation. | `fw` |
+
+!!! note "Percent and fractions"
+    In format 2 `fill_to_nfc` and `trigger_below_nfc` are fractions: `0.5` is half the nFC. A percentage is written `[50, "%"]`. The MONICA 3 names `set_to_%nFC` and `trigger_if_nFC_below_%` were percentages; MONICA 4 reads them as such.
+
+### Fixed amount irrigation
+
+```jsonc
+"simulation": {
+  "use_automatic_irrigation": true,
+  "automatic_irrigation_parameters": {
+    "start_date": "2024-05-01",
+    "end_date": "2024-08-31",
+    "amount": [17, "mm"],
+    "trigger_below_nfc": [50, "%"],
+    "critical_moisture_depth": [30, "cm"]
+  }
+}
+```
+
+This applies 17 mm whenever the plant-available water in the first 0.3 m is at or below 50 % of the nFC, from 1 May through 31 August.
+
+### Refill irrigation
+
+```jsonc
+"simulation": {
+  "use_automatic_irrigation": true,
+  "automatic_irrigation_parameters": {
+    "irrigation_parameters": {"nitrate_concentration": [10, "mg L-1"]},
+    "trigger_below_nfc": 0.5,
+    "fill_to_nfc": 1.0,
+    "critical_moisture_depth": 0.5
+  }
+}
+```
+
+This refills the first 0.5 m to field capacity whenever the plant-available water over that depth is at or below 50 %. The irrigation water contains 10 mg L-1 nitrate.
+
+---
+
+## Automatic N<sub>min</sub> fertilisation
+
+`use_n_min_fertilizing` switches it on. MONICA calculates a fertiliser recommendation from crop-specific nitrogen targets (the species' `target_n30`, `target_n_sampling_depth`, `sampling_depth`) and the mineral nitrogen already in the soil.
+
+- For non-winter crops, MONICA calculates it when the crop is sown.
+- For winter crops, on the day of the year `n_min_fertilizing_doy`, provided the crop is present on that day.
+
+`n_min_parameters`:
+
+| Format 2 name | Value | Unit | Description | MONICA 3 name |
+|---|---|---|---|---|
+| `min` | number | kgN ha-1 | Minimum fertiliser requirement: smaller ones are skipped. | `min` |
+| `max` | number | kgN ha-1 | Maximum amount applied at once. | `max` |
+| `delay` | whole number | d | Delay before the amount above `max` is applied. | `delayInDays` |
+
+With `{"min": 40, "max": 120, "delay": 10}`, calculated requirements below 40 kgN ha-1 are skipped, up to 120 kgN ha-1 is applied at once, and any surplus 10 days later. If the topsoil is wetter than field capacity, the calculation is postponed.
+
+`n_min_fertilizer` is the fertiliser, as an id of the library or inline:
+
+```jsonc
+"library": {"mineral_fertilizers": {"AN": {"include": "mineral-fertilisers/AN.json"}}},
+"parameters": {
+  "simulation": {
+    "use_n_min_fertilizing": true,
+    "n_min_parameters": {"min": 40, "max": 120, "delay": 10},
+    "n_min_fertilizer": "AN",
+    // or inline:
+    // "n_min_fertilizer": {"id": "my AN", "name": "my own ammonium nitrate", "urea": 0, "nh4": 0.5, "no3": 0.5},
+    "n_min_fertilizing_doy": 89
+  }
+}
+```
+
+---
+
+## Saving and loading the model state
+
+`serialized_state` configures saving MONICA's complete state at the end of a run and starting a run from a saved state (e.g. a spin-up run whose end state starts the scenario runs).
+
+!!! warning "Not yet in MONICA 4"
+    MONICA 4 reads these keys but doesn't save or load the state yet; MONICA 3 does. The keys are listed so that documents converted from MONICA 3 keep them.
+
+| Key | Value | Unit | Description | MONICA 3 name |
+|---|---|---|---|---|
+| `save.at_end` | true/false |  | Save the state at the end of the run. | `atEnd` |
+| `save.path` | text |  | The file to save it to. | `path` |
+| `save.to_json` | true/false |  | Save as JSON (instead of the binary Cap'n Proto form). | `toJson` |
+| `save.no_of_previous_days_serialized_climate_data` | whole number | d | How many days of climate data before the end to save with it. | `noOfPreviousDaysSerializedClimateData` |
+| `load.at_start` | true/false |  | Start from a saved state. | `atStart` |
+| `load.path` | text |  | The file to load it from. | `path` |
+| `load.from_json` | true/false |  | The file is JSON. | `fromJson` |

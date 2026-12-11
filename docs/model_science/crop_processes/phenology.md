@@ -10,14 +10,14 @@ As soon as the required temperature is reached, the developmental stage advances
 
 ## Crop ontogenesis
 
-The plant development is simulated using the principle of heat summation. The effective temperature is limited by a minimum temperature, which is referred to as base temperature. Suitable soil moisture is required for the emergence of the seeds, which is at least 30% of the available water. Ponding at the soil surface would hinder seed emergence. If soil moisture is ideal, the topsoil layer’s temperature will be used for heat summation.
+The plant development is simulated using the principle of heat summation. The effective temperature is limited by a minimum temperature, which is referred to as base temperature. With `use_emergence_moisture_control` (MONICA 3: `EmergenceMoistureControlOn`) the temperature sum before emergence only grows while the top layer's moisture is above the wilting point plus 20 % of the available water and at most field capacity; with `use_emergence_flooding_control` (MONICA 3: `EmergenceFloodingControlOn`) only while no water is ponding at the surface. Both are simulation parameters. Before emergence the soil temperature of the top layer is summed:’s temperature will be used for heat summation.
 
 $$DD_{0, t} = DD_{0,t-1} + (T_{S10} - T_{B0}) \cdot \Delta t$$
 
 $DD_{0, t}$	Actual temperature sum in developmental stage 0	$[^{\circ} C \, d]$<br>
 $DD_{0, t-1}$ Yesterday’s temperature sum in developmental stage 0 $[^{\circ} C \, d]$<br>
-$T_{S10}$ Soil temperature in 0–10 cm depth	$[^{\circ} C]$<br>
-$T_{B0}$ Base temperature developmental stage 0	$[^{\circ} C]$<br>
+$T_{S10}$ Soil temperature of the top layer (0–10 cm with 10 cm layers)	$[^{\circ} C]$<br>
+$T_{B0}$ Base temperature developmental stage 0 (`base_temperature`)	$[^{\circ} C]$<br>
 $\Delta t$ Time step $[d]$<br>
 
 As soon as the crop-specific temperature sum for seed emergence is reached, the following developmental stage is initiated. From this time on the daily mean temperature will be summed up. Stress factors drought and N deficiency accelerate the summation, while vernalisation and day length factors decelerate it:
@@ -51,8 +51,8 @@ $$b_V = \begin{cases}  \frac{(d_V - d_{VT})}{(d_{VR} - d_{VT})} & d_{VT} \geq 1 
 
 $b_V$ Vernalisation factor<br>
 $d_V$ Current number of vernalisation days $[d]$<br>
-$d_{VT}$ Vernalisation threshold $[^{\circ} C \, d]$<br>
-$d_{VR}$ Crop-specific vernalisation requirement $[^{\circ} C \, d]$<br>
+$d_{VT}$ Vernalisation threshold $[d]$<br>
+$d_{VR}$ Crop-specific vernalisation requirement (`vernalization_requirement`, MONICA 3: `VernalisationRequirement`) $[d]$<br>
 
 where
 
@@ -67,8 +67,8 @@ and
 
 $$d_{VT} = min( d_{VR}, 9 ) - 1$$
 
-$d_{VT}$ Vernalisation threshold $[^{\circ} C \, d]$<br>
-$d_{VR}$ Crop-specific vernalisation requirement $[^{\circ} C \, d]$<br>
+$d_{VT}$ Vernalisation threshold $[d]$<br>
+$d_{VR}$ Crop-specific vernalisation requirement $[d]$<br>
 
 The vernalisation factor is always positive.
 
@@ -78,27 +78,27 @@ $$b_D = \frac{N_{photo} - N_{basis}}{N_{req} - N_{basis}}$$
 
 $b_D$ Day length factor<br>
 $N_{photo}$	Photoperiodic day length $[h]$<br>
-$N_{basis}$	Crop-specific base day length $[h]$<br>
-$N_{req}$ Crop-specific day length requirement $[h]$<br>
+$N_{basis}$	Crop-specific base day length (`base_daylength`) $[h]$<br>
+$N_{req}$ Crop-specific day length requirement (`daylength_requirement`) $[h]$<br>
 
 ---
 
 ## Crop-specific phenology
 
-MONICA models the development process through thermal time (the temperature sum) being accumulated throughout six successive stages, starting from sowing up until harvest. The stage 1 (germination) where the soil temperature at a 10 cm soil level determines development. This starts once the soil temperature is above the base temperature (TempBase) and continues until the temperature sum is greater than the threshold for that stage (StageTemperatureSum). At this point, the plant moves into the Stage 2, indicating emergence. Alternatively, the crop may emerge based on the moisture and flooding state of the soil if the variables EmergenceMoistureControlOn and EmergenceFloodingControlOn in sim.json are TRUE.
+MONICA models the development process through thermal time (the temperature sum) being accumulated throughout six successive stages, starting from sowing up until harvest. The stage 1 (germination) where the soil temperature at a 10 cm soil level determines development. This starts once the soil temperature is above the base temperature (`base_temperature`) and continues until the temperature sum is greater than the threshold for that stage (`stage_temperature_sum`, MONICA 3: `StageTemperatureSum`). At this point, the plant moves into the Stage 2, indicating emergence. In addition, the moisture and flooding state of the soil can restrict emergence (`use_emergence_moisture_control`, `use_emergence_flooding_control` in the simulation parameters, see above).
 
 Starting from Stage 2, the use of soil temperature is replaced with Tempavg. In the case when Tempavg is higher than TempBase each day, the temperature sum will increase; otherwise, the crop stays in the same stage. As soon as the accumulated temperature sum surpasses the threshold for that particular stage, the crop moves to the next stage. During this process, both the Julian day and water and nitrogen availability (H2O/N availability) are tracked. The vernalization factor applies only to winter crops and requires that they should have been exposed to a necessary amount of frost days to continue their development. Another limiting factor for the growth process is the length of a day, which distinguishes between long-day and short-day crops. All these criteria should be fulfilled in order for the crop to move to the next stage. In addition, there are limiting factors associated with unfavorable temperature conditions and lack of water and nitrogen needed to develop properly (e.g., grain filling). The values for all these factors are defined in the cultivar-specific JSON files.
 
 ## Phenological events
 
-During simulation, the crop module emits the following phenological events through its event callback.
+During simulation, the crop module emits the following phenological events, which outputs can use (e.g. `{"event": "anthesis", ...}`). The table counts MONICA's internal stages from 0 (stage 0 = sowing to emergence); the stage tables below count from 1. An event fires on the day the marked stage ends.
 
 | Event                    | Trigger                                                                                                      |
 |--------------------------|--------------------------------------------------------------------------------------------------------------|
 | `emergence`              | Transition from internal stage 0 to stage 1.                                                                 |
 | `anthesis`               | Transition from stage 3 to 4 for six-stage crops, or from stage 4 to 5 for seven-stage crops.                |
 | `maturity`               | Transition from stage 4 to 5 for six-stage crops, or from stage 5 to 6 for seven-stage crops.                |
-| `cereal-stem-elongation` | Emitted once when accumulated thermal time reaches `StageTemperatureSum[1] + 0.25 × StageTemperatureSum[2]`. |
+| `cereal-stem-elongation` | Emitted once when the accumulated thermal time reaches `stage_temperature_sum[1] + 0.25 × stage_temperature_sum[2]`. |
 
 The following sections describe the crop-specific phenological development currently implemented in MONICA.
 
@@ -202,9 +202,9 @@ flowchart LR
 |     1     | **emergence**              | germination           | sowing                            | emergence                         |     0     |    9    |                                                                                           |
 |     2     |                            | vegetative growth     | emergence                         | beginning inflorescence emergence |    10     |   50    |                                                                                           |
 |     3     |                            | heading               | beginning inflorescence emergence | beginning male anthesis           |    51     |   60    |                                                                                           |
-|     4     | **anthesis**               | male anthesis         | beginning male anthesis           | beginning female anthesis         |    61     |   64    |                                                                                           |
-|     5     |                            | female anthesis       | beginning female anthesis         | end female anthesis               |    65     |   70    |                                                                                           |
-|     6     |                            | grain filling         | end female anthesis               | physiological maturity            |    71     |   90    |                                                                                           |
+|     4     |                            | male anthesis         | beginning male anthesis           | beginning female anthesis         |    61     |   64    |                                                                                           |
+|     5     | **anthesis**               | female anthesis       | beginning female anthesis         | end female anthesis               |    65     |   70    |                                                                                           |
+|     6     | **maturity**               | grain filling         | end female anthesis               | physiological maturity            |    71     |   90    |                                                                                           |
 |     7     |                            | ripening              | physiological maturity            | harvest                           |    91     |   99    |                                                                                           |
 | &ndash;   | **cereal-stem-elongation** |                       |                                   |                                   |    31     |   31    | Calculated as soon as 25% of the temperature sum required to complete Stage 3 is reached. |
 

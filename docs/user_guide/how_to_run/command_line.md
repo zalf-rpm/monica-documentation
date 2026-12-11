@@ -1,435 +1,211 @@
 # Running MONICA from the Command Line
 
-MONICA can be run as a standalone command-line program on Windows and Linux.
-
-The main executable is `monica-run` which runs a simulation from a `sim.json` configuration file.
+`monica-run` runs a simulation from a file and writes its results. It is the program most users need; the others run MONICA as a service ([MONICA servers](../advanced/monica_server.md)).
 
 ---
 
-## 1. MONICA Executables
+## 1. MONICA's programs
 
-The build and Windows installer provide the following executables:
+| Program | Purpose |
+|---------|---------|
+| `monica-run` | runs a simulation from a format 2 document, from MONICA 3's `sim.json` (with its `crop.json` and `site.json`) or from a saved server request |
+| `monica-zmq-server` | MONICA as a ZeroMQ server |
+| `monica-zmq-proxy` | distributes requests over several ZeroMQ servers |
+| `monica-capnp-server` | MONICA as a Cap'n Proto service |
+| `monica-capnp-fbp-component` | MONICA as a component of a flow-based (FBP) pipeline |
+| `monica-module` | runs a swappable model module (soil temperature, evapotranspiration) on its own - only in a [source build](../installation/building.md) |
 
-| Executable                   | Purpose                                     |
-|------------------------------|---------------------------------------------|
-| `monica-run`                 | Run a local MONICA simulation               |
-| `monica-zmq-proxy`           | Forward and distribute ZeroMQ jobs          |
-| `monica-zmq-server`          | Process MONICA jobs received through ZeroMQ |
-| `monica-capnp-proxy`         | Forward Cap'n Proto RPC requests            |
-| `monica-capnp-server`        | Run MONICA through Cap'n Proto RPC          |
-| `monica-capnp-fbp-component` | MONICA Cap'n Proto FBP component            |
-
-Most users running a local simulation only need **`monica-run`**.
+In a [release package](../installation/release_packages.md) they are in `bin/`. On Windows the programs end in `.exe`; in PowerShell a program in the current folder needs a leading `.\` (`.\monica-run.exe`).
 
 ---
 
-## 2. Basic Usage
+## 2. Running a simulation
 
-A simulation is started by passing a `sim.json` file.
-
-=== "Windows CMD"
-
-    ```cmd
-    monica-run.exe Examples\Hohenfinow2\sim.json
-    ```
-
-=== "PowerShell"
-
-    ```powershell
-    .\monica-run.exe Examples\Hohenfinow2\sim.json
-    ```
+A format 2 document (`"format": "monica/2"`) contains the whole simulation - climate, site and soil, parameters, crop rotation, outputs - or includes parts of it from other files ([Configuration](../configuration/overview.md)):
 
 === "Linux"
 
     ```bash
-    ./monica-run Examples/Hohenfinow2/sim.json
+    cd projects/Hohenfinow2-single-run
+    ../../bin/monica-run hohenfinow2.jsonc
     ```
 
-The paths to `crop.json`, `site.json`, and `climate.csv` are normally read from `sim.json`. Relative paths are resolved to the directory containing `sim.json`.
-
-For the repository examples, use:
-
-```
-./monica-run installer/Hohenfinow2/sim.json
-```
-
-On Windows, the standard installer places the examples in:
-
-```
-%USERPROFILE\MONICA\Examples\Hohenfinow2
-```
-
----
-
-## 3. Output Files
-
-The recommended way to write output to a specific file is the `-o` option:
-
-```
-monica-run.exe -o results.csv Examples\Hohenfinow2\sim.json
-```
-
-```
-./monica-run -o results.csv Examples/Hohenfinow2/sim.json
-```
-
-The output file format and default filename are controlled by the `output` section in `sim.json`.
-
-MONICA also writes simulation output to standard output when no output file is configured. Standard-output redirection is therefore possible:
-
-```
-./monica-run Examples/Hohenfinow2/sim.json > results.csv
-```
-
-However, using `-o` is preferred because the simulation configuration may already enable file output.
-
----
-
-## 4. Command-Line Options
-
-Use `-h` or `--help` to display the available options:
-
-```
-monica-run -h
-```
-
-Current options include:
-
-| Flag  | Long Flag                       | Description                       |
-|-------|---------------------------------|-----------------------------------|
-| `-h`  | `--help`                        | Show help                         |
-| `-v`  | `--version`                     | Show version information          |
-| `-d`  | `--debug`                       | Enable debug output               |
-| `-sd` | `--start-date ISO-DATE`         | Override the climate start date   |
-| `-ed` | `--end-date ISO-DATE`           | Override the climate end date     |
-| `-m`  | `--write-multiple-output-files` | Write one file per output section |
-| `-op` | `--path-to-output DIRECTORY`    | Specify an output directory       |
-| `-o`  | `--path-to-output-file FILE`    | Specify an output file            |
-| `-c`  | `--path-to-crop FILE`           | Specify the crop file             |
-| `-s`  | `--path-to-site FILE`           | Specify the site file             |
-| `-w`  | `--path-to-climate FILE`        | Specify the climate file          |
-
-!!! note
-
-    - Command-line crop, site, and climate paths override the corresponding values from `sim.json`.
-
----
-
-## 5. Examples
-
-### Enable debug output
-
-=== "Windows CMD"
+=== "Windows (cmd)"
 
     ```cmd
-    monica-run.exe -d Examples\Hohenfinow2\sim.json
+    cd projects\Hohenfinow2-single-run
+    ..\..\bin\monica-run.exe hohenfinow2.jsonc
     ```
 
-=== "PowerShell"
+=== "Windows (PowerShell)"
 
     ```powershell
-    .\monica-run.exe -d Examples\Hohenfinow2\sim.json
+    cd projects\Hohenfinow2-single-run
+    ..\..\bin\monica-run.exe hohenfinow2.jsonc
     ```
 
-=== "Linux"
+Paths in a document - the climate files, the output file, included files - are relative to the document, so it runs from any folder. Included parameter sets (`{"include": "crops/wheat.json"}`) are found in the parameter directory: `MONICA_PARAMETERS`, or the package's `monica-parameters/` ([where MONICA finds its parameters](../installation/release_packages.md#5-where-monica-finds-its-parameters)).
 
-    ```bash
-    ./monica-run -d Examples/Hohenfinow2/sim.json
-    ```
+### MONICA 3 files
 
-### Select an output file
+`monica-run` still runs MONICA 3's three files. Give it the `sim.json`; the paths of `crop.json`, `site.json` and the climate file are taken from it, relative to its folder:
 
-```bash 
-monica-run -o results.csv Examples/Hohenfinow2/sim.json
+```bash
+monica-run sim.json
 ```
 
-### Override crop, site, and climate files
+MONICA converts them to a format 2 document first and runs that, with the same results as MONICA 3. To move to format 2 for good, convert them once with `--convert` ([below](#4-converting-and-inspecting)). A server request saved as a file (`"type": "Env"`) runs the same way.
 
-=== "Windows CMD"
+### Files with comments: `.jsonc`
 
-    ```cmd
-    monica-run.exe -c alt_crop.json -s alt_site.json -w alt_climate.csv Examples\Hohenfinow2\sim.json
-    ```
-
-=== "PowerShell"
-
-    ```powershell
-    .\monica-run.exe -c alt_crop.json -s alt_site.json -w alt_climate.csv Examples\Hohenfinow2\sim.json
-    ```
-
-=== "Linux"
-
-    ```bash
-    monica-run -c alt_crop.json -s alt_site.json -w alt_climate.csv Examples/Hohenfinow2/sim.json
-    ```
-
-### Restrict the simulation period
-
-```
-monica-run -sd 1995-01-01 -ed 1995-12-31 Examples/Hohenfinow2/sim.json
-```
-
-### Write one file per output section
-
-```
-monica-run -m Examples/Hohenfinow2/sim.json
-```
+A file named `.jsonc` may contain comments (`// ...`, `/* ... */`) and trailing commas. A `.json` file must be strict JSON; a comment in it is an error that says to rename the file to `.jsonc`.
 
 ---
 
-## 6. Windows Installation and PATH
+## 3. Where the results go
 
-The Windows installer adds the MONICA executable directory to the user `PATH`.
+The document's `output` section says what is written and where ([Outputs](../configuration/outputs.md)):
 
-After installation, open a new CMD or PowerShell window before running MONICA.
-
-If MONICA is not found, run it using its full installation path or add the installation directory to the user PATH manually. The executable installation directory is normally:
-
-```
-%LOCALAPPDATA%\MONICA
-```
-
-The examples, parameters, and conversion tools are installed below:
-
-```
-%USERPROFILE%\MONICA
-```
-
-For PowerShell, an executable in the current directory must normally be prefixed with `.\`:
-
-```
-.\monica-run.exe .\sim.json
-```
-
-Windows uses `\` as the usual path separator. Linux uses `/`.
-
----
-
-## 7. Directory-Based Execution
-
-A typical simulation directory contains:
-
-```
-config/
-├── sim.json
-├── site.json
-├── crop.json
-└── climate.csv
-```
-
-The `sim.json` file should reference the other files, for example:
-
-```json
-{
-  "crop": "crop.json",
-  "site": "site.json",
-  "climate": "climate.csv"
+```jsonc
+"output": {
+  "write_file": true,
+  "file": "sim-out.csv",          // relative to the document
+  "file_per_event": false,         // true: a file per event, sim-out_daily.csv, sim-out_crop.csv, ...
+  "events": [ ... ]
 }
 ```
 
-Run the simulation with:
+- With `"write_file": true`, the results go to `output.file`.
+- Without a file they go to the console (standard output), so they can be redirected: `monica-run sim.jsonc > results.csv`.
+- `-o FILE` writes to `FILE` instead, relative to the current folder.
+- An event with a `"file"` of its own always goes there.
 
-```
-monica-run config/sim.json
-```
-
-Relative crop, site, and climate paths are resolved relative to the directory containing `sim.json`.
-
----
-
-## 8. Converting HERMES Configuration to MONICA JSON
-
-The repository and Windows installer include the Python converter:
-
-```
-monica-ini-to-json/
-├── monica-ini-to-json.py
-├── conversion-template-sim.json
-├── conversion-template-site.json
-└── conversion-template-crop.json
-```
-
-The converter reads a HERMES-style `monica.ini` file and generates:
-
-- `sim-from-monica-ini.json`
-- `site-from-monica-ini.json`
-- `crop-from-monica-ini.json`
-- `climate-from-monica-ini.csv`
-
-The output files are written to the directory containing `monica.ini`.
+Messages - errors and warnings - go to standard error, so they never end up in the results.
 
 ---
 
-### 8.1 Requirements
+## 4. Converting and inspecting
 
-The converter requires Python 3.
+| Command | Does |
+|---------|------|
+| `monica-run --convert new.jsonc sim.json` | converts `sim.json` with its `crop.json` and `site.json` into one format 2 document, `new.jsonc`, and stops. The new document gives the same results. |
+| `monica-run --resolved resolved.jsonc doc.jsonc` | writes the document MONICA actually runs and stops: every include read, every `override` applied, library ids replaced, old names renamed, the command-line options applied, all values in MONICA's units. Works for format 2 documents, `sim.json` and saved requests. |
+| `monica-run --schema monica-format2.schema.json` | writes the JSON Schema of format 2, for editors (completion, units, checks while typing) |
+| `monica-run --reference reference.md` | writes the reference of every format 2 parameter, its value, unit and old names (Markdown) |
+| `monica-run --convert-parameters DIR` | converts the parameter files in `DIR` (crops, crop residues, fertilisers, general; e.g. a copy of monica-parameters) to format 2 names, in place |
 
-Check the installed Python version with:
+`--convert` keeps the old files' explanations (`"__..."` keys) as comments and warns about every value whose meaning needed a guess. `--resolved` is the best way to check what a document really means: the output is a complete, self-contained format 2 document that can be run again (with the climate files as absolute paths, so from any folder), compared or changed by a script.
 
-```
-python --version
-```
-
-On systems where Python 3 is invoked as `python3`:
-
-```
-python3 --version
+```bash
+monica-run --convert hohenfinow2.jsonc old-format/sim.json
+monica-run hohenfinow2.jsonc
+monica-run --resolved check.jsonc hohenfinow2.jsonc
 ```
 
 ---
 
-### 8.2 Running the Converter
-
-From the converter directory:
-
-=== "Windows CMD"
-
-    ```cmd
-    python monica-ini-to-json.py monica.ini=C:\path\to\monica.ini
-    ```
-=== "Linux"
-
-    ```bash
-    python3 monica-ini-to-json.py monica.ini=/path/to/monica.ini
-    ```
-
-The default template is:
+## 5. Options
 
 ```
-./conversion-template-sim.json
+monica-run [options] path-to-document
 ```
 
-Therefore, if the script is run from another directory, provide the full path to the template:
+| Option | Long option | Description |
+|--------|-------------|-------------|
+| `-h` | `--help` | show the options |
+| `-v` | `--version` | show the version |
+| `-d` | `--debug` | debug output; also shows the warnings of reading the parameter sets |
+| `-sd DATE` | `--start-date DATE` | start the simulation on this day (`YYYY-MM-DD`) instead of the document's `run.start` |
+| `-ed DATE` | `--end-date DATE` | end it on this day instead of `run.end` |
+| `-o FILE` | `--path-to-output-file FILE` | write the results to `FILE` |
+| `-w FILE` | `--path-to-climate FILE` | read the weather from `FILE` instead of the document's climate files |
+| `-r FILE` | `--resolved FILE` | write the resolved document to `FILE` and stop (see above) |
+| | `--convert FILE` | convert `sim.json` (+ `crop.json`, `site.json`) to the format 2 document `FILE` and stop |
+| | `--schema FILE` | write format 2's JSON Schema and stop |
+| | `--reference FILE` | write format 2's parameter reference (Markdown) and stop |
+| | `--convert-parameters DIR` | convert a parameter directory to format 2 names, in place, and stop |
+| `-c FILE` | `--path-to-crop FILE` | MONICA 3 files only: use this `crop.json` instead of the one `sim.json` names |
+| `-s FILE` | `--path-to-site FILE` | MONICA 3 files only: use this `site.json` instead |
+| `-m` | `--write-multiple-output-files` | old: a file per event; prints a warning. Use `"file_per_event": true` in the `output` section. |
+| `-op DIR` | `--path-to-output DIR` | old, kept for compatibility; doesn't change where the output file goes. Use `-o` or `output.file`. |
 
-```
-python3 monica-ini-to-json.py monica.ini=/path/to/monica.ini sim.json=/path/to/conversion-template-sim.json
-```
+Without any argument, `monica-run` shows the options. `-sd`, `-ed`, `-d` and `-w` also work with `--resolved`: the resolved document contains them.
 
-Arguments use the following format:
+### Examples
 
-```
-name=value
-```
+Run only 1995:
 
-Do not add spaces around the `=` character.
-
----
-
-### 8.3 Displaying Converter Options
-
-Use `-h`:
-
-```
-python3 monica-ini-to-json.py -h
-```
-
-The available arguments are:
-
-```
-monica.ini=path-to-monica.ini
-sim.json=path-to-template-sim.json
-out-suffix=suffix-to-append-to-output-files
+```bash
+monica-run -sd 1995-01-01 -ed 1995-12-31 hohenfinow2.jsonc
 ```
 
-Defaults:
+Write the results to another file:
 
+```bash
+monica-run -o results/run1.csv hohenfinow2.jsonc
 ```
-monica.ini=./monica.ini
-sim.json=./conversion-template-sim.json
-out-suffix=-from-monica-ini
+
+Run the same document with another weather file:
+
+```bash
+monica-run -w climate-warmer.csv -o warmer.csv hohenfinow2.jsonc
+```
+
+Run MONICA 3 files with another crop rotation:
+
+```bash
+monica-run -c crop-rotation2.json sim.json
 ```
 
 ---
 
-### 8.4 Changing the Output Suffix
+## 6. Messages and exit codes
 
-To use a custom suffix:
-
-```
-python3 monica-ini-to-json.py monica.ini=/path/to/monica.ini out-suffix=-converted
-```
-
-This produces files such as:
+`monica-run` exits with **0** when the simulation ran and its results were written, and with **1** after an error. Errors name where the problem is:
 
 ```
-sim-converted.json
-site-converted.json
-crop-converted.json
-climate-converted.csv
+Error parsing JSON (sim.json:2:26): a trailing comma isn't JSON - a .json file is strict JSON (comments, trailing commas and the like: name it .jsonc)
+format 2: site: unknown key 'latitud' - did you mean 'latitude'?
+format 2: library.crops.WW.species: couldn't include '/path/to/monica-parameters/crops/wheet.json'
 ```
 
-To disable the suffix:
+Warnings don't stop the run:
 
 ```
-python3 monica-ini-to-json.py monica.ini=/path/to/monica.ini out-suffix=
+format 2: parameters.simulation: 'frost_kill_on' is the old name of 'use_frost_kill'
+Climate data warning: tmin > tmax on 2 day(s), the first on 1991-10-28 - check the column mapping and units.
 ```
 
-Review the output carefully before overwriting existing configuration files.
+More about errors: [Troubleshooting](../troubleshooting/troubleshooting_installation.md).
 
 ---
 
-### 8.5 Climate Date Handling
+## 7. Environment variables
 
-The converted combines the yearly HERMES weather files into one climate CSV file.
+| Variable | Meaning |
+|----------|---------|
+| `MONICA_PARAMETERS` | the parameter directory (`${MONICA_PARAMETERS}` in a document is replaced by it). Without it, MONICA uses `monica-parameters/` next to its `bin/` folder. |
+| `MONICA_MODULE_PLUGINS` | plugin libraries with additional model modules, separated like `PATH` ([Modules](../configuration/modules.md)) |
+| `MONICA_CAPNP_SCHEMA_DIR` | Cap'n Proto schemas to use instead of the built-in ones (only needed for special setups) |
 
-The simulation start and end years are read from the `[simulation_time]` section of `monica.ini`. The converter:
-
-1. Reads the climate file for each year in that range.
-2. Combines the records into one climate file.
-3. Sets MONICA's `start-date` and `end-date` options to January 1 and December 31 of the selected years.
-
-The converter does not generally remove individual rows outside arbitrary start and end dates.
-
-Radiation handling is as follows:
-
-- If any positive global-radiation value is found, the output keeps global radiation and removes sunhours.
-
-- If no positive global-radiation value is found but sunhours are present, the output keeps sunhours and removes global radiation.
-
-- If neither value is present, both columns may remain.
+Any `${NAME}` in a path of a document is replaced by the environment variable `NAME`.
 
 ---
 
-### 8.6 Two-Digit Year Interpretation
+## 8. Modules on their own: `monica-module`
 
-The converter uses the following rules:
+`monica-module`, built from source, runs one of MONICA's swappable modules (soil temperature, evapotranspiration) without MONICA, on inputs from a file - for example to compare a Crop2ML model with its reference implementation:
 
-```python
-YEAR_BORDERS = [[0, 30, 2000], [31, 99, 1900]]
-YEAR_SUFFIX_DIGITS = 3
+```bash
+monica-module run soil_temperature Monica_SoilTemp input.json out.csv
+monica-module run evapotranspiration Monica_Evapotranspiration input.json out.csv
+monica-module from-sim sim.json input.json       # the soil temperature input from a MONICA 3 sim.json
 ```
 
-This means:
-
-- Two-digit years from `00` through `30` are interpreted as 2000-2030.
-- Two-digit years from `31` through `99` are interpreted as 1931-1999.
-- Climate filenames use the last three digits of the year.
-
-For example:
-
-- `020506` → `2006-05-02`
-- `020598` → `1998-05-02`
+`monica-module` without arguments lists the modules it knows. More in [Modules](../configuration/modules.md).
 
 ---
 
-### 8.7 Converter Limitations
+## 9. Converting HERMES files
 
-The generated files must be reviewed manually.
-
-Important considerations include:
-
-- `incorporate = 1` creates an `OrganicFertilization` workstep.
-- `incorporate = 0` creates a `MineralFertilization` workstep.
-- Crop references use the form:
-```json
-["ref", "crops", "crop-name"]
-```
-
-- Fertilizer references use the form:
-```json
-["ref", "fert-params", "fertilizer-name"]
-```
-
-The referenced crop and fertilizer names must exist in the configured parameter files or templates.
-
-The converter currently processes the first crop rotation found in the HERMES crop-rotation file. Verify the resulting crop rotation, fertilization, irrigation, tillage, climate, and date settings before using the generated configuration for production simulations.
+The Python converter `monica-ini-to-json`, which turns a HERMES `monica.ini` with its weather files into MONICA 3 files, is part of MONICA 3 ([MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/user_guide/how_to_run/command_line/#8-converting-hermes-configuration-to-monica-json)). Its result runs with MONICA 4 as it is, and `monica-run --convert` turns it into a format 2 document.

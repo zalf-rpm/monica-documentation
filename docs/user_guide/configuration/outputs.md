@@ -1,0 +1,274 @@
+# Outputs
+
+The `output` section says **what** MONICA writes (the columns), **when** (the
+events), and **where** (the files).
+
+```jsonc
+"output": {
+  "file": "sim-out.csv",
+  "events": [
+    {"event": "daily", "columns": ["Date", "Stage", "LAI", ["Mois", [1, 3]], "Precip"]},
+    {"event": "yearly", "columns": ["Year", ["Recharge", "SUM"], ["NLeach", "SUM"]]},
+    {"event": "crop", "file": "crops.csv",
+     "columns": ["Crop", ["Date|sowing", "FIRST"], ["Date|harvest", "LAST"], ["Yield", "LAST"]]}
+  ]
+}
+```
+
+---
+
+## Files
+
+| Key | Default | Description |
+|---|---|---|
+| `file` | none | the output file, relative to the document. Without a file the results go to the screen (stdout) |
+| `write_file` | `true` if a file is given | `false`: nothing is written to a file |
+| `file_per_event` | `false` | `true`: every event without a `file` of its own goes to a file named after `file` and the event: `sim-out_daily.csv`, `sim-out_crop.csv` |
+| `csv` | | the CSV options below |
+| `events` | | the list of events and their columns |
+| `rows_as_objects` | `false` | for server replies: each row as a JSON object keyed by the column names, instead of one list per column |
+
+An event with its own `"file"` (relative to the document) is written there,
+with only its rows. The events without one go to `file`, one section after
+the other, each headed by the event's name:
+
+```text
+"yearly"
+Year,Recharge,NLeach
+[],[mm],[kgN ha-1]
+1991,74.6,3.1
+...
+```
+
+(MONICA 3: `path-to-output` + `file-name` were relative to the working
+directory; format 2's `file` is relative to the document. `monica-run -m`
+still works and means `file_per_event`.)
+
+### CSV options (`csv`)
+
+| Key | Default | Description |
+|---|---|---|
+| `separator` | `","` | the column separator |
+| `include_header_row` | `true` | a row with the column names |
+| `include_units_row` | `true` | a row with the units, e.g. `[kgDM ha-1]` |
+| `include_aggregation_rows` | `false` | two rows with the columns' definitions, as MONICA understood them and as given |
+| `precision` | `6` | significant digits of the numbers |
+
+The defaults differ from MONICA 3's (which had no rows and no separator
+unless they were set); the converter writes the old settings into the
+document.
+
+---
+
+## Events: when a row is written
+
+Each entry of `events` is `{"event": ..., "columns": [...]}` and produces one
+section (or file). The event is one of
+
+| Event | Meaning |
+|---|---|
+| `"daily"` | a row every day |
+| `"monthly"` | a row per month, aggregated over the month |
+| `"yearly"` | a row per year, aggregated over the year |
+| `"run"` | one row, aggregated over the whole simulation |
+| `"crop"` | a row per crop, aggregated from sowing to harvest |
+| `"xxxx-03-31"` | a row on every date that matches; `xxxx` is any year, `xx` any month or day; a day beyond the month's end is its last day (`xxxx-xx-31`) |
+| a workstep or crop event | a row when it happens: `"Sowing"`, `"Harvest"`, `"Cutting"`, `"MineralFertilization"`, `"OrganicFertilization"`, `"Tillage"`, `"Irrigation"`, `"AutomaticIrrigation"`, `"SetValue"`, `"emergence"`, `"anthesis"`, `"maturity"`, `"cereal-stem-elongation"`, `"Stage-1"`, `"Stage-2"`, ... |
+| `["at", "Stage", "=", 2]` | a row each day the condition holds; short: `["Stage", "=", 2]`, also with layers: `[["Mois", 1], "<", 0.15]` |
+| `["while", "Stage", "=", 5]` | aggregated over the days the condition holds |
+| an object | `start`/`end` (the event is active between these dates), `from`/`to` (aggregate from one event or date to another), `at`, `while` |
+
+Examples of the object form:
+
+| Event | Meaning |
+|---|---|
+| `{"from": "Sowing", "to": "anthesis"}` | aggregated from sowing to anthesis |
+| `{"start": "xxxx-05-01", "end": "xxxx-07-31", "at": "xxxx-xx-15"}` | on the 15th of May, June and July |
+| `{"from": "Sowing", "to": "anthesis", "while": ["ETa/ETc", "<", 0.4]}` | aggregated from sowing to anthesis, on the days with drought stress |
+
+The shortcuts are: `"daily"` = `{"at": "xxxx-xx-xx"}`, `"monthly"` =
+`{"from": "xxxx-xx-01", "to": "xxxx-xx-31"}`, `"yearly"` = `{"from":
+"xxxx-01-01", "to": "xxxx-12-31"}`, `"crop"` = `{"from": "Sowing", "to":
+"Harvest"}`, `"run"` = from the first to the last day.
+
+!!! tip
+
+    With `file_per_event`, give an event in the object or list form a
+    `"file"` of its own - its name would otherwise become the file name.
+
+---
+
+## Columns: what is written
+
+A column is an **output id** - a name such as `"Yield"` or `"Mois"` - with
+optional layers or an organ, an aggregation, and a display name:
+
+| Column | Meaning |
+|---|---|
+| `"LAI"` | the value |
+| `["Precip", "SUM"]` | aggregated over the event's period |
+| `["Mois", 1]` | layer 1 (layers count from 1) |
+| `["Mois", [1, 3]]` | layers 1 to 3, one column each (`Mois_1`, `Mois_2`, `Mois_3`) |
+| `["Mois", [1, 3, "AVG"]]` | one value from layers 1 to 3 |
+| `["Mois", {"depth": [0, 0.3]}]` | one value from the soil from 0 to 0.3 m, whatever the layers |
+| `["Mois", [1, 9, "AVG"], "LAST"]` | layers 1 to 9 averaged each day, the last day of the period |
+| `["OrgBiom", "Leaf"]` | an organ: `Root`, `Leaf`, `Shoot`, `Fruit`, `Struct`, `Sugar` |
+| `["OrgBiom", "Leaf", "MAX"]` | an organ, aggregated |
+| `"Date\|sowing"` | a display name: the column is called `sowing` |
+
+Output ids are case-sensitive; operations and organs aren't.
+
+### Aggregation over time
+
+For an event with a period (`monthly`, `yearly`, `crop`, `run`, `from`/`to`,
+`while`), each column is aggregated over the period:
+
+| Operation | |
+|---|---|
+| `AVG` | the mean (the default for numbers) |
+| `SUM` | the sum - for fluxes such as `Precip`, `Act_ET`, `Recharge`, `NLeach` |
+| `MIN`, `MAX`, `MEDIAN` | |
+| `FIRST`, `LAST` | the value on the first or the last day (use them for texts: `["Date", "LAST"]`, `["Crop", "FIRST"]`) |
+
+For an event without a period (`daily`, a date, a workstep event) the
+operation has no effect.
+
+### Layers and depth ranges
+
+A value per soil layer (`Mois`, `NO3`, `STemp`, `SOC`, ...) needs layers or a
+depth range. A **layer range** `[from, to, op]` gives one column per layer,
+or with `op` one value:
+
+| `op` | one value from the layers |
+|---|---|
+| `AVG` | the mean |
+| `SUM` | the sum - for amounts per layer, e.g. `Nmin` [kgN ha-1] |
+| `INT` | the integral: value × layer thickness, summed - for values per volume, e.g. `NO3` [kgN m-3] gives kgN m-2, `Mois` [m3 m-3] gives m of water |
+| `MIN`, `MAX`, `MEDIAN`, `FIRST`, `LAST` | |
+
+A **depth range** `{"depth": [from, to, op]}` (depths in m, or `[30, "cm"]`)
+takes the parts of the layers between the two depths, whatever the layer
+thickness - so the same output works with 10 cm and 5 cm layers. `op` is
+`AVG` (by thickness, the default), `INT`, `SUM` (each layer adds its share),
+`MIN`, `MAX`, `MEDIAN`, `FIRST` or `LAST`.
+
+```jsonc
+["Mois", {"depth": [0, 0.3]}],                            // mean moisture 0-30 cm [m3 m-3]
+["Mois|water_0_90cm", {"depth": [0, [90, "cm"], "INT"]}], // water 0-90 cm [m]
+["NO3|no3_0_30cm", {"depth": [0, 0.3, "INT"]}],           // nitrate-N 0-30 cm [kgN m-2]
+["Nmin", {"depth": [0, 0.9, "SUM"]}]                      // mineralisation 0-90 cm [kgN ha-1]
+```
+
+MONICA warns about a `SUM` over a depth of a value per volume (it grows with
+thinner layers) and about an `INT` of a value that isn't per volume.
+`RootDep` is the rooting depth in layers, `RootingDepth` in m.
+
+### Any model value by its path
+
+Besides the output ids, a column can name any value of the model by its
+**path** - the same names as in the parameters:
+
+```jsonc
+"soil_moisture.actual_evapotranspiration",
+["soil_column.layers.moisture", [1, 3]],
+{"path": "current_crop_module.leaf_area_index", "name": "LAI"}
+```
+
+The object form has these keys:
+
+| Key | |
+|---|---|
+| `path` | the model value |
+| `name` | the column name (default: the path) |
+| `unit` | the unit shown (default: the value's own) |
+| `layers` | as above: `1`, `[1, 3]`, `[1, 3, "AVG"]`, `{"depth": [0, 0.3]}` |
+| `organ` | for a value per organ |
+| `agg` | the aggregation over time |
+| `round` | decimal places |
+| `calc` | a calculation, see below |
+
+The paths start with the parts of the model: `soil_column` (and its
+`layers`), `soil_moisture`, `soil_organic`, `soil_transport`,
+`current_crop_module`, `climate_data.#last` (today's weather), and
+`modules.<process>_drivers.<name>` for [modules](modules.md).
+
+### Calculations: `calc`
+
+A column in the object form can calculate with other values:
+
+```jsonc
+{"path": "soil_moisture.actual_evapotranspiration", "name": "ETa/ET0", "unit": "1",
+ "calc": [["/", "soil_moisture.reference_evapotranspiration"]], "agg": "AVG"},
+{"path": "climate_data.#last.tmax", "name": "hot_days", "unit": "d",
+ "calc": [">=", 30], "agg": "SUM"}
+```
+
+`calc` is a list of steps applied left to right, without precedence; a single
+step may be written without the outer list. A step is `[operator, operand]`
+or `[function]`, with the operators and functions of the
+[climate columns](run_and_climate.md#calculations-calc) (comparisons give 1 or
+0). An operand is a number or another output in any column form - also an
+object with its own `calc`, which is how to write brackets. The steps are
+applied each day; the aggregation over time (`agg`) then works on the
+results. Values per layer are combined layer by layer.
+
+The arithmetic follows IEEE: a division by zero gives `inf`, `0/0` gives
+`NaN`, and the CSV shows them.
+
+!!! note
+
+    An unknown output id or path is left out with a message, e.g.
+    `parse_output_ids: ignoring output "Tavgg" - no field "Tavgg" on Monica_Model`.
+    (MONICA 3 left it out silently.)
+
+---
+
+## Common output ids
+
+The complete list is in MONICA's output table
+([`build_output.odin`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/build_output.odin),
+[`output_paths.odin`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/output_paths.odin));
+the MONICA 3 documentation describes them by topic. The output ids are the
+same in MONICA 3 and 4.
+
+| Id | Unit | |
+|---|---|---|
+| `Date`, `Year`, `Month`, `DOY` | | the date |
+| `Crop` | | the crop's name |
+| `CM-count` | | the number of the cultivation method |
+| `Stage` | | the development stage (from 1) |
+| `TempSum` | °C d | temperature sum |
+| `AbBiom` | kgDM ha-1 | aboveground biomass |
+| `OrgBiom` (organ) | kgDM ha-1 | biomass of an organ |
+| `Yield`, `SecondaryYield` | kgDM ha-1 | primary and secondary yield |
+| `LAI` | m2 m-2 | leaf area index |
+| `Height` | m | crop height |
+| `RootingDepth`, `EffRootDep` | m | rooting depth, effective rooting depth |
+| `AbBiomN`, `YieldN` | kgN ha-1 | N in the aboveground biomass, in the yield |
+| `Protein` | kg kg-1 | raw protein concentration |
+| `ActNup`, `SumNUp` | kgN ha-1 | N uptake, cumulated |
+| `NFixed` | kgN ha-1 | biologically fixed N |
+| `Tra`, `TraDef` | mm, 0-1 | transpiration, transpiration deficit (water stress) |
+| `ETa/ETc` | | actual / potential evapotranspiration |
+| `NDef`, `HeatRed`, `FrostRed`, `OxRed` | 0-1 | stress factors: N, heat, frost, oxygen |
+| `GPP`, `NPP`, `Ra` | kgC ha-1 | gross and net primary production, autotrophic respiration |
+| `Mois` (layers) | m3 m-3 | soil moisture |
+| `PASW` (layers) | m3 m-3 | plant-available soil water |
+| `STemp` (layers), `SurfTemp` | °C | soil and surface temperature |
+| `NO3`, `NH4`, `NO2`, `Carb` (layers) | kgN m-3 | nitrate, ammonium, nitrite, urea |
+| `N` (layers) | kgN m-3 | mineral N |
+| `Nmin` (layers) | kgN ha-1 | net N mineralisation |
+| `SOC` (layers) | kgC kg-1 | soil organic carbon |
+| `SOC-X-Y` (layers) | gC m-2 | soil organic carbon |
+| `Precip`, `Irrig` | mm | precipitation, irrigation |
+| `ET0`, `Act_ET`, `Act_Ev` | mm | reference and actual evapotranspiration, actual evaporation |
+| `Infilt`, `RunOff`, `Recharge` | mm | infiltration, surface runoff, groundwater recharge |
+| `PercolationRate`, `CapillaryRise` (layers) | mm | |
+| `SnowD`, `FrostD` | mm, m | snow depth, frost depth |
+| `Groundw` | m | groundwater depth |
+| `NLeach` | kgN ha-1 | N leaching |
+| `NFert` | kgN ha-1 | mineral N fertilisation |
+| `N2O`, `NH3`, `Denit` | kgN ha-1 | N2O, NH3 volatilisation, denitrification |
+| `NEP`, `NEE`, `Rh` | kgC ha-1 | net ecosystem production and exchange, heterotrophic respiration |
+| `Tmin`, `Tavg`, `Tmax`, `Precip`, `Globrad`, `Wind`, `Relhumid`, `Sunhours` | | today's weather |
+| `AtmCO2` | ppm | atmospheric CO2 |

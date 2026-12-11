@@ -36,3 +36,31 @@ Generate the static documentation:
 mkdocs build
 ```
 The static site will be created in the `site/` directory.
+## Versions
+
+The site has a version selector ([mike](https://github.com/jimporter/mike)):
+
+| Branch | Documents | Version on the site |
+|---|---|---|
+| `master` | MONICA 4 (the Odin version, format 2) | `4.0`, alias `latest` (the default): https://zalf-rpm.github.io/monica-documentation/ |
+| `monica-3` | MONICA 3 (the C++ versions up to 3.7.x) | `3.7`: https://zalf-rpm.github.io/monica-documentation/3.7/ |
+
+A push to either branch deploys its version (`.github/workflows/ci.yml`).
+To fix something in the MONICA 3 documentation, commit to `monica-3`.
+
+Locally: `mkdocs serve` shows one version; `mike serve` shows the deployed
+versions of the local `gh-pages` branch with the selector.
+
+### The switch to MONICA 4 (once)
+
+1. Create `monica-3` from `master` while `master` still has the MONICA 3
+   documentation, and add the `extra.version` block of `mkdocs.yml` and the
+   workflow of this branch to it (so it deploys as `3.7`). Push it: the
+   workflow deploys `/3.7/`.
+2. Merge the MONICA 4 documentation (branch `monica-4`) into `master` and
+   push: the workflow deploys `/4.0/`, makes it `latest` and the default.
+3. `mike set-default` replaces the root `index.html` of `gh-pages` by a
+   redirect to `latest`. The other files the old `mkdocs gh-deploy` left at the
+   root stay, so old deep links (e.g. `/model_science/...`) keep working and
+   show the MONICA 3 pages; remove them later with a commit to `gh-pages` if
+   wanted.

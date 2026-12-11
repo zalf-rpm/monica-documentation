@@ -1,56 +1,50 @@
-# Soil Temperature Parameters
+# Soil temperature parameters
 
-This section describes the parameters accepted by MONICA's soil-temperature module. They control the initialization of the soil-temperature profile and the calculation of soil thermal conductivity and volumetric heat capacity.
+These parameters control MONICA's own soil temperature model: the initialization of the soil temperature profile and the calculation of soil thermal conductivity and volumetric heat capacity. (A soil temperature module from Crop2ML, see [Modules](../../user_guide/configuration/modules.md), has its own parameters.)
+
+They are the set `parameters.soil_temperature` of a format 2 document (MONICA 3: `SoilTemperatureParameters`, usually included from `general/soil-temperature.json`). A document that leaves the set out gets MONICA's defaults, which are the values of `general/soil-temperature.json` (see [Parameter reference](../overview.md)); to change a few, give only those, e.g. `"soil_temperature": {...}`, or include the file with an `override`. The examples are the values of `general/soil-temperature.json` on the `format2` branch of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2).
 
 ---
 
 ## List of soil temperature parameters
 
-| Parameter Name               | Type   | Unit       | Description                                                                                                                                                                                                                                                     | Example                                   |
-|------------------------------|--------|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
-| `BaseTemperature`            | Number | °C         | Temperature used to initialize the deepest model layer. Together with `InitialSurfaceTemperature`, it defines the initial temperature profile through the soil.                                                                                                 | `"BaseTemperature": 9.5`                  |
-| `InitialSurfaceTemperature`  | Number | °C         | Initial soil-surface temperature. The model interpolates between this value and `BaseTemperature` to initialize the temperature of the soil layers.                                                                                                             | `"InitialSurfaceTemperature": 10`         |
-| `DensityAir`                 | Number | kg m-3     | Air density used when calculating the volumetric heat capacity of air-filled pore space                                                                                                                                                                         | `"DensityAir": 1.25`                      |
-| `SpecificHeatCapacityAir`    | Number | J kg-1 K-1 | Specific heat capacity of air used in the soil heat-capacity calculation                                                                                                                                                                                        | `"SpecificHeatCapacityAir": 1005`         |
-| `DensityHumus`               | Number | kg m-3     | Density assigned to the soil organic matter fraction for the heat-capacity calculation                                                                                                                                                                          | `"DensityHumus": 1300`                    |
-| `SpecificHeatCapacityHumus`  | Number | J kg-1 K-1 | Specific heat capacity assigned to the soil organic matter fraction                                                                                                                                                                                             | `"SpecificHeatCapacityHumus": 1920`       |
-| `DensityWater`               | Number | kg m-3     | Density of water used in heat capacity calculations                                                                                                                                                                                                             | `"DensityWater": 1000`                    |
-| `SpecificHeatCapacityWater`  | Number | J kg-1 K-1 | Specific heat capacity of water                                                                                                                                                                                                                                 | `"SpecificHeatCapacityWater": 4192`       |
-| `QuartzRawDensity`           | Number | kg m-3     | Density assigned to the mineral soil fraction in the heat-capacity calculation                                                                                                                                                                                  | `"QuartzRawDensity": 2650`                |
-| `SpecificHeatCapacityQuartz` | Number | J kg-1 K-1 | Specific heat capacity assigned to the mineral soil fraction                                                                                                                                                                                                    | `"SpecificHeatCapacityQuartz": 750`       |
-| `NTau`                       | Number |            | Empirical scaling factor applied to the effective volume and heat storage of the temperature layers. It influences how quickly soil temperatures respond to surface-temperature changes.                                                                        | `"NTau": 0.65`                            |
-| `SoilAlbedo`                 | Number |            | Nominal fraction of incoming solar radiation reflected by the soil surface. A value of `0` represents complete absorption and `1` complete reflection. *This parameter is parsed and serialized but is not currently used by the soil-temperature calculation.* | `"SoilAlbedo": 0.7`                       |
-| `SoilMoisture`               | Number | m3 m-3     | Constant volumetric soil-water content used when calculating thermal conductivity and heat capacity. The soil-temperature module does not currently use the dynamically simulated water content of individual soil layers for these calculations.               | `"SoilMoisture": 0.25`                    |
-| `type`                       | String |            | Declares that this JSON defines soil temperature module parameters                                                                                                                                                                                              | `"type": "UserSoilTemperatureParameters"` |
+| Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
+|---|---|---|---|---|---|
+| `base_temperature` | number | °C | Temperature used to initialize the deepest model layer. Together with `initial_surface_temperature`, it defines the initial temperature profile through the soil. | `BaseTemperature` | `"base_temperature": 9.5` |
+| `initial_surface_temperature` | number | °C | Initial soil-surface temperature. The model interpolates between this value and `base_temperature` to initialize the temperature of the soil layers. | `InitialSurfaceTemperature` | `"initial_surface_temperature": 10` |
+| `air_density` | number | kg m-3 | Air density used when calculating the volumetric heat capacity of air-filled pore space | `DensityAir`, `density_air` | `"air_density": [1.25, "kg/m3"]` |
+| `specific_heat_capacity_air` | number | J kg-1 K-1 | Specific heat capacity of air used in the soil heat-capacity calculation | `SpecificHeatCapacityAir` | `"specific_heat_capacity_air": [1005, "J/(kg*K)"]` |
+| `humus_density` | number | kg m-3 | Density assigned to the soil organic matter fraction for the heat-capacity calculation | `DensityHumus`, `density_humus` | `"humus_density": [1300, "kg/m3"]` |
+| `specific_heat_capacity_humus` | number | J kg-1 K-1 | Specific heat capacity assigned to the soil organic matter fraction | `SpecificHeatCapacityHumus` | `"specific_heat_capacity_humus": [1920, "J/(kg*K)"]` |
+| `water_density` | number | kg m-3 | Density of water used in heat capacity calculations | `DensityWater`, `density_water` | `"water_density": [1000, "kg/m3"]` |
+| `specific_heat_capacity_water` | number | J kg-1 K-1 | Specific heat capacity of water | `SpecificHeatCapacityWater` | `"specific_heat_capacity_water": [4192, "J/(kg*K)"]` |
+| `quartz_density` | number | kg m-3 | Density assigned to the mineral soil fraction in the heat-capacity calculation | `QuartzRawDensity`, `quartz_raw_density` | `"quartz_density": [2650, "kg/m3"]` |
+| `specific_heat_capacity_quartz` | number | J kg-1 K-1 | Specific heat capacity assigned to the mineral soil fraction | `SpecificHeatCapacityQuartz` | `"specific_heat_capacity_quartz": [750, "J/(kg*K)"]` |
+| `n_tau` | number | 1 *(guess)* | Empirical scaling factor applied to the effective volume and heat storage of the temperature layers. It influences how quickly soil temperatures respond to surface-temperature changes. | `NTau` | `"n_tau": 0.65` |
+| `soil_albedo` | number | 0-1 | Nominal fraction of incoming solar radiation reflected by the soil surface. A value of `0` represents complete absorption and `1` complete reflection. *This parameter is parsed and serialized but is not currently used by the soil-temperature calculation.* | `SoilAlbedo` | `"soil_albedo": 0.7` |
+| `soil_moisture` | number | m3 m-3 | Constant volumetric soil-water content used when calculating thermal conductivity and heat capacity. The soil-temperature module does not currently use the dynamically simulated water content of individual soil layers for these calculations. | `SoilMoisture` | `"soil_moisture": 0.25` |
 
-!!! note
-    Parameters provided as arrays (e.g., `[1.25, "kg/m3"]`) contain a value and a unit string. The unit string is for documentation purposes only and is not interpreted by the model.
+!!! note "Units"
+    A number is in the unit shown. `[value, "unit"]` gives another unit, which MONICA 4 converts if it fits (an error if it doesn't); a unit marked *(guess)* is not documented in the code, MONICA accepts only that unit for it. MONICA 3 ignored the unit string.
 
 ---
 
-## Example: `soil-temperature.json`
+## Example: `general/soil-temperature.json`
 
 ```json
 {
-    "BaseTemperature": 9.5,
-    "InitialSurfaceTemperature": 10,
-
-    "DensityAir": [1.25, "kg/m3"],
-    "SpecificHeatCapacityAir": [1005, "J/(kg*K)"],
-
-    "DensityHumus": [1300, "kg/m3"],
-    "SpecificHeatCapacityHumus": [1920, "J/(kg*K)"],
-
-    "DensityWater": [1000, "kg/m3"],
-    "SpecificHeatCapacityWater": [4192, "J/(kg*K)"],
-
-    "QuartzRawDensity": [2650, "kg/m3"],
-    "SpecificHeatCapacityQuartz": [750, "J/(kg*K)"],
-
-    "NTau": 0.65,
-    "SoilAlbedo": 0.7,
-    "SoilMoisture": 0.25,
-
-    "type": "SoilTemperatureModuleParameters"
+  "base_temperature": 9.5,
+  "initial_surface_temperature": 10,
+  "air_density": [1.25, "kg/m3"],
+  "specific_heat_capacity_air": [1005, "J/(kg*K)"],
+  "humus_density": [1300, "kg/m3"],
+  "specific_heat_capacity_humus": [1920, "J/(kg*K)"],
+  "water_density": [1000, "kg/m3"],
+  "specific_heat_capacity_water": [4192, "J/(kg*K)"],
+  "quartz_density": [2650, "kg/m3"],
+  "specific_heat_capacity_quartz": [750, "J/(kg*K)"],
+  "n_tau": 0.65,
+  "soil_albedo": 0.7,
+  "soil_moisture": 0.25
 }
 ```

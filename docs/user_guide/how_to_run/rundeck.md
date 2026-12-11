@@ -11,6 +11,11 @@ Rundeck acts as a frontend between the user and the HPC system. Instead of submi
 - Distribute simulation tasks  
 - Execute simulations using a producer–consumer setup
 
+!!! note "MONICA 4"
+    The Rundeck jobs work the same way for MONICA 3 and MONICA 4: they start MONICA workers (the [`monica-zmq-server`](../advanced/monica_server.md)) behind proxies and run your producer and consumer scripts. Which MONICA runs is chosen with the **Version** field (step 9) - MONICA 4 can be selected there once the MAS team has installed it on the cluster.
+
+    Your scripts don't need to change for MONICA 4: its workers accept the MONICA 3 requests (`Env`) your producer sends today and give the same results. New producers can send [format 2](../configuration/overview.md) requests instead ([producer-consumer pipeline](python_producer_consumer.md)).
+
 ---
 
 ## How to Run MONICA Using Rundeck
@@ -32,13 +37,13 @@ This section provides a step-by-step guide to starting a MONICA simulation on th
 
 ### Step 2: Navigate to the MONICA jobs
 
-![Rundeck Login Page](../../images/user_guide/rundeck_dashboard.png)
+![Rundeck dashboard](../../images/user_guide/rundeck_dashboard.png)
 
 1. In the left-hand menu, click **Jobs**.
 
 2. Go to the **MONICA** job folder.
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job.png)
+    ![MONICA job folder](../../images/user_guide/rundeck_job.png)
 
 3.	You will see several MONICA-related jobs. The most relevant one for running your simulation is the job **Monica Project**.
 
@@ -48,11 +53,11 @@ This section provides a step-by-step guide to starting a MONICA simulation on th
 
 2. The job configuration form will open.
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job_config_form1.png)
+    ![Job configuration form, part 1](../../images/user_guide/rundeck_job_config_form1.png)
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job_config_form2.png)
+    ![Job configuration form, part 2](../../images/user_guide/rundeck_job_config_form2.png)
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job_config_form3.png)
+    ![Job configuration form, part 3](../../images/user_guide/rundeck_job_config_form3.png)
 
 3. All parameters required to start the MONICA simulation are specified on this page.
 
@@ -159,9 +164,9 @@ For most jobs, `tiny` or `normal` is sufficient. Use `high` or `veryhigh` if the
 
 ### Step 9: Select MONICA and Python versions
 
-**Version** 
+**Version**
 
-- Choose the MONICA version from the dropdown menu. 
+- Choose the MONICA version from the dropdown menu (MONICA 3 or, once installed, MONICA 4).
 - It is strongly recommended to select a specific version to ensure reproducible results.
 
 **Python**
@@ -181,23 +186,3 @@ Simulation outputs are written to:
 `/beegfs/rpm/projects/monica_user/<USER>/<DATE>_<JOB_EXEC_ID>_<DATE>_<JOB_NAME>/out/`
 
 You can use tools such as WinSCP to access and download your simulation results from the HPC system.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

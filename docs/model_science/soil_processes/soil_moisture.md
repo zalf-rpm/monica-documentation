@@ -20,28 +20,31 @@ $f_s$ Soil sand content	$[kg \, kg^{-1}]$<br>
 $f_c$ Soil clay content	$[kg \, kg^{-1}]$<br>
 $f_u$ Soil silt content	$[kg \, kg^{-1}]$<br>
 
-If the groundwater level is located within the simulated soil profile, constant groundwater discharge can be adjusted to allow for the rising and falling groundwater level, depending on the soil water balance. The capillary rise from groundwater is considered according to empirical ascent rates (Ad-hoc-AG Boden, 2005). The groundwater level oscillates between given maximum and minimum levels with a period of one year.
+If the groundwater level is located within the simulated soil profile, constant groundwater discharge (`groundwater_discharge`, MONICA 3: `GroundwaterDischarge`) can be adjusted to allow for the rising and falling groundwater level, depending on the soil water balance. The capillary rise from groundwater is considered according to empirical ascent rates by texture class and distance to the groundwater (Ad-hoc-AG Boden, 2005; the table `CapillaryRiseRates.json`, built into MONICA 4), for groundwater at most 2.7 m below the root zone. The groundwater level oscillates between the site's `min_groundwater_depth` and `max_groundwater_depth` (MONICA 3: `MinGroundwaterDepth`, `MaxGroundwaterDepth`) with a period of one year; `min_groundwater_depth_month` (MONICA 3: `MinGroundwaterDepthMonth`) is the month of the highest level.
 
-Reference evapotranspiration $ET0$ is calculated using the Penman-Monteith method, according to Allen et al. (1998). This method requires the diurnal minimum and maximum temperature, the water vapour pressure deficit, wind velocity, and total global radiation.
+!!! info "MONICA 4: depths instead of layers"
+    MONICA 3 looks up the capillary rise rate by the *number of layers* between the root zone and the groundwater, which is the distance in dm only with 10 cm layers. MONICA 4 uses the distance in dm. With 10 cm layers the results are the same.
 
-$$ET_0 = \frac{0.408 \cdot \Delta \cdot (R_n - G) + \gamma \cdot \frac{900}{T + 273} \cdot u_2 \cdot (e_s - e_a)} {\Delta + \gamma \cdot (1 + \frac{r_a}{r_s} )}$$
+Reference evapotranspiration $ET0$ is calculated using the Penman-Monteith method, according to Allen et al. (1998). This method requires the diurnal minimum and maximum temperature, the water vapour pressure deficit (from the relative humidity, or with the dew point assumed at the minimum temperature), wind velocity (at least 0.5 m s<sup>-1</sup> at 2 m), and total global radiation. A daily $ET_0$ in the climate data (element `et0`) is used instead.
+
+$$ET_0 = \frac{0.408 \cdot \Delta \cdot (R_n - G) + \gamma \cdot \frac{900}{T + 273} \cdot u_2 \cdot (e_s - e_a)} {\Delta + \gamma \cdot (1 + \frac{r_s}{r_a} )}$$
 
 $\Delta$ Slope of the vapour pressure curve	$[kPa \, K^{-1}]$<br>
 $R_n$ Net radiation at the crop surface	$[MJ \, m^{-2} \, d^{-1}]$<br>
-$G$ Soil heat flux density $[MJ \, m^{-2} \, d^{-1}]$<br>
+$G$ Soil heat flux density $[MJ \, m^{-2} \, d^{-1}]$ (0 for a daily time step)<br>
 $T$	Mean daily air temperature at 2 m height $[^{\circ}C]$<br>
 $u_2$ Wind speed at 2 m height $[m\,s^{-1}]$<br>
 $e_s$ Saturation vapour pressure $[kPa]$<br>
 $e_a$ Actual vapour pressure $[kPa]$<br>
 $\gamma$ Psychrometric constant	$[kPa\, K^{-1}]$<br>
-$r_s$ Atmospheric resistance $[s \, m^{-1}]$<br>
-$r_a$ Surface resistance $[s \, m^{-1}]$<br>
+$r_s$ Surface resistance $[s \, m^{-1}]$<br>
+$r_a$ Aerodynamic resistance, $208/u_2$ $[s \, m^{-1}]$<br>
 
 where
 
 $$\gamma = 6.65 \cdot 10^{-4} \cdot P$$
 
-$P$	Atmospheric pressure $[Pa]$<br>
+$P$	Atmospheric pressure, from the site's elevation: $P = 101.3 \cdot \left(\frac{293 - 0.0065 \cdot z}{293}\right)^{5.26}$ $[kPa]$<br>
 
 The surface resistance for the reference evapotranspiration assumes a 12 cm cut grass crop and is calculated using:
 
@@ -65,7 +68,7 @@ These methods use lookup tables or regression equations to directly relate soil 
 
 **Wessolek2009**
 
-This method uses a lookup table that relates categorical soil types to water retention parameters. The table is stored in [`SoilCharacteristicData.json`](https://github.com/zalf-rpm/monica-parameters/blob/master/soil/SoilCharacteristicData.json), where `airCapacity` = PS and `nFieldCapacity` = WP. The implementation is based on Wessolek et al. (2009).
+This method uses a lookup table that relates categorical soil types to water retention parameters. The table is [`SoilCharacteristicData.json`](https://github.com/zalf-rpm/monica-parameters/blob/master/soil/SoilCharacteristicData.json) (built into MONICA 4). It gives, per KA5 texture class and bulk density, `fieldCapacity` (FC), `airCapacity` (the air capacity, PS − FC) and `nFieldCapacity` (the usable field capacity, FC − WP), all in vol-%; so PS = FC + `airCapacity` and WP = FC − `nFieldCapacity`. Corrections for organic matter come from `SoilCharacteristicModifier.json`. The implementation is based on Wessolek et al. (2009).
 
 **Toth**
 
@@ -110,7 +113,7 @@ This method is based on Vereecken et al. (1989). It assumes that $\theta_r$ = WP
 
 **VanGenuchtenToth**
 
-This method is based on equation set 21 of the Supplementary Material in Tóth et al. (2015). WP is estimated at a matric head of −15,000 cm, while PS is assumed to be equal to $\theta_s$. FC is calculated using the same approach as in `VanGenuchtenVereecken`. Unlike `VanGenuchtenVereecken`, the parameter $m$ is not fixed at 1. Instead, it is derived from $n$, resulting in a more flexible and physically realistic retention curve. This method is implemented as `fcSatPwpFromVanGenuchtenToth` in [`soil.cpp`](https://github.com/zalf-rpm/mas_cpp_misc/blob/5f0c31b0dc01ef3984f5eca21a067ecf84e70af4/soil/soil.cpp), line 881.
+This method is based on equation set 21 of the Supplementary Material in Tóth et al. (2015). It distinguishes topsoil and subsoil (MONICA 4: the layers in the top 30 cm; MONICA 3: the first three layers, which is the same with 10 cm layers). WP is estimated at a matric head of −15,000 cm, while PS is assumed to be equal to $\theta_s$. FC is calculated using the same approach as in `VanGenuchtenVereecken`. Unlike `VanGenuchtenVereecken`, the parameter $m$ is not fixed at 1. Instead, it is derived from $n$, resulting in a more flexible and physically realistic retention curve. This method is implemented as `fcSatPwpFromVanGenuchtenToth` in [`soil.cpp`](https://github.com/zalf-rpm/mas_cpp_misc/blob/5f0c31b0dc01ef3984f5eca21a067ecf84e70af4/soil/soil.cpp), line 881.
 
 ### Summary of available PTFs
 
@@ -123,11 +126,16 @@ This method is based on equation set 21 of the Supplementary Material in Tóth e
 
 ### Configuration
 
-The PTF used by MONICA is specified in `site.json` via the `pwpFcSatFunction` parameter:
+The PTF used by MONICA is the site's `pwp_fc_sat_function` (MONICA 3: `pwpFcSatFunction` in `site.json`):
 
-```json
-"pwpFcSatFunction": "Wessolek2009"
+```jsonc
+"site": {
+  "pwp_fc_sat_function": "Wessolek2009",
+  ...
+}
 ```
+
+It is used for the layers without field capacity, saturation and wilting point of their own.
 
 Accepted values are: `"Wessolek2009"`, `"Toth"`, `"VanGenuchtenVereecken"`, `"VanGenuchtenToth"`
 
@@ -139,7 +147,7 @@ Lambda ($\lambda$) is an empirical, texture-dependent percolation rate coefficie
 
 ### Default formula in MONICA
 
-The default lambda is calculated from sand, clay, and silt fractions. In the MONICA source code (`soil_io3.py` and `mas_cpp_misc/soil/conversion.cpp`, lines 78-82), it is implemented as:
+The default lambda is calculated from sand, clay, and silt fractions. It is implemented in MONICA (MONICA 3: `mas_cpp_misc/soil/conversion.cpp`, lines 78-82; the Python tools have the same in `soil_io3.py`) as:
 
 === "soil_io3.py"
 
@@ -168,10 +176,16 @@ Alternative methods for calculating lambda have been described in the literature
 
 ### Overriding the default lambda
 
-A custom lambda value can be specified for individual soil layers through the `Lambda` parameter in the soil profile definition. If no value is provided, MONICA calculates a default value from the soil texture fractions.
+A custom lambda value can be specified for individual soil layers through the `lambda` parameter of a soil layer (MONICA 3: `Lambda`). If no value is provided, MONICA calculates a default value from the soil texture fractions.
 
 !!! note
-    A known issue exists in the source code regarding low water percolation in loam soils. As a temporary workaround, a fixed value of `lambda = 1.0` is noted in `conversion.cpp`.
+    The source code contains a commented-out line `lambda = 1.0`, a note about low water percolation in loam soils. It is not active: MONICA always uses the formula above (or the layer's `lambda`).
+
+---
+
+## Infiltration (MONICA 4 option)
+
+By default the daily infiltration is limited by the free pore space of the top layer. With `use_infiltration_by_depth` in the soil moisture parameters (MONICA 4 only, off by default) it is limited by the free pore space down to `infiltration_depth` (default 0.1 m), with the moisture deficit averaged over that depth, and fills those layers from the top - so it no longer depends on the layer thickness.
 
 ---
 

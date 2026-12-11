@@ -1,9 +1,12 @@
+# Validation and Testing
+
 ## Overview and Applications of MONICA
 
 The MONICA program is built on the foundation of the HERMES model, which was first used to assess nitrogen leaching and, 
 as a result of this leaching, its adverse effects on groundwater due to agriculture. As part of MONICA's suite of capabilities, 
 functions that model the effect of increased concentrations of atmospheric CO₂ and climatic temperature stress on crop development 
 have been integrated into the assessors' tool to evaluate the effect of climate change on crop production.
+
 ---
 
 ### **Calibration and Validation**
@@ -25,7 +28,7 @@ across Germany. Evaluation covered a broad range of output variables, including:
 - Soil moisture and soil mineral nitrogen content
 - Crop height and ground coverage
 
-Assessment of model performance was evaluated by using Willmott’s Index of Agreement (d) Meter, 
+Assessment of model performance was evaluated by using Willmott’s Index of Agreement (d), 
 and with calibrated runs generally producing values in the acceptable range for most variables and sites. Calibration was also extended to more crops, such as:
 
 - Sorghum, Sudan grass, ryegrass
@@ -94,8 +97,6 @@ questions related to the potential impact of climate change on productivity of a
 simulation results displayed in a result panel. Zooming into the panel reveals more details
 of the simulation results.*
 
-![ETa/ETb](images/model_testing_and_applications/ET.png)
+![ETa/ETp](images/model_testing_and_applications/ET.png)
 
-*Figure 4: User interface of the LandCaRe Decision Support System with MONICA plot-scale
-simulation results displayed in a result panel. Zooming into the panel reveals more details
-of the simulation results.*
+*Figure 4: Simulated ratio of actual to potential evapotranspiration (ETa/ETp) for three sowing dates (5 Oct, 20 Oct, 5 Nov) in two cases (a, b).*
