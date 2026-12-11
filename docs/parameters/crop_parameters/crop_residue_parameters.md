@@ -98,6 +98,8 @@ A nonzero `cn_ratio_aom_fast` causes the material to follow the fixed C:N organi
 "cn_ratio_aom_fast": 0
 ```
 
+The crop residue files of monica-parameters had fixed ratios until 2023; the `format2` branch keeps each old value next to the 0 as `"x-cn_ratio_aom_fast_before": 80` (MONICA ignores `x-` keys).
+
 ---
 
 ## Transfer to soil microbial biomass
