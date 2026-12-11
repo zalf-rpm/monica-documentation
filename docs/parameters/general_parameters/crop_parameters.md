@@ -46,7 +46,7 @@ The process variants of the crop model, all of them in `parameters.crop_module`.
 | `use_wang_engel_temperature_response_in_photosynthesis` | `false` | The Wang-Engel temperature response of photosynthesis. | `__enable_Photosynthesis_WangEngelTemperatureResponse__` |
 | `use_wang_engel_temperature_response_in_phenology` | `false` | The Wang-Engel temperature response of the development (with the cultivar's Wang-Engel temperatures). | `__enable_Phenology_WangEngelTemperatureResponse__` |
 | `use_temperature_response_of_leaf_expansion` | `false` | The temperature-dependent leaf expansion (with the cultivar's leaf-expansion response parameters). | `__enable_T_response_leaf_expansion__` |
-| `use_vernalization_factor_fix` | `false` | The corrected vernalisation factor. A crop may switch it on or off for itself (MONICA 3: `__enable_vernalisation_factor_fix__` in the crop's object of `crop.json`). | `__enable_vernalisation_factor_fix__` |
+| `use_vernalization_factor_fix` | `false` | The corrected vernalization factor. A crop may switch it on or off for itself (MONICA 3: `__enable_vernalisation_factor_fix__` in the crop's object of `crop.json`). | `__enable_vernalisation_factor_fix__` |
 | `use_pasw_root_penetration` | `false` | Root penetration depends on the plant-available soil water. | `__enable_PASW_root_penetration__` |
 | `use_daily_root_biomass_to_soil` | `true` | Dead root biomass goes to the soil organic matter every day. | `__disable_daily_root_biomass_to_soil__` (inverted: `true` there is `false` here) |
 | `use_root_depth_adjusted_to_soil` | `true` | Adjust the rooting depth to the soil properties. | `AdjustRootDepthForSoilProps` |

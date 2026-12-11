@@ -98,7 +98,7 @@ Climate files named in a request must be readable inside the container. The imag
 | `monica_auto_restart_proxies`, `monica_auto_restart_worker` | `true` | restart them if they stop |
 | `monica_proxy_out_mode` | `-pps` | socket types of the output proxy |
 | `MONICA_PARAMETERS` | not set | the parameter directory for included parameter files (mount one, see above) |
-| `MONICA_MODULE_PLUGINS` | `/run/monica/plugins/amei.so` | MONICA 4: the AMEI modules' plugin library, loaded by every worker ([Modules](../configuration/modules.md)) |
+| `MONICA_MODULE_PLUGINS` | `/run/monica/plugins/amei.so` | MONICA 4: the AMEI modules' plugin library (experimental), loaded by every worker ([Modules](../configuration/modules.md)) |
 
 ---
 

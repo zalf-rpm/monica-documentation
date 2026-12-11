@@ -34,7 +34,7 @@ What the converter does:
 - turns `["include-from-file", "path"]` into `{"include": "path"}` and the
   `"="` key into `override`;
 - moves the crops of `crop.json` into `library.crops` and replaces `["ref",
-  "crops", "WW"]` by the id `"WW"`; the same for fertilisers;
+  "crops", "WW"]` by the id `"WW"`; the same for fertilizers;
 - writes values as MONICA 3 read them: percent values of shares as
   `[80, "%"]`, units it ignored as the parameter's unit (with a warning when
   the old unit said something else), texts with numbers as numbers;
@@ -81,6 +81,10 @@ monica-run --convert-parameters path/to/monica-parameters-copy
 converts the parameter files of a monica-parameters directory **in place**
 into format 2's names: `crops/`, `crop-residues/`, `mineral-fertilisers/`,
 `organic-fertilisers/` and `general/` (the soil tables and `projects/` stay).
+The directories keep their names; in the `format2` branch the fertilizer
+directories are spelled with a *z* (`mineral-fertilizers/`,
+`organic-fertilizers/`). MONICA 4 finds a file under either name, and
+`--convert` writes the new name into the includes.
 Values keep their units (`[0.002, "d-1"]`); the descriptions of MONICA 3's
 `[value, "unit", "description"]` are left out. Work on a copy or a branch.
 

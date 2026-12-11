@@ -66,7 +66,7 @@ nav:
           - Model parameters: user_guide/configuration/parameters.md
           - Library, rotations and worksteps: user_guide/configuration/rotations_and_worksteps.md
           - Outputs: user_guide/configuration/outputs.md
-          - Modules (Crop2ML): user_guide/configuration/modules.md
+          - Modules (Crop2ML, experimental): user_guide/configuration/modules.md
           - Converting from MONICA 3: user_guide/configuration/converting_from_monica_3.md
       - Advanced and Distributed Execution:
           - MONICA servers: user_guide/advanced/monica_server.md
@@ -88,8 +88,8 @@ nav:
           - Soil temperature parameters: parameters/soil_parameters/soil_temperature_parameters.md
           - Soil transport parameters: parameters/soil_parameters/soil_transport_parameters.md
       - Management parameters:
-          - Mineral fertiliser parameters: parameters/management_parameters/mineral_fertiliser_parameters.md
-          - Organic fertiliser parameters: parameters/management_parameters/organic_fertiliser_parameters.md
+          - Mineral fertilizer parameters: parameters/management_parameters/mineral_fertilizer_parameters.md
+          - Organic fertilizer parameters: parameters/management_parameters/organic_fertilizer_parameters.md
       - General parameters:
           - Environment parameters: parameters/general_parameters/environment_parameters.md
           - Crop module parameters: parameters/general_parameters/crop_parameters.md

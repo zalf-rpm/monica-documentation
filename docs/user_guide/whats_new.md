@@ -26,7 +26,7 @@ A simulation is **one file** (`"format": "monica/2"`) instead of `sim.json`, `cr
 - **Checked input.** Every value is checked against its parameter (type and unit), an unknown key is an error that names the closest known one, and a key twice in an object is an error. Keys starting with `x-` are left alone, for your own scripts.
 - **Comments** in `.jsonc` files: `// ...` and `/* ... */`, and trailing commas.
 - **Files of their own.** Any section can come from another file, `{"include": "site.jsonc"}`, so several simulations can share a site, a crop library or the outputs. `override` changes single values of an included set.
-- **A library** of crops and fertilisers by id, used by the worksteps.
+- **A library** of crops and fertilizers by id, used by the worksteps.
 - **Several rotations with their own time ranges** (`rotations`).
 - **Left-out parameter sets are MONICA's defaults**, which are exactly its general parameters (`monica-parameters/general/*.json`) - nothing has to be included for them. The soil tables MONICA needs are built in as well.
 - **Editor support**: a JSON Schema (`monica-run --schema`) gives completion, the unit of every parameter, and the checks while typing, e.g. in VS Code.
@@ -47,13 +47,20 @@ See [Run and climate](configuration/run_and_climate.md).
 ## Outputs
 
 - **Any value by its path** in the model, e.g. `soil_column.layers.temperature`, with its unit, and with a `calc` (e.g. the difference of two values).
+- **Your own output names** in `library.outputs`, e.g. `"Yield_t": {"path": "Yield", "calc": ["/", 1000], "unit": "t ha-1"}`, also from a shared file. MONICA 3's output ids are built-in definitions of the same kind.
 - **Depth ranges** instead of layer numbers: `["Mois", {"depth": [0, 0.3]}]` averages 0-30 cm whatever the layers are; `INT` integrates over the depth, `SUM`, `MIN`, `MAX` and others aggregate.
 - **A file per event** (`"file"` on an event, or `file_per_event`), and rows as JSON objects for scripts.
 - `RootingDepth` in m.
 
 See [Outputs](configuration/outputs.md).
 
-## Exchangeable process modules (Crop2ML)
+## Exchangeable process modules (Crop2ML, experimental)
+
+!!! warning "Experimental"
+    The modules are experimental: not yet stable and not ready for
+    production use. Their configuration (the `modules` section, the plugin
+    libraries, `monica-module`) may still change, and which modules come with
+    a release is not decided yet.
 
 Soil temperature and evapotranspiration can be computed by other models in the [Crop2ML](https://crop2ml.org) format, e.g. from the AMEI model intercomparison: **integrated** (instead of MONICA's own code), as **drivers** (alongside, for comparison, without changing MONICA's results), or **standalone** without MONICA. Modules can also come from plugin libraries. See [Modules (Crop2ML)](configuration/modules.md).
 

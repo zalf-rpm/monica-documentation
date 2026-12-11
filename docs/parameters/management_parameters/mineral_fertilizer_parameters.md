@@ -1,13 +1,13 @@
-# Mineral fertiliser parameters
+# Mineral fertilizer parameters
 
-A mineral fertiliser parameter set defines how an applied amount of mineral nitrogen is distributed among urea-N, ammonium-N, and nitrate-N. The sets are in the `mineral-fertilisers/` directory of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2/mineral-fertilisers) (format 2 names on the `format2` branch, MONICA 3 names on `master`), one file per fertiliser. The amount of nitrogen applied is not part of the set: it is the `amount` [kgN ha-1] of a `MineralFertilization` workstep.
+A mineral fertilizer parameter set defines how an applied amount of mineral nitrogen is distributed among urea-N, ammonium-N, and nitrate-N. The sets are in the `mineral-fertilizers/` directory of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2/mineral-fertilizers) (format 2 names on the `format2` branch, MONICA 3 names on `master`), one file per fertilizer. The amount of nitrogen applied is not part of the set: it is the `amount` [kgN ha-1] of a `MineralFertilization` workstep.
 
-In a format 2 document the fertilisers are entries of `library.mineral_fertilizers`, named by an id, which the worksteps refer to:
+In a format 2 document the fertilizers are entries of `library.mineral_fertilizers`, named by an id, which the worksteps refer to:
 
 ```jsonc
 "library": {
   "mineral_fertilizers": {
-    "AN": {"include": "mineral-fertilisers/AN.json"}
+    "AN": {"include": "mineral-fertilizers/AN.json"}
   }
 },
 "rotation": [
@@ -17,22 +17,22 @@ In a format 2 document the fertilisers are entries of `library.mineral_fertilize
 ]
 ```
 
-The same kind of set is the fertiliser of the automatic N-min fertilisation, `parameters.simulation.n_min_fertilizer` ([Simulation parameters](../general_parameters/simulation_parameters.md)).
+The same kind of set is the fertilizer of the automatic N-min fertilization, `parameters.simulation.n_min_fertilizer` ([Simulation parameters](../general_parameters/simulation_parameters.md)).
 
 ---
 
-## List of mineral fertiliser parameters
+## List of mineral fertilizer parameters
 
 | Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
 |---|---|---|---|---|---|
 | `id` | text |  | Identifier of the parameter set. It normally matches the JSON filename without its extension. |  | `"id": "AN"` |
-| `name` | text |  | Full descriptive name of the fertiliser |  | `"name": "Ammonium Nitrate"` |
+| `name` | text |  | Full descriptive name of the fertilizer |  | `"name": "Ammonium Nitrate"` |
 | `urea` | number | 0-1 | Fraction of the applied nitrogen added as carbamide-N (urea-N) | `Carbamid`, `carbamid` | `"urea": 0` |
 | `nh4` | number | 0-1 | Fraction of the applied nitrogen added as ammonium-N | `NH4` | `"nh4": 0.5` |
 | `no3` | number | 0-1 | Fraction of the applied nitrogen added as nitrate-N | `NO3` | `"no3": 0.5` |
 
 !!! note
-    `urea`, `nh4`, and `no3` describe the distribution of the applied nitrogen among the three nitrogen forms. They do not describe the nitrogen concentration of the fertiliser product.
+    `urea`, `nh4`, and `no3` describe the distribution of the applied nitrogen among the three nitrogen forms. They do not describe the nitrogen concentration of the fertilizer product.
 
 !!! warning
     The three fractions should normally sum to approximately `1.0`. MONICA neither checks nor normalizes their sum.
@@ -41,7 +41,7 @@ The same kind of set is the fertiliser of the automatic N-min fertilisation, `pa
 
 ---
 
-## Available mineral fertilisers
+## Available mineral fertilizers
 
 The sets of the `format2` branch of monica-parameters, with their nitrogen forms:
 
@@ -53,10 +53,10 @@ The sets of the `format2` branch of monica-parameters, with their nitrogen forms
 | `AP` | Ammonium Phosphate | 0 | 1 | 0 | 1 |
 | `AS` | Ammonium Sulphate | 0 | 1 | 0 | 1 |
 | `ASH` | Ammonsulfat-Harnstoff, 'Piamon' | 0.77 | 0.23 | 0 | 1 |
-| `CF4` | Compound fertiliser (43% NO3, 57% NH4) | 0 | 0.565 | 0.435 | 1 |
-| `CP1` | Compound fertiliser (0% NO3, 100% NH4) | 0 | 1 | 0 | 1 |
-| `CP2` | Compound fertiliser (35% NO3, 65% NH4) | 0 | 0.65 | 0.35 | 1 |
-| `CP3` | Compound fertiliser (50% NO3, 50% NH4) | 0 | 0.5 | 0.5 | 1 |
+| `CF4` | Compound fertilizer (43% NO3, 57% NH4) | 0 | 0.565 | 0.435 | 1 |
+| `CP1` | Compound fertilizer (0% NO3, 100% NH4) | 0 | 1 | 0 | 1 |
+| `CP2` | Compound fertilizer (35% NO3, 65% NH4) | 0 | 0.65 | 0.35 | 1 |
+| `CP3` | Compound fertilizer (50% NO3, 50% NH4) | 0 | 0.5 | 0.5 | 1 |
 | `NPK` | NPK-Dünger | 0 | 0.66 | 0.34 | 1 |
 | `NS` | Stickstoffdüngerlösung mit Schwefel, Piasan 24 S | 0.5 | 0.33 | 0.20833 | 1.038 |
 | `PN` | Potassium Nitrate | 0 | 0 | 1 | 1 |
@@ -67,7 +67,7 @@ The sets of the `format2` branch of monica-parameters, with their nitrogen forms
 
 ---
 
-## Example: `mineral-fertilisers/AN.json`
+## Example: `mineral-fertilizers/AN.json`
 
 ```json
 {"urea": 0, "nh4": 0.5, "no3": 0.5, "id": "AN", "name": "Ammonium Nitrate"}

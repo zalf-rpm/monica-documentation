@@ -47,8 +47,8 @@ $$\alpha = 0.1 + \beta \cdot d + (1 - \beta) \cdot (1 - d)$$
 
 with a damping factor $d = 0.8$. Global radiation below 8.33 MJ m<sup>-2</sup> d<sup>-1</sup> is set to 8.33 (low winter radiation). A negative surface temperature is halved (heat released by freezing water), and under a snow cover the surface temperature is the temperature under the snow (see [Soil frost](soil_frost.md)).
 
-!!! info "MONICA 4: other soil temperature models"
-    In MONICA 4 the soil temperature can also be computed by other models in the Crop2ML format, e.g. from the AMEI model intercomparison - instead of MONICA's own code, or alongside it for comparison. See [Modules (Crop2ML)](../../user_guide/configuration/modules.md).
+!!! info "MONICA 4: other soil temperature models (experimental)"
+    In MONICA 4 the soil temperature can also be computed by other models in the Crop2ML format, e.g. from the AMEI model intercomparison - instead of MONICA's own code, or alongside it for comparison. This is experimental and not yet ready for production use. See [Modules (Crop2ML)](../../user_guide/configuration/modules.md).
 
 ___
 

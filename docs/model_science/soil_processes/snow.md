@@ -43,7 +43,7 @@ Snow starts thawing above 0.31 °C (`snow_melt_temperature`):
 $$W_{sm} = \begin{cases}  0 & T_a < T_{sm} \\ a_{sm} \cdot ( T_a - T_{sm}) & T_a \geq T_{sm}      \end{cases}$$
 
 $W_{sm}$ Water from melting snow $[mm]$<br>
-$a_{sm}$ Snow ageing (limited to 4.7)<br>
+$a_{sm}$ Snow aging (limited to 4.7)<br>
 $T_a$ Daily mean air temperature $[^{\circ} C]$<br>
 $T_{sm}$ Base temperature snow melt	$[^{\circ} C]$<br>
 
@@ -51,7 +51,7 @@ where
 
 $$a_{sm} = 1.4 \cdot \frac{\rho_s}{0.1}$$
 
-$a_{sm}$ Snow ageing (limited to 4.7) $[kg \, dm^{-3}]$<br>
+$a_{sm}$ Snow aging (limited to 4.7) $[kg \, dm^{-3}]$<br>
 $\rho_s$ Snow density $[kg \, dm^{-3}]$<br>
 
 Liquid water in the snow layer re-freezes below −1.7 °C (`refreeze_temperature`), at most the liquid water in the snow:

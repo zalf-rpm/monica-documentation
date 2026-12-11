@@ -161,7 +161,7 @@ monica-zmq-server -p tcp://proxy-host:5566          # each worker
 
 ## 3. Parameter sets by hash
 
-Most of a request is parameter sets that are the same in every request: the soil profile, the general parameters, the crops. Any of them - a set in `parameters`, `site.soil_profile` (the whole list or a layer), a crop's `species`, `cultivar` or `residue`, a fertiliser - may be sent as its hash instead:
+Most of a request is parameter sets that are the same in every request: the soil profile, the general parameters, the crops. Any of them - a set in `parameters`, `site.soil_profile` (the whole list or a layer), a crop's `species`, `cultivar` or `residue`, a fertilizer - may be sent as its hash instead:
 
 ```jsonc
 {"sha256": "<hash>"}                              // the set the server already has

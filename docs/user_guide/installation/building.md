@@ -14,7 +14,7 @@ MONICA 4 is written in [Odin](https://odin-lang.org). The build is driven by [pi
 | Platform | Way | Command (in `odin/`) | Result | For |
 |----------|-----|----------------------|--------|-----|
 | Linux, Windows | pixi | `pixi run build` | all programs in `odin/build/` | everyday work |
-| Linux, Windows | pixi, debug | `pixi run build-debug` | unoptimised, with debug information | a debugger |
+| Linux, Windows | pixi, debug | `pixi run build-debug` | unoptimized, with debug information | a debugger |
 | Linux, Windows | pixi, standalone | `pixi run build-standalone` | the five release programs as single, self-contained files | releases, servers, HPC |
 | Linux, Windows | pixi, plain | `pixi run build-plain` | `monica-run` without Cap'n Proto | a quick build without vcpkg |
 | Linux | Nix | `nix build .#monica-odin` (in the repository root) | `result/bin/` | a reproducible build |
@@ -27,7 +27,7 @@ All of them build the programs from `odin/cmd/`:
 | `monica-run` | runs a simulation from a file |
 | `monica-zmq-server`, `monica-zmq-proxy` | the ZeroMQ server and proxy |
 | `monica-capnp-server`, `monica-capnp-fbp-component` | the Cap'n Proto service and FBP component |
-| `monica-module` | runs a swappable module (Crop2ML) on its own, without MONICA ([Modules](../configuration/modules.md)) |
+| `monica-module` | runs a swappable module (Crop2ML) on its own, without MONICA (experimental) ([Modules](../configuration/modules.md)) |
 
 ---
 
@@ -149,8 +149,8 @@ The programs then contain Cap'n Proto, the shim and ZeroMQ: single files that ne
 
 | Task | Does |
 |------|------|
-| `pixi run build [programs]` | builds into `odin/build/`, optimised (`-o:speed`); `--opt <level>` for another level |
-| `pixi run build-debug` | unoptimised, with debug information |
+| `pixi run build [programs]` | builds into `odin/build/`, optimized (`-o:speed`); `--opt <level>` for another level |
+| `pixi run build-debug` | unoptimized, with debug information |
 | `pixi run build-plain` | `monica-run` without Cap'n Proto |
 | `pixi run capnp-shim` / `capnp-shim-static` | the Cap'n Proto shim, as a shared or a static library |
 | `pixi run build-standalone` | the self-contained release programs |
@@ -187,6 +187,6 @@ Run it in the repository root: the build needs `docker/` as well as `odin/`. It 
 ## 9. Things to know
 
 - **CPU with FMA.** CORE-MATH, which MONICA uses for every exponential, logarithm, power, ..., is built with FMA instructions, so the programs need an x86-64 CPU from about 2013 on.
-- **The same results everywhere.** MONICA's own code is built without fast-math and without FMA contraction, and every transcendental function comes from CORE-MATH (correctly rounded). So a simulation gives the same numbers on Linux and Windows, optimised and unoptimised - and the same as MONICA 3 (the C++ version), which the project's CI checks on every change.
+- **The same results everywhere.** MONICA's own code is built without fast-math and without FMA contraction, and every transcendental function comes from CORE-MATH (correctly rounded). So a simulation gives the same numbers on Linux and Windows, optimized and unoptimized - and the same as MONICA 3 (the C++ version), which the project's CI checks on every change.
 - **Pinned versions.** The Odin compiler, ZeroMQ, Cap'n Proto and vcpkg's baseline are pinned in `odin/versions.json`; pixi's tools in `odin/pixi.lock`.
 - **More detail** for developers: [how-to-build.md](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/how-to-build.md) in the repository.

@@ -1,13 +1,13 @@
-# Organic fertiliser parameters
+# Organic fertilizer parameters
 
-An organic fertiliser parameter set describes one organic material: its dry matter content, mineral nitrogen content, allocation to the organic matter pools, C:N ratios, and decomposition rates. The sets are in the `organic-fertilisers/` directory of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2/organic-fertilisers) (format 2 names on the `format2` branch, MONICA 3 names on `master`).
+An organic fertilizer parameter set describes one organic material: its dry matter content, mineral nitrogen content, allocation to the organic matter pools, C:N ratios, and decomposition rates. The sets are in the `organic-fertilizers/` directory of [monica-parameters](https://github.com/zalf-rpm/monica-parameters/tree/format2/organic-fertilizers) (format 2 names on the `format2` branch, MONICA 3 names on `master`).
 
-In a format 2 document the fertilisers are entries of `library.organic_fertilizers`, named by an id, which `OrganicFertilization` worksteps refer to:
+In a format 2 document the fertilizers are entries of `library.organic_fertilizers`, named by an id, which `OrganicFertilization` worksteps refer to:
 
 ```jsonc
 "library": {
   "organic_fertilizers": {
-    "CADLM": {"include": "organic-fertilisers/CADLM.json"}
+    "CADLM": {"include": "organic-fertilizers/CADLM.json"}
   }
 },
 "rotation": [
@@ -21,18 +21,18 @@ A value may be written with its unit (`[0.289, "kg DM kg FM-1"]`); MONICA 4 chec
 
 ---
 
-## List of organic fertiliser parameters
+## List of organic fertilizer parameters
 
 | Format 2 name | Value | Unit | Description | MONICA 3 name | Example (format 2) |
 |---|---|---|---|---|---|
-| `id` | text |  | Short identifier used to reference the organic fertiliser in management configurations |  | `"id": "CADLM"` |
+| `id` | text |  | Short identifier used to reference the organic fertilizer in management configurations |  | `"id": "CADLM"` |
 | `name` | text |  | Full descriptive name of the organic material |  | `"name": "cattle deep-litter manure"` |
 | `aom_dry_matter_content` | number | kgDM kgFM-1 | Dry matter content of the organic material as a fraction of fresh mass | `AOM_DryMatterContent` | `"aom_dry_matter_content": [0.289000004529953, "kg DM kg FM-1"]` |
 | `aom_nh4_content` | number | kgN kgDM-1 | Ammonium nitrogen content per unit of dry matter | `AOM_NH4Content` | `"aom_nh4_content": [0.007000000216066837, "kg N kg DM-1"]` |
 | `aom_no3_content` | number | kgN kgDM-1 | Nitrate nitrogen content per unit of dry matter | `AOM_NO3Content` | `"aom_no3_content": [0, "kg N kg DM-1"]` |
-| `aom_urea_content` | number | kgN kgDM-1 | Urea nitrogen content of the material (hydrolysed to ammonium in the soil) | `AOM_CarbamidContent`, `aom_carbamid_content` | |
+| `aom_urea_content` | number | kgN kgDM-1 | Urea nitrogen content of the material (hydrolyzed to ammonium in the soil) | `AOM_CarbamidContent`, `aom_carbamid_content` | |
 | `organic_carbon_content` | number | kgC kgDM-1 | Organic carbon content of the dry matter. If it is missing or not greater than zero, MONICA uses 0.45 kgC kgDM-1. | `CorgContent`, `corg_content` | |
-| `n_concentration` | number | kgN kgDM-1 | Nitrogen concentration supplied with the added organic matter. It is currently `0` in the organic fertiliser parameter files. Organic nitrogen is represented through the AOM pool fractions and their C:N ratios. | `NConcentration` | `"n_concentration": 0` |
+| `n_concentration` | number | kgN kgDM-1 | Nitrogen concentration supplied with the added organic matter. It is currently `0` in the organic fertilizer parameter files. Organic nitrogen is represented through the AOM pool fractions and their C:N ratios. | `NConcentration` | `"n_concentration": 0` |
 | `aom_fast_decomposition_coeff_standard` | number | d-1 | Decomposition rate coefficient of the fast AOM pool under standard conditions | `AOM_FastDecCoeffStandard`, `aom_fast_dec_coeff_standard` | `"aom_fast_decomposition_coeff_standard": [0.0020000000949949026, "d-1"]` |
 | `aom_slow_decomposition_coeff_standard` | number | d-1 | Decomposition rate coefficient of the slow AOM pool under standard conditions | `AOM_SlowDecCoeffStandard`, `aom_slow_dec_coeff_standard` | `"aom_slow_decomposition_coeff_standard": [0.00019999999494757503, "d-1"]` |
 | `part_aom_to_aom_fast` | number | kg kg-1 | Fraction of the added organic matter assigned to the rapidly decomposing pool | `PartAOM_to_AOM_Fast` | `"part_aom_to_aom_fast": [0.18000000715255737, "kg kg-1"]` |
@@ -50,13 +50,13 @@ A value may be written with its unit (`[0.289, "kg DM kg FM-1"]`); MONICA 4 chec
     Values whose sum exceeds `1.0` should be avoided. In that case, the direct `SOM_Fast` contribution is clamped to zero, but the fast and slow AOM allocations are not reduced.
 
 !!! note "Nitrogen representation" 
-    For the organic fertiliser files, the configured pool fractions and C:N ratios determine the organic nitrogen associated with the AOM pools. `aom_nh4_content` and `aom_no3_content` specify the directly added mineral nitrogen fractions.
+    For the organic fertilizer files, the configured pool fractions and C:N ratios determine the organic nitrogen associated with the AOM pools. `aom_nh4_content` and `aom_no3_content` specify the directly added mineral nitrogen fractions.
 
-    Dynamic calculation of `cn_ratio_aom_fast` is used for crop-residue parameters whose configured fast-pool C:N ratio is zero. It is not the normal behavior for the organic fertilisers listed below.
+    Dynamic calculation of `cn_ratio_aom_fast` is used for crop-residue parameters whose configured fast-pool C:N ratio is zero. It is not the normal behavior for the organic fertilizers listed below.
 
 ---
 
-## Available organic fertilisers
+## Available organic fertilizers
 
 The sets of the `format2` branch of monica-parameters:
 
@@ -89,7 +89,7 @@ The sets of the `format2` branch of monica-parameters:
 
 ---
 
-## Example: `organic-fertilisers/CADLM.json`
+## Example: `organic-fertilizers/CADLM.json`
 
 ```json
 {

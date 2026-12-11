@@ -9,7 +9,7 @@ This guide explains how to install, configure, and run MONICA 4, from a single l
 
 ### New in MONICA 4?
 
-[What's new in MONICA 4](whats_new.md) summarises the changes: the new input format, the new output possibilities, exchangeable process modules, and the release packages for Windows and Linux.
+[What's new in MONICA 4](whats_new.md) summarizes the changes: the new input format, the new output possibilities, exchangeable process modules (experimental), and the release packages for Windows and Linux.
 
 ### Install MONICA
 
@@ -35,9 +35,9 @@ In MONICA 4 a simulation is one file in *format 2*: climate, site and soil, mode
 - [Run and climate](configuration/run_and_climate.md): the simulated period and the weather data.
 - [Site and soil](configuration/site_and_soil.md): location, soil profile, groundwater.
 - [Model parameters](configuration/parameters.md): MONICA's general parameters and its switches.
-- [Library, rotations and worksteps](configuration/rotations_and_worksteps.md): crops, fertilisers, and the management.
+- [Library, rotations and worksteps](configuration/rotations_and_worksteps.md): crops, fertilizers, and the management.
 - [Outputs](configuration/outputs.md): what is written, when, and where.
-- [Modules (Crop2ML)](configuration/modules.md): other models for soil temperature and evapotranspiration.
+- [Modules (Crop2ML)](configuration/modules.md): other models for soil temperature and evapotranspiration (experimental).
 
 Every parameter, its unit and its MONICA 3 name is in the [Parameter Reference](../parameters/overview.md).
 
@@ -45,7 +45,7 @@ Every parameter, its unit and its MONICA 3 name is in the [Parameter Reference](
 
 - [MONICA servers](advanced/monica_server.md): MONICA as a ZeroMQ or Cap'n Proto service.
 - [HPC clusters](advanced/hpc.md): running many MONICA instances.
-- [Singularity](advanced/singularity.md): containerised execution on HPC systems.
+- [Singularity](advanced/singularity.md): containerized execution on HPC systems.
 
 ## Typical workflow
 

@@ -7,8 +7,8 @@ This part of the documentation lists MONICA's parameters: what they mean, their 
 | Species | `library.crops.ID.species` | `crops/<species>.json` | [Species parameters](crop_parameters/species_parameters.md) |
 | Cultivar | `library.crops.ID.cultivar` | `crops/<species>/<cultivar>.json` | [Cultivar parameters](crop_parameters/cultivar_parameters.md) |
 | Crop residue | `library.crops.ID.residue` | `crop-residues/<species>.json` | [Crop residue parameters](crop_parameters/crop_residue_parameters.md) |
-| Mineral fertiliser | `library.mineral_fertilizers.ID` | `mineral-fertilisers/<id>.json` | [Mineral fertiliser parameters](management_parameters/mineral_fertiliser_parameters.md) |
-| Organic fertiliser | `library.organic_fertilizers.ID` | `organic-fertilisers/<id>.json` | [Organic fertiliser parameters](management_parameters/organic_fertiliser_parameters.md) |
+| Mineral fertilizer | `library.mineral_fertilizers.ID` | `mineral-fertilizers/<id>.json` | [Mineral fertilizer parameters](management_parameters/mineral_fertilizer_parameters.md) |
+| Organic fertilizer | `library.organic_fertilizers.ID` | `organic-fertilizers/<id>.json` | [Organic fertilizer parameters](management_parameters/organic_fertilizer_parameters.md) |
 | Simulation | `parameters.simulation` | - | [Simulation parameters](general_parameters/simulation_parameters.md) |
 | Crop module | `parameters.crop_module` | `general/crop.json` | [Crop module parameters](general_parameters/crop_parameters.md) |
 | Environment | `parameters.environment` | `general/environment.json` | [Environment parameters](general_parameters/environment_parameters.md) |
@@ -58,7 +58,7 @@ runs with the general parameters, without reading any file. Only the parameters 
 }
 ```
 
-The soil tables of monica-parameters (`soil/CapillaryRiseRates.json`, `SoilCharacteristicData.json`, `SoilCharacteristicModifier.json`) are built into MONICA 4 as well; a file of that name in `${MONICA_PARAMETERS}/soil/` is read instead. MONICA 4 therefore needs monica-parameters only for what a document includes from it (crops, fertilisers, ...).
+The soil tables of monica-parameters (`soil/CapillaryRiseRates.json`, `SoilCharacteristicData.json`, `SoilCharacteristicModifier.json`) are built into MONICA 4 as well; a file of that name in `${MONICA_PARAMETERS}/soil/` is read instead. MONICA 4 therefore needs monica-parameters only for what a document includes from it (crops, fertilizers, ...).
 
 !!! warning "Different from MONICA 3"
     In MONICA 3 a set missing from the configuration got the C++ code's built-in values, many of them zero (without the crop module parameters, for example, crops hardly grow). MONICA 4's defaults are the general parameters.

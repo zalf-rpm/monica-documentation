@@ -58,7 +58,7 @@ monica_<platform>_<version>/
 │   ├── monica-capnp-server
 │   ├── monica-capnp-fbp-component
 │   └── LICENSE
-├── monica-parameters/     crops, crop residues, fertilisers, general parameters, soil tables
+├── monica-parameters/     crops, crop residues, fertilizers, general parameters, soil tables
 ├── projects/              examples, each with a README
 ├── documentation/         the format 2 reference, its JSON Schema, how-to-use.md
 └── README.md
@@ -139,7 +139,7 @@ So the programs of an unpacked package find the package's parameters by themselv
 The package contains the parameters in format 2 names (the `format2` branch of monica-parameters). MONICA 4 also reads the MONICA 3 names of the `master` branch, so both work.
 
 !!! note
-    MONICA itself needs nothing from the parameter directory: MONICA's general parameters are its defaults, and the three soil tables (`soil/CapillaryRiseRates.json`, `SoilCharacteristicData.json`, `SoilCharacteristicModifier.json`) are built into the programs. Only what a document includes - crops, crop residues, fertilisers - is read from it. A file in `${MONICA_PARAMETERS}/soil/` with the name of a soil table is read instead of the built-in one.
+    MONICA itself needs nothing from the parameter directory: MONICA's general parameters are its defaults, and the three soil tables (`soil/CapillaryRiseRates.json`, `SoilCharacteristicData.json`, `SoilCharacteristicModifier.json`) are built into the programs. Only what a document includes - crops, crop residues, fertilizers - is read from it. A file in `${MONICA_PARAMETERS}/soil/` with the name of a soil table is read instead of the built-in one.
 
 ---
 

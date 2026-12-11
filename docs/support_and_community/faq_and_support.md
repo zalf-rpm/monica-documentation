@@ -57,12 +57,12 @@ The repository contains:
 - crop species and cultivar parameters
 - crop residue parameters
 - soil parameters
-- mineral fertiliser parameters
-- organic fertiliser parameters
+- mineral fertilizer parameters
+- organic fertilizer parameters
 - general model parameters
 - example project configurations
 
-MONICA 4's release packages contain them in the format 2 names (branch `format2` of the repository). MONICA 4 reads both the old and the new names. It doesn't need the `general` and `soil` files: their values are built in, so a simulation only reads the crops and fertilisers it uses.
+MONICA 4's release packages contain them in the format 2 names (branch `format2` of the repository). MONICA 4 reads both the old and the new names. It doesn't need the `general` and `soil` files: their values are built in, so a simulation only reads the crops and fertilizers it uses.
 
 ---
 
@@ -144,7 +144,7 @@ Species parameters define characteristics shared by the cultivars of a crop spec
 Cultivar parameters describe characteristics that may differ among cultivars or crop types within a species. Examples include:
 
 - thermal time requirements
-- vernalisation and day-length requirements
+- vernalization and day-length requirements
 - maximum assimilation rate
 - biomass allocation
 - heat and frost tolerance

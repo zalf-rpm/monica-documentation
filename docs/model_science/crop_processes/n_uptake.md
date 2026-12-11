@@ -1,6 +1,6 @@
 # N uptake
 
-The N uptake of the crop from soil is modelled following an idea of Kersebaum (1989). The crop’s daily N requirement is calculated using:
+The N uptake of the crop from soil is modeled following an idea of Kersebaum (1989). The crop’s daily N requirement is calculated using:
 
 $$N_{pot} = \left( N_{target} \cdot W + N_{max \, root} \cdot W_{root} + N_{target} \cdot \frac{W_b}{p_N} - N_{crop}^{*} \right) \cdot \Delta t$$
 

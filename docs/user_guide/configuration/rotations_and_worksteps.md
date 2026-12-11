@@ -1,8 +1,8 @@
 # Library, rotations and worksteps
 
 The management of a simulation is a **rotation**: a list of **cultivation
-methods**, each a list of **worksteps** (sowing, fertilisation, irrigation,
-tillage, harvest, ...). The crops and fertilisers the worksteps use are kept
+methods**, each a list of **worksteps** (sowing, fertilization, irrigation,
+tillage, harvest, ...). The crops and fertilizers the worksteps use are kept
 in the **library** and referred to by an id.
 
 ```jsonc
@@ -15,7 +15,7 @@ in the **library** and referred to by an id.
       "residue": {"include": "crop-residues/rye.json"}
     }
   },
-  "mineral_fertilizers": {"AN": {"include": "mineral-fertilisers/AN.json"}}
+  "mineral_fertilizers": {"AN": {"include": "mineral-fertilizers/AN.json"}}
 },
 "rotation": [
   {"worksteps": [
@@ -33,15 +33,16 @@ in the **library** and referred to by an id.
 | Key | Entries |
 |---|---|
 | `crops` | crops by id: `{"is_winter_crop", "is_perennial_crop", "species", "cultivar", "residue", "perennial_phase"}` |
-| `mineral_fertilizers` | mineral fertilisers by id: `{"id", "name", "urea", "nh4", "no3"}` (shares of the N) |
-| `organic_fertilizers` | organic fertilisers by id: their composition and decomposition parameters |
+| `mineral_fertilizers` | mineral fertilizers by id: `{"id", "name", "urea", "nh4", "no3"}` (shares of the N) |
+| `organic_fertilizers` | organic fertilizers by id: their composition and decomposition parameters |
+| `outputs` | output names: name → definition of a column ([Outputs](outputs.md#your-own-output-names-libraryoutputs)) |
 
 The ids are free names. A workstep refers to an entry by its id - `"crop":
 "WR"`, `"fertilizer": "AN"` - and MONICA looks it up in the library section
 of the kind the workstep expects. Only the entries a rotation uses are read.
 (In MONICA 3 this was `crops` with `["ref", "crops", "WR"]`.)
 
-Instead of an id, a workstep may also contain the crop or fertiliser itself:
+Instead of an id, a workstep may also contain the crop or fertilizer itself:
 
 ```jsonc
 {"date": "0000-09-23", "type": "Sowing",
@@ -58,7 +59,7 @@ Instead of an id, a workstep may also contain the crop or fertiliser itself:
 | `species` | the species parameters (e.g. `crops/wheat.json`) |
 | `cultivar` | the cultivar parameters (e.g. `crops/wheat/winter-wheat.json`) |
 | `residue` | the crop residue parameters (e.g. `crop-residues/wheat.json`) |
-| `is_winter_crop` | a winter crop (N-min fertilisation on `n_min_fertilizing_doy`, automatic sowing rules); default: the cultivar's |
+| `is_winter_crop` | a winter crop (N-min fertilization on `n_min_fertilizing_doy`, automatic sowing rules); default: the cultivar's |
 | `is_perennial_crop` | a perennial crop; default: the cultivar's |
 | `perennial_phase` | `{"species", "cultivar"}`: the parameters of a perennial crop after its first year |
 
@@ -80,7 +81,7 @@ a library entry with the changed values:
 }
 ```
 
-The parameters of species, cultivars, residues and fertilisers are in the
+The parameters of species, cultivars, residues and fertilizers are in the
 [Parameter Reference](../../parameters/crop_parameters/overview.md).
 
 ---
@@ -303,11 +304,11 @@ Cuts a crop (grassland, forage) and lets it grow on:
 |---|---|---|
 | `amount` | kgN ha-1 | the nitrogen applied |
 | `fertilizer` | | an id in `library.mineral_fertilizers`, or `{"id", "name", "urea", "nh4", "no3"}` (shares of the N, adding up to 1) |
-| `depth` or `layer` | m / layer | where the fertiliser goes (default: the top layer) |
+| `depth` or `layer` | m / layer | where the fertilizer goes (default: the top layer) |
 
 ### NDemandFertilization
 
-Fertilises up to a target amount of mineral N in the soil:
+Fertilizes up to a target amount of mineral N in the soil:
 
 ```jsonc
 {"type": "NDemandFertilization", "stage": 2, "n_demand": [70, "kgN ha-1"], "depth": [30, "cm"], "fertilizer": "AN"}
@@ -317,7 +318,7 @@ Fertilises up to a target amount of mineral N in the soil:
 |---|---|---|
 | `n_demand` | kgN ha-1 | the target; MONICA applies `max(0, n_demand - mineral N)`, the mineral N (NO3 + NH4) down to `depth` or the rooting depth, whichever is less |
 | `depth` | m | |
-| `stage` | | without a `date`: the crop's development stage (from 1) at which to fertilise (default 1) |
+| `stage` | | without a `date`: the crop's development stage (from 1) at which to fertilize (default 1) |
 | `fertilizer` | | as for `MineralFertilization` |
 
 ### OrganicFertilization
@@ -329,8 +330,8 @@ Fertilises up to a target amount of mineral N in the soil:
 | Key | Unit | Description |
 |---|---|---|
 | `amount` | kgFM ha-1 | fresh matter applied (`[30, "t ha-1"]` works too) |
-| `fertilizer` | | an id in `library.organic_fertilizers`, or the fertiliser itself |
-| `incorporate` | | `true`: incorporated (less NH3 volatilisation); default `false` |
+| `fertilizer` | | an id in `library.organic_fertilizers`, or the fertilizer itself |
+| `incorporate` | | `true`: incorporated (less NH3 volatilization); default `false` |
 | `layer` | | the layer it goes to, from 1 (default 1) |
 
 ### Tillage

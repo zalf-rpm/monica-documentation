@@ -1,6 +1,6 @@
 # Photosynthesis
 
-Modelling of crop growth follows a generic approach used with the SUCROS model (van Keulen et al., 1982). Daily net dry matter production by photosynthesis and respiration is driven by radiation and temperature. Gross CO<sub>2</sub> assimilation is calculated by estimating the sky cover duration:
+Modeling of crop growth follows a generic approach used with the SUCROS model (van Keulen et al., 1982). Daily net dry matter production by photosynthesis and respiration is driven by radiation and temperature. Gross CO<sub>2</sub> assimilation is calculated by estimating the sky cover duration:
 
 $$A_g = O_r \cdot A_0 + (1-O_r) \cdot A_c$$
 

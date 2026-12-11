@@ -65,7 +65,7 @@ layers resolve the topsoil better:
     set them differently in both places, the site's values are used, with a
     warning.
 
-MONICA 4 evaluates depths in metres wherever MONICA 3 counted layers (the
+MONICA 4 evaluates depths in meters wherever MONICA 3 counted layers (the
 evaporation depth, the depth of the capillary rise, the oxygen deficiency
 zone, the water uptake), so other layer thicknesses than 10 cm work. Results
 with thinner layers still differ somewhat from those with 10 cm layers,

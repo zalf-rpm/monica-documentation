@@ -2,7 +2,7 @@
 
 MONICA simulates crop phenology based on the temperature sums required to complete a developmental stage.
 
-To do so, MONICA calculates the accumulated mean air temperature above crop-specific base air and soil temperatures, further restricted by soil moisture and nitrogen availability, vernalisation, and daylength requirements.
+To do so, MONICA calculates the accumulated mean air temperature above crop-specific base air and soil temperatures, further restricted by soil moisture and nitrogen availability, vernalization, and daylength requirements.
 
 As soon as the required temperature is reached, the developmental stage advances.
 
@@ -20,7 +20,7 @@ $T_{S10}$ Soil temperature of the top layer (0–10 cm with 10 cm layers)	$[^{\c
 $T_{B0}$ Base temperature developmental stage 0 (`base_temperature`)	$[^{\circ} C]$<br>
 $\Delta t$ Time step $[d]$<br>
 
-As soon as the crop-specific temperature sum for seed emergence is reached, the following developmental stage is initiated. From this time on the daily mean temperature will be summed up. Stress factors drought and N deficiency accelerate the summation, while vernalisation and day length factors decelerate it:
+As soon as the crop-specific temperature sum for seed emergence is reached, the following developmental stage is initiated. From this time on the daily mean temperature will be summed up. Stress factors drought and N deficiency accelerate the summation, while vernalization and day length factors decelerate it:
 
 $$DD_{n,t} =  DD_{n,t-1} + (T_{av} - T_{Bn}) \cdot b_s \cdot b_v \cdot b_D \cdot \Delta t$$
 
@@ -29,7 +29,7 @@ $DD_{n,t-1}$ Yesterday’s temperature sum in developmental stage $n$	$[^{\circ}
 $T_{av}$ Daily mean air temperature in 2 m height $[^{\circ} C]$<br>
 $T_{Bn}$ Base temperature developmental stage n	$[^{\circ} C]$<br>
 $b_s$ Acceleration factor environmental stress<br>
-$b_v$ Vernalisation factor<br>
+$b_v$ Vernalization factor<br>
 $b_D$ Day length factor<br>
 $\Delta t$ Time step $[d]$<br>
 
@@ -41,36 +41,36 @@ $b_s$ Acceleration factor environmental stress<br>
 $\zeta_w$ Stress factor drought<br>
 $\zeta_N$ Stress factor N deficiency<br>
 
-Satisfaction of the crop’s vernalisation requirement is considered as follows:
+Satisfaction of the crop’s vernalization requirement is considered as follows:
 
 $$b_V = \begin{cases}  \frac{(d_V - d_{VT})}{(d_{VR} - d_{VT})} & d_{VT} \geq 1 \\ 1 & d_{VT}<1  \end{cases}$$
 
 ![](../../images/model_science/crop_processes/ontogenesis_fig1.png){ width="50%"}
 
-*Figure 1: Effective vernalisation in relation to the daily mean air temperature.*
+*Figure 1: Effective vernalization in relation to the daily mean air temperature.*
 
-$b_V$ Vernalisation factor<br>
-$d_V$ Current number of vernalisation days $[d]$<br>
-$d_{VT}$ Vernalisation threshold $[d]$<br>
-$d_{VR}$ Crop-specific vernalisation requirement (`vernalization_requirement`, MONICA 3: `VernalisationRequirement`) $[d]$<br>
+$b_V$ Vernalization factor<br>
+$d_V$ Current number of vernalization days $[d]$<br>
+$d_{VT}$ Vernalization threshold $[d]$<br>
+$d_{VR}$ Crop-specific vernalization requirement (`vernalization_requirement`, MONICA 3: `VernalisationRequirement`) $[d]$<br>
 
 where
 
 $$d_V = d_{V-1} + b_{V_{eff}} \cdot \Delta t$$
 
-$d_V$ Current number of vernalisation days $[d]$<br>
-$d_{V-1}$ Number of vernalisation days until yesterday $[d]$<br>
-$b_{V_{eff}}$ Effective vernalisation<br>
+$d_V$ Current number of vernalization days $[d]$<br>
+$d_{V-1}$ Number of vernalization days until yesterday $[d]$<br>
+$b_{V_{eff}}$ Effective vernalization<br>
 $\Delta t$ Time step $[d]$<br>
 
 and
 
 $$d_{VT} = min( d_{VR}, 9 ) - 1$$
 
-$d_{VT}$ Vernalisation threshold $[d]$<br>
-$d_{VR}$ Crop-specific vernalisation requirement $[d]$<br>
+$d_{VT}$ Vernalization threshold $[d]$<br>
+$d_{VR}$ Crop-specific vernalization requirement $[d]$<br>
 
-The vernalisation factor is always positive.
+The vernalization factor is always positive.
 
 Day length is considered in relation to a crop-specific base day length and to the crop’s day length requirement:
 

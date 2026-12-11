@@ -3,7 +3,7 @@
 MONICA 4 describes a simulation in **one document**, called *format 2*. One file
 holds everything that MONICA 3 spread over `sim.json`, `crop.json` and
 `site.json`: the simulation period, the climate data, the site and its soil,
-the model parameters, the crops and fertilisers, the management, and the
+the model parameters, the crops and fertilizers, the management, and the
 outputs.
 
 !!! note "Coming from MONICA 3?"
@@ -20,7 +20,7 @@ outputs.
 ## A complete example
 
 The following document is a complete simulation: winter wheat after winter
-wheat at Hohenfinow (Germany) from 1991 to 1993, with one mineral fertiliser
+wheat at Hohenfinow (Germany) from 1991 to 1993, with one mineral fertilizer
 application per year and the yield of each crop as the output.
 
 ```jsonc
@@ -49,7 +49,7 @@ application per year and the yield of each crop as the output.
     ]
   },
 
-  // crops and fertilisers, referred to by their ids
+  // crops and fertilizers, referred to by their ids
   "library": {
     "crops": {
       "WW": {
@@ -59,7 +59,7 @@ application per year and the yield of each crop as the output.
         "residue": {"include": "crop-residues/wheat.json"}
       }
     },
-    "mineral_fertilizers": {"AN": {"include": "mineral-fertilisers/AN.json"}}
+    "mineral_fertilizers": {"AN": {"include": "mineral-fertilizers/AN.json"}}
   },
 
   // the management: dates relative to the year of sowing (0000) and the next (0001)
@@ -124,9 +124,9 @@ is optional.
 | `climate` | the climate files and how to read them | [Run and climate](run_and_climate.md) |
 | `site` | latitude, elevation, the soil layers, the soil profile, groundwater | [Site and soil](site_and_soil.md) |
 | `parameters` | the model's parameter sets: `simulation`, `crop_module`, `environment`, `soil_moisture`, `soil_organic`, `soil_temperature`, `soil_transport` | [Model parameters](parameters.md) |
-| `library` | crops, mineral and organic fertilisers by id | [Library, rotations and worksteps](rotations_and_worksteps.md) |
+| `library` | crops, mineral and organic fertilizers by id; your own output names | [Library, rotations and worksteps](rotations_and_worksteps.md) |
 | `rotation` / `rotations` | the management: cultivation methods and their worksteps | [Library, rotations and worksteps](rotations_and_worksteps.md) |
-| `modules` | other models for soil temperature or evapotranspiration (Crop2ML) | [Modules](modules.md) |
+| `modules` | other models for soil temperature or evapotranspiration (Crop2ML, experimental) | [Modules](modules.md) |
 | `output` | what to write, when, and where | [Outputs](outputs.md) |
 | `custom_id`, `shared_id` | only for server requests | [MONICA servers](../advanced/monica_server.md) |
 
@@ -134,8 +134,10 @@ The names are **snake_case** everywhere (`latitude`, `is_winter_crop`,
 `organic_carbon`), and they are the same names MONICA uses internally - also
 in the paths of the outputs. Values that are names stay as they are: workstep
 types (`"Sowing"`), output ids (`"Yield"`), climate elements (`"globrad"`),
-units. Format 2 spells *fertilizer* with a *z* (`mineral_fertilizers`), while
-the directories of monica-parameters keep their names (`mineral-fertilisers/`).
+units. *Fertilizer* is spelled with a *z*, in format 2 (`mineral_fertilizers`)
+as in the directories of monica-parameters (`mineral-fertilizers/`). MONICA 3's
+directory names (`mineral-fertilisers/`, `organic-fertilisers/`) still work:
+MONICA 4 then reads the file of the new name, with a warning.
 
 ---
 
@@ -186,7 +188,7 @@ that is more convenient.
 ### A parameter set from a file
 
 A *parameter set* - one of the sets in `parameters`, a crop's `species`,
-`cultivar` and `residue`, a fertiliser - can be given inline as an object, or
+`cultivar` and `residue`, a fertilizer - can be given inline as an object, or
 read from a file:
 
 ```jsonc
@@ -247,7 +249,7 @@ error if they are not:
 "thickness": [30, "cm"],              // 0.3 m
 "bulk_density": [1.5, "g cm-3"],      // 1500 kg m-3
 "organic_carbon": [0.8, "%"],         // 0.008 kg kg-1
-"amount": [80, "kgN ha-1"]            // a mineral fertilisation
+"amount": [80, "kgN ha-1"]            // a mineral fertilization
 ```
 
 ```text
@@ -346,7 +348,7 @@ keeps every other soil moisture parameter at its default.
 
 ## Where MONICA finds monica-parameters
 
-The crops, crop residues and fertilisers are usually included from
+The crops, crop residues and fertilizers are usually included from
 [monica-parameters](https://github.com/zalf-rpm/monica-parameters). MONICA
 looks for it
 

@@ -158,7 +158,7 @@ thickness - so the same output works with 10 cm and 5 cm layers. `op` is
 ["Mois", {"depth": [0, 0.3]}],                            // mean moisture 0-30 cm [m3 m-3]
 ["Mois|water_0_90cm", {"depth": [0, [90, "cm"], "INT"]}], // water 0-90 cm [m]
 ["NO3|no3_0_30cm", {"depth": [0, 0.3, "INT"]}],           // nitrate-N 0-30 cm [kgN m-2]
-["Nmin", {"depth": [0, 0.9, "SUM"]}]                      // mineralisation 0-90 cm [kgN ha-1]
+["Nmin", {"depth": [0, 0.9, "SUM"]}]                      // mineralization 0-90 cm [kgN ha-1]
 ```
 
 MONICA warns about a `SUM` over a depth of a value per volume (it grows with
@@ -180,13 +180,13 @@ The object form has these keys:
 
 | Key | |
 |---|---|
-| `path` | the model value |
+| `path` | the model value, or an [output name](#your-own-output-names-libraryoutputs) |
 | `name` | the column name (default: the path) |
 | `unit` | the unit shown (default: the value's own) |
 | `layers` | as above: `1`, `[1, 3]`, `[1, 3, "AVG"]`, `{"depth": [0, 0.3]}` |
 | `organ` | for a value per organ |
 | `agg` | the aggregation over time |
-| `round` | decimal places |
+| `round` | decimal places (also of a value aggregated over layers or a depth range) |
 | `calc` | a calculation, see below |
 
 The paths start with the parts of the model: `soil_column` (and its
@@ -217,6 +217,71 @@ results. Values per layer are combined layer by layer.
 The arithmetic follows IEEE: a division by zero gives `inf`, `0/0` gives
 `NaN`, and the CSV shows them.
 
+### Your own output names: `library.outputs`
+
+An output id such as `Mois` or `Yield` is a **name** for a column. MONICA 4
+has MONICA 3's names built in, and a document can define more - or redefine
+one - in `library.outputs`: name → definition, where a definition is a column
+object (the keys above, and `description`):
+
+```jsonc
+"library": {
+  "outputs": {
+    "Yield_t":    {"path": "Yield", "calc": ["/", 1000], "unit": "t ha-1", "round": 2},
+    "Water_0_30": {"path": "Mois", "layers": {"depth": [0, 0.3, "INT"]}, "round": 4,
+                   "description": "plant-available water storage 0-30 cm [m]"},
+    "ETa/ET0":    {"path": "Act_ET", "calc": ["/", "ET0"], "unit": "1", "round": 3},
+    "Mois":       {"path": "Mois", "round": 2}   // the built-in Mois, rounded to 2 digits
+  }
+}
+```
+
+The names are then used like any output id:
+
+```jsonc
+{"event": "crop", "columns": ["Crop", ["Yield_t", "LAST"], ["Water_0_30", "AVG"]]},
+{"event": "daily", "columns": ["Date", "ETa/ET0", ["Mois", [1, 3]]]}
+```
+
+(`ETa/ET0` is daily here: on a day with `ET0` = 0 the ratio is `NaN` or `inf`,
+and an average over the crop's days would be too.)
+
+- **`path`** is a path into the model or another output's name. A name
+  brings its definition along (rounding, unit, layers, `calc`), which the
+  definition's other keys then change.
+- **Where a name is looked up:** in the document's `library.outputs`, then in
+  MONICA's built-in names, then as a path. A definition may use its own name
+  for the built-in one (`"Mois"` above). One that comes back to itself
+  (`A` → `B` → `A`) is left out with a message.
+- **With a `calc`** the value is read unrounded and only the result is
+  rounded, as `round` says; the column has no unit unless `unit` gives one. A
+  name's own `calc` comes first, then the steps of the column that uses it.
+- **Everywhere an output id goes:** in the array form (`["Yield_t", "MAX"]`,
+  `["Water_0_30", "AVG"]`), as an operand of a `calc`, as a column object's
+  `path`, in a [`SetValue`](rotations_and_worksteps.md) workstep. A display
+  name works as with any id: `"Yield_t|yield"`.
+- **Files to share:** `library.outputs` may also be a file,
+  `{"include": "my-outputs.jsonc"}` (relative to the document; it holds name
+  → definition), or a list of definitions and files - a later definition of
+  a name replaces an earlier one:
+
+    ```jsonc
+    "outputs": [{"include": "../common/outputs.jsonc"}, {"Yield_t": {"path": "Yield", "calc": ["/", 1000]}}]
+    ```
+
+A definition is checked when the document is read (it needs a `path`, only
+the keys above); whether its path and `calc` work is checked when a column
+uses it.
+
+The built-in names are defined the same way, in
+[`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/outputs.jsonc),
+which is built into MONICA: 127 of them are a path plus rounding, e.g.
+`"Act_ET": {"path": "soil_moisture.actual_evapotranspiration", "round": 1, "unit": "mm"}`,
+the other 55 are computed by MONICA's code (marked `"computed": true` there:
+the date, the crop's name, the yields, sums over the organs, ...). They give
+exactly MONICA 3's values. Unlike your own definitions, they don't round a
+value aggregated over layers or a depth range (as in MONICA 3).
+
 !!! note
 
     An unknown output id or path is left out with a message, e.g.
@@ -227,9 +292,9 @@ The arithmetic follows IEEE: a division by zero gives `inf`, `0/0` gives
 
 ## Common output ids
 
-The complete list is in MONICA's output table
-([`build_output.odin`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/build_output.odin),
-[`output_paths.odin`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/output_paths.odin));
+The complete list, with every name's path, rounding and unit, is MONICA's
+[`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/outputs.jsonc)
+(the computed ones: [`build_output.odin`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/build_output.odin));
 the MONICA 3 documentation describes them by topic. The output ids are the
 same in MONICA 3 and 4.
 
@@ -259,7 +324,7 @@ same in MONICA 3 and 4.
 | `STemp` (layers), `SurfTemp` | °C | soil and surface temperature |
 | `NO3`, `NH4`, `NO2`, `Carb` (layers) | kgN m-3 | nitrate, ammonium, nitrite, urea |
 | `N` (layers) | kgN m-3 | mineral N |
-| `Nmin` (layers) | kgN ha-1 | net N mineralisation |
+| `Nmin` (layers) | kgN ha-1 | net N mineralization |
 | `SOC` (layers) | kgC kg-1 | soil organic carbon |
 | `SOC-X-Y` (layers) | gC m-2 | soil organic carbon |
 | `Precip`, `Irrig` | mm | precipitation, irrigation |
@@ -269,8 +334,8 @@ same in MONICA 3 and 4.
 | `SnowD`, `FrostD` | mm, m | snow depth, frost depth |
 | `Groundw` | m | groundwater depth |
 | `NLeach` | kgN ha-1 | N leaching |
-| `NFert` | kgN ha-1 | mineral N fertilisation |
-| `N2O`, `NH3`, `Denit` | kgN ha-1 | N2O, NH3 volatilisation, denitrification |
+| `NFert` | kgN ha-1 | mineral N fertilization |
+| `N2O`, `NH3`, `Denit` | kgN ha-1 | N2O, NH3 volatilization, denitrification |
 | `NEP`, `NEE`, `Rh` | kgC ha-1 | net ecosystem production and exchange, heterotrophic respiration |
 | `Tmin`, `Tavg`, `Tmax` / `Precip` / `Globrad` / `Wind` / `Relhumid` / `Sunhours` | °C / mm / MJ m-2 / m s-1 / % / h | today's weather |
 | `AtmCO2` | ppm | atmospheric CO2 |

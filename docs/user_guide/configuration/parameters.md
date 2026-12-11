@@ -4,7 +4,7 @@ The `parameters` section holds MONICA's parameter sets:
 
 | Set | What it controls | MONICA 3 | Reference |
 |---|---|---|---|
-| `simulation` | which processes are simulated, automatic irrigation and fertilisation, the evapotranspiration method, saving and loading the model state | `sim.json` (most top-level keys) | [Simulation parameters](../../parameters/general_parameters/simulation_parameters.md) |
+| `simulation` | which processes are simulated, automatic irrigation and fertilization, the evapotranspiration method, saving and loading the model state | `sim.json` (most top-level keys) | [Simulation parameters](../../parameters/general_parameters/simulation_parameters.md) |
 | `crop_module` | general crop growth parameters and switches, intercropping | `crop.json` `CropParameters` | [Crop module parameters](../../parameters/general_parameters/crop_parameters.md) |
 | `environment` | CO2, O3, groundwater course, leaching depth, wind measurement height | `site.json` `EnvironmentParameters` | [Environment parameters](../../parameters/general_parameters/environment_parameters.md) |
 | `soil_moisture` | water balance, evaporation, snow | `site.json` `SoilMoistureParameters` | [Soil moisture parameters](../../parameters/soil_parameters/soil_moisture_parameters.md) |
@@ -68,7 +68,7 @@ and options of worksteps and outputs have plain names (`export`,
 | `use_frost_kill` | `true` | frost can kill the crop |
 | `use_secondary_yields` | `true` | the secondary yield (e.g. straw) is exported at harvest |
 | `use_automatic_irrigation` | `false` | MONICA irrigates automatically ([below](#automatic-irrigation)) |
-| `use_n_min_fertilizing` | `false` | MONICA fertilises by the N-min method ([below](#automatic-fertilisation-n-min-method)) |
+| `use_n_min_fertilizing` | `false` | MONICA fertilizes by the N-min method ([below](#automatic-fertilization-n-min-method)) |
 | `use_automatic_harvest_trigger` | `false` | read, but not used by the model |
 
 ### Crop module
@@ -82,7 +82,7 @@ and options of worksteps and outputs have plain names (`export`,
 | `use_wang_engel_temperature_response_in_phenology` | `false` | the Wang-Engel temperature response for development |
 | `use_wang_engel_temperature_response_in_photosynthesis` | `false` | the Wang-Engel temperature response for photosynthesis |
 | `use_temperature_response_of_leaf_expansion` | `false` | leaf expansion responds to temperature |
-| `use_vernalization_factor_fix` | `false` | the corrected vernalisation factor |
+| `use_vernalization_factor_fix` | `false` | the corrected vernalization factor |
 
 Intercropping (`crop_module.intercropping`) has `use_intercropping`,
 `use_auto_ph_reduction`, `use_sequential_water_use` and `use_two_way_sync`.
@@ -173,9 +173,9 @@ fractions in format 2.
 
 ---
 
-## Automatic fertilisation: N-min method
+## Automatic fertilization: N-min method
 
-With `use_n_min_fertilizing`, MONICA fertilises up to a target amount of
+With `use_n_min_fertilizing`, MONICA fertilizes up to a target amount of
 mineral nitrogen in the soil:
 
 ```jsonc
@@ -191,8 +191,8 @@ mineral nitrogen in the soil:
 |---|---|---|
 | `n_min_parameters.min`, `.max` | kgN ha-1 | the smallest and the largest application |
 | `n_min_parameters.delay` | d | days between applications |
-| `n_min_fertilizer` | | the mineral fertiliser: an id in `library.mineral_fertilizers`, or the fertiliser itself (`{"id": "AN", "name": "ammonium nitrate", "urea": 0, "nh4": 0.5, "no3": 0.5}`) |
-| `n_min_fertilizing_doy` | | the day of the year of winter crops' application; summer crops are fertilised at sowing |
+| `n_min_fertilizer` | | the mineral fertilizer: an id in `library.mineral_fertilizers`, or the fertilizer itself (`{"id": "AN", "name": "ammonium nitrate", "urea": 0, "nh4": 0.5, "no3": 0.5}`) |
+| `n_min_fertilizing_doy` | | the day of the year of winter crops' application; summer crops are fertilized at sowing |
 
 ---
 

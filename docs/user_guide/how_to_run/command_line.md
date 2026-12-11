@@ -13,7 +13,7 @@
 | `monica-zmq-proxy` | distributes requests over several ZeroMQ servers |
 | `monica-capnp-server` | MONICA as a Cap'n Proto service |
 | `monica-capnp-fbp-component` | MONICA as a component of a flow-based (FBP) pipeline |
-| `monica-module` | runs a swappable model module (soil temperature, evapotranspiration) on its own - only in a [source build](../installation/building.md) |
+| `monica-module` | runs a swappable model module (soil temperature, evapotranspiration) on its own (experimental) - only in a [source build](../installation/building.md) |
 
 In a [release package](../installation/release_packages.md) they are in `bin/`. On Windows the programs end in `.exe`; in PowerShell a program in the current folder needs a leading `.\` (`.\monica-run.exe`).
 
@@ -92,7 +92,7 @@ Messages - errors and warnings - go to standard error, so they never end up in t
 | `monica-run --resolved resolved.jsonc doc.jsonc` | writes the document MONICA actually runs and stops: every include read, every `override` applied, library ids replaced, old names renamed, the command-line options applied, all values in MONICA's units. Works for format 2 documents, `sim.json` and saved requests. |
 | `monica-run --schema monica-format2.schema.json` | writes the JSON Schema of format 2, for editors (completion, units, checks while typing) |
 | `monica-run --reference reference.md` | writes the reference of every format 2 parameter, its value, unit and old names (Markdown) |
-| `monica-run --convert-parameters DIR` | converts the parameter files in `DIR` (crops, crop residues, fertilisers, general; e.g. a copy of monica-parameters) to format 2 names, in place |
+| `monica-run --convert-parameters DIR` | converts the parameter files in `DIR` (crops, crop residues, fertilizers, general; e.g. a copy of monica-parameters) to format 2 names, in place |
 
 `--convert` keeps the old files' explanations (`"__..."` keys) as comments and warns about every value whose meaning needed a guess. `--resolved` is the best way to check what a document really means: the output is a complete, self-contained format 2 document that can be run again (with the climate files as absolute paths, so from any folder), compared or changed by a script.
 
@@ -185,7 +185,7 @@ More about errors: [Troubleshooting](../troubleshooting/troubleshooting_installa
 | Variable | Meaning |
 |----------|---------|
 | `MONICA_PARAMETERS` | the parameter directory (`${MONICA_PARAMETERS}` in a document is replaced by it). Without it, MONICA uses `monica-parameters/` next to its `bin/` folder. |
-| `MONICA_MODULE_PLUGINS` | plugin libraries with additional model modules, separated like `PATH` ([Modules](../configuration/modules.md)) |
+| `MONICA_MODULE_PLUGINS` | plugin libraries with additional model modules (experimental), separated like `PATH` ([Modules](../configuration/modules.md)) |
 | `MONICA_CAPNP_SCHEMA_DIR` | Cap'n Proto schemas to use instead of the built-in ones (only needed for special setups) |
 
 Any `${NAME}` in a path of a document is replaced by the environment variable `NAME`.
@@ -193,6 +193,9 @@ Any `${NAME}` in a path of a document is replaced by the environment variable `N
 ---
 
 ## 8. Modules on their own: `monica-module`
+
+!!! warning "Experimental"
+    Like the [modules](../configuration/modules.md) themselves, `monica-module` is experimental and may still change.
 
 `monica-module`, built from source, runs one of MONICA's swappable modules (soil temperature, evapotranspiration) without MONICA, on inputs from a file - for example to compare a Crop2ML model with its reference implementation:
 

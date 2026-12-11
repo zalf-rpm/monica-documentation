@@ -7,8 +7,8 @@ The parameters control:
 - soil organic matter (SOM) turnover
 - soil microbial biomass (SMB) turnover
 - added organic matter (AOM) decomposition
-- nitrogen mineralisation and immobilisation
-- urea hydrolysis and ammonia volatilisation
+- nitrogen mineralization and immobilization
+- urea hydrolysis and ammonia volatilization
 - nitrification, denitrification, and N<sub>2</sub>O production
 - optional STICS-based nitrogen transformations
 
@@ -41,7 +41,7 @@ A document that leaves the set out gets MONICA's defaults, which are the values 
 | `aom_slow_utilization_efficiency` | number | 0-1 | Fraction of decomposed slow AOM carbon incorporated into microbial biomass | `AOM_SlowUtilizationEfficiency` | `"aom_slow_utilization_efficiency": 0.16` |
 | `activation_energy` | number | J mol-1 | Activation energy used in the Arrhenius temperature response for urea hydrolysis | `ActivationEnergy` | `"activation_energy": 41000` |
 | `ammonia_oxidation_rate_coeff_standard` | number | d-1 | Standard rate coefficient for oxidation of ammonium to nitrite in the standard nitrification model | `AmmoniaOxidationRateCoeffStandard` | `"ammonia_oxidation_rate_coeff_standard": [0.1, "d-1"]` |
-| `atmospheric_resistance` | number | s m-1 | Compatibility parameter historically associated with NH<sub>3</sub> volatilisation. It is loaded and serialized but is not used by the current soil organic calculations. | `AtmosphericResistance` | `"atmospheric_resistance": [0.0025, "s m-1"]` |
+| `atmospheric_resistance` | number | s m-1 | Compatibility parameter historically associated with NH<sub>3</sub> volatilization. It is loaded and serialized but is not used by the current soil organic calculations. | `AtmosphericResistance` | `"atmospheric_resistance": [0.0025, "s m-1"]` |
 | `cn_ratio_smb` | number | 1 | C:N ratio of the soil microbial biomass | `CN_Ratio_SMB` | `"cn_ratio_smb": 6.7` |
 | `denit1` | number | 1 *(guess)* | Moisture-response value at the upper intermediate breakpoint of the standard denitrification response. With the default settings, the response reaches `0.2` at a WFPS of 0.9. | `Denit1` | `"denit1": 0.2` |
 | `denit2` | number | 1 *(guess)* | Nominal lower WFPS breakpoint used by the standard denitrification moisture-response interpolation | `Denit2` | `"denit2": 0.8` |
@@ -49,11 +49,11 @@ A document that leaves the set out gets MONICA's defaults, which are the values 
 | `hydrolysis_km` | number | mol L-1 *(guess)* | Michaelis-Menten half-saturation constant for urea hydrolysis | `HydrolysisKM` | `"hydrolysis_km": 0.00334` |
 | `hydrolysis_p1` | number | 1 *(guess)* | First empirical coefficient used to derive the maximum urea hydrolysis rate from soil organic matter | `HydrolysisP1` | `"hydrolysis_p1": 4.259e-12` |
 | `hydrolysis_p2` | number | 1 *(guess)* | Second empirical coefficient used to derive the maximum urea hydrolysis rate from soil organic matter | `HydrolysisP2` | `"hydrolysis_p2": 1.408e-12` |
-| `immobilization_rate_coeff_nh4` | number | d-1 | Maximum fraction of soil ammonium available for microbial immobilisation per day | `ImmobilisationRateCoeffNH4`, `immobilisation_rate_coeff_nh4` | `"immobilization_rate_coeff_nh4": [0.5, "d-1"]` |
-| `immobilization_rate_coeff_no3` | number | d-1 | Maximum fraction of soil nitrate available for microbial immobilisation per day | `ImmobilisationRateCoeffNO3`, `immobilisation_rate_coeff_no3` | `"immobilization_rate_coeff_no3": [0.5, "d-1"]` |
+| `immobilization_rate_coeff_nh4` | number | d-1 | Maximum fraction of soil ammonium available for microbial immobilization per day | `ImmobilisationRateCoeffNH4`, `immobilisation_rate_coeff_nh4` | `"immobilization_rate_coeff_nh4": [0.5, "d-1"]` |
+| `immobilization_rate_coeff_no3` | number | d-1 | Maximum fraction of soil nitrate available for microbial immobilization per day | `ImmobilisationRateCoeffNO3`, `immobilisation_rate_coeff_no3` | `"immobilization_rate_coeff_no3": [0.5, "d-1"]` |
 | `inhibitor_nh3` | number | kgN m-3 | Half-saturation-style coefficient in the NH<sub>3</sub> inhibition factor applied to nitrite oxidation | `Inhibitor_NH3` | `"inhibitor_nh3": [1, "kg N m-3"]` |
 | `limit_clay_effect` | number | kg kg-1 | Parameter controlling the clay modifier applied to microbial maintenance. With the default decomposition response, it acts as the lower/asymptotic value of the clay response. | `LimitClayEffect` | `"limit_clay_effect": [0.25, "kg kg-1"]` |
-| `max_mineralization_depth` | number | m | Target maximum soil depth included in organic matter turnover and mineralisation. Whole model layers are included until their cumulative depth reaches or exceeds this value. | `MaxMineralisationDepth`, `max_mineralisation_depth` | `"max_mineralization_depth": 0.4` |
+| `max_mineralization_depth` | number | m | Target maximum soil depth included in organic matter turnover and mineralization. Whole model layers are included until their cumulative depth reaches or exceeds this value. | `MaxMineralisationDepth`, `max_mineralisation_depth` | `"max_mineralization_depth": 0.4` |
 | `n2o_production_rate` | number | d-1 | Rate coefficient applied to the nitrite pool in the standard N<sub>2</sub>O production calculation, together with temperature and pH response factors. | `N2OProductionRate` | `"n2o_production_rate": [0.015, "d-1"]` |
 | `nitrite_oxidation_rate_coeff_standard` | number | d-1 | Standard rate coefficient for oxidation of nitrite to nitrate in the standard nitrification model | `NitriteOxidationRateCoeffStandard` | `"nitrite_oxidation_rate_coeff_standard": [0.2, "d-1"]` |
 | `part_smb_fast_to_som_fast` | number | kg kg-1 | Fraction of dead fast microbial biomass transferred to the fast SOM pool | `PartSMB_Fast_to_SOM_Fast` | `"part_smb_fast_to_som_fast": 0.66` |

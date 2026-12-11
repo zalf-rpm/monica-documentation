@@ -1,6 +1,6 @@
 # Simulation parameters
 
-The simulation parameters switch the crop's responses on and off and configure MONICA's automatic management: automatic irrigation and the automatic N<sub>min</sub> fertilisation. They are the set `parameters.simulation` of a format 2 document. In MONICA 3 they were top-level keys of `sim.json` (`NitrogenResponseOn`, `UseAutomaticIrrigation`, ...); MONICA 4 still reads those names, with a warning.
+The simulation parameters switch the crop's responses on and off and configure MONICA's automatic management: automatic irrigation and the automatic N<sub>min</sub> fertilization. They are the set `parameters.simulation` of a format 2 document. In MONICA 3 they were top-level keys of `sim.json` (`NitrogenResponseOn`, `UseAutomaticIrrigation`, ...); MONICA 4 still reads those names, with a warning.
 
 The simulation's dates (`run.start`, `run.end`) and the soil layers (`site.number_of_layers`, `site.layer_thickness`) are not part of this set in format 2; see [Run and climate](../../user_guide/configuration/run_and_climate.md) and [Site and soil](../../user_guide/configuration/site_and_soil.md).
 
@@ -24,7 +24,7 @@ The simulation's dates (`run.start`, `run.end`) and the soil layers (`site.numbe
       "trigger_below_nfc": 0.35
     },
 
-    // automatic fertilising via the Nmin method
+    // automatic fertilizing via the Nmin method
     "use_n_min_fertilizing": false,
     "n_min_parameters": {"min": 40, "max": 120, "delay": 10},
     "n_min_fertilizer": "AN", // an id in library.mineral_fertilizers
@@ -49,10 +49,10 @@ The simulation's dates (`run.start`, `run.end`) and the soil layers (`site.numbe
 | `use_secondary_yields` | true/false | `true` | Whether secondary yields are removed from the harvest residues. When enabled, both primary and secondary yields are excluded from the residue biomass; when disabled, only the primary yield is, and the secondary yield's biomass stays in the residues. | `UseSecondaryYields` |
 | `use_automatic_irrigation` | true/false | `false` | Enables MONICA's automatic irrigation, configured by `automatic_irrigation_parameters` (below). | `UseAutomaticIrrigation` |
 | `automatic_irrigation_parameters` | object |  | The automatic irrigation (below). | `AutoIrrigationParams` |
-| `use_n_min_fertilizing` | true/false | `false` | Enables the automatic N<sub>min</sub> fertilisation, configured by `n_min_parameters`, `n_min_fertilizer` and `n_min_fertilizing_doy` (below). | `UseNMinMineralFertilisingMethod` |
-| `n_min_parameters` | object |  | The limits of the N<sub>min</sub> fertilisation (below). | `NMinUserParams` |
-| `n_min_fertilizer` | object or id |  | The mineral fertiliser of the N<sub>min</sub> fertilisation: an id of `library.mineral_fertilizers`, or a [mineral fertiliser](../management_parameters/mineral_fertiliser_parameters.md) set inline. | `NMinFertiliserPartition` |
-| `n_min_fertilizing_doy` | whole number |  | For winter crops, the day of the year on which the N<sub>min</sub> fertilisation is calculated. | `JulianDayAutomaticFertilising` |
+| `use_n_min_fertilizing` | true/false | `false` | Enables the automatic N<sub>min</sub> fertilization, configured by `n_min_parameters`, `n_min_fertilizer` and `n_min_fertilizing_doy` (below). | `UseNMinMineralFertilisingMethod` |
+| `n_min_parameters` | object |  | The limits of the N<sub>min</sub> fertilization (below). | `NMinUserParams` |
+| `n_min_fertilizer` | object or id |  | The mineral fertilizer of the N<sub>min</sub> fertilization: an id of `library.mineral_fertilizers`, or a [mineral fertilizer](../management_parameters/mineral_fertilizer_parameters.md) set inline. | `NMinFertiliserPartition` |
+| `n_min_fertilizing_doy` | whole number |  | For winter crops, the day of the year on which the N<sub>min</sub> fertilization is calculated. | `JulianDayAutomaticFertilising` |
 | `evapotranspiration_method` | text |  `"Penman-Monteith"` | `"FAO-56-Dual"` switches to the FAO-56 dual crop coefficient method, which partitions evapotranspiration into soil evaporation and transpiration. Its options are in the [soil moisture parameters](../soil_parameters/soil_moisture_parameters.md#new-in-monica-4). | `evapotranspiration-method` |
 | `use_automatic_harvest_trigger` | true/false | `false` | Read, but not used by MONICA. Automatic harvests are `AutomaticHarvest` worksteps. | `UseAutomaticHarvestTrigger` |
 | `serialized_state` | object |  | Saving the model's state at the end of a run and starting from a saved state (below; not yet in MONICA 4). | `serializedMonicaState` |
@@ -125,9 +125,9 @@ This refills the first 0.5 m to field capacity whenever the plant-available wate
 
 ---
 
-## Automatic N<sub>min</sub> fertilisation
+## Automatic N<sub>min</sub> fertilization
 
-`use_n_min_fertilizing` switches it on. MONICA calculates a fertiliser recommendation from crop-specific nitrogen targets (the species' `target_n30`, `target_n_sampling_depth`, `sampling_depth`) and the mineral nitrogen already in the soil.
+`use_n_min_fertilizing` switches it on. MONICA calculates a fertilizer recommendation from crop-specific nitrogen targets (the species' `target_n30`, `target_n_sampling_depth`, `sampling_depth`) and the mineral nitrogen already in the soil.
 
 - For non-winter crops, MONICA calculates it when the crop is sown.
 - For winter crops, on the day of the year `n_min_fertilizing_doy`, provided the crop is present on that day.
@@ -136,16 +136,16 @@ This refills the first 0.5 m to field capacity whenever the plant-available wate
 
 | Format 2 name | Value | Unit | Description | MONICA 3 name |
 |---|---|---|---|---|
-| `min` | number | kgN ha-1 | Minimum fertiliser requirement: smaller ones are skipped. | `min` |
+| `min` | number | kgN ha-1 | Minimum fertilizer requirement: smaller ones are skipped. | `min` |
 | `max` | number | kgN ha-1 | Maximum amount applied at once. | `max` |
 | `delay` | whole number | d | Delay before the amount above `max` is applied. | `delayInDays` |
 
 With `{"min": 40, "max": 120, "delay": 10}`, calculated requirements below 40 kgN ha-1 are skipped, up to 120 kgN ha-1 is applied at once, and any surplus 10 days later. If the topsoil is wetter than field capacity, the calculation is postponed.
 
-`n_min_fertilizer` is the fertiliser, as an id of the library or inline:
+`n_min_fertilizer` is the fertilizer, as an id of the library or inline:
 
 ```jsonc
-"library": {"mineral_fertilizers": {"AN": {"include": "mineral-fertilisers/AN.json"}}},
+"library": {"mineral_fertilizers": {"AN": {"include": "mineral-fertilizers/AN.json"}}},
 "parameters": {
   "simulation": {
     "use_n_min_fertilizing": true,

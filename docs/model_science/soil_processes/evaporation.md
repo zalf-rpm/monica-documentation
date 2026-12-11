@@ -67,7 +67,7 @@ The reduction factors for evaporation simply merge to:
 
 $$\varepsilon_z = \varepsilon_1(z) \cdot \varepsilon_2(z) \cdot \varepsilon_3(z)$$
 
-If water is ponding at the soil surface, evaporation is only fed from this pond; the pond evaporates with a $k_c$ of 1.1 (open water). If snow covers the soil, evaporation is set to zero. Sublimation of snow crystals is not explicitly modelled. However, the snow module considers this process in the snow ageing process.
+If water is ponding at the soil surface, evaporation is only fed from this pond; the pond evaporates with a $k_c$ of 1.1 (open water). If snow covers the soil, evaporation is set to zero. Sublimation of snow crystals is not explicitly modeled. However, the snow module considers this process in the snow aging process.
 
 The total actual evaporation adds up from the contribution of the affected layers:
 

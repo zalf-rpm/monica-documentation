@@ -1,4 +1,10 @@
-# Modules (Crop2ML)
+# Modules (Crop2ML, experimental)
+
+!!! warning "Experimental"
+    The modules are experimental: not yet stable and not ready for
+    production use. Their configuration (the `modules` section, the plugin
+    libraries, `monica-module`) may still change, and which modules come with
+    a release is not decided yet.
 
 MONICA 4 can compute two of its processes with other models: **soil
 temperature** and **evapotranspiration**. These models are

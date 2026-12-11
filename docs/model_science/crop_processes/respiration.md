@@ -13,13 +13,13 @@ $m_i$ Specific maintenance respiration of organ $i$ (`organ_maintenance_respirat
 $T_{photo}$	Mean temperature during the photo period $[^{\circ} C]$<br>
 $T_{dark}$ Mean temperature during the dark period $[^{\circ} C]$<br>
 $a, b$ Parameters<br>
-$L_N$ Normalised day length	$[d]$<br>
+$L_N$ Normalized day length	$[d]$<br>
 
 where
 
 $$L_N = 2 - \left ( \frac{L_p}{12} \right )$$
 
-$L_N$ Normalised day length	$[d]$<br>
+$L_N$ Normalized day length	$[d]$<br>
 $L_P$ Photoactive day length $[d]$<br>
 
 and
@@ -34,7 +34,7 @@ $T_{min}$ Daily minimum air temperature	$[^{\circ} C]$<br>
 
 Growth respiration is calculated accordingly (`organ_growth_respiration`).
 
-Maintenance respiration is served with priority using assimilates produced by photosynthesis; growth respiration is second in line. Assimilates are assigned to the crop organs according to a partitioning matrix which is organised by the crop’s developmental stages. The crop's development, in turn, is calculated from the sum of degree days and, if applicable, modified for each stage by day length and vernalisation requirement.
+Maintenance respiration is served with priority using assimilates produced by photosynthesis; growth respiration is second in line. Assimilates are assigned to the crop organs according to a partitioning matrix which is organized by the crop’s developmental stages. The crop's development, in turn, is calculated from the sum of degree days and, if applicable, modified for each stage by day length and vernalization requirement.
 
 ---
 

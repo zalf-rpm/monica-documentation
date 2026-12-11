@@ -1,6 +1,6 @@
 # Matter transport
 
-In soil, nutrients are transported with the moving water. So far, MONICA only describes the translocation of dissolved nitrate ions. However, using the convection-dispersion equation, modelling of ammonium, sulphate, and dissolved organic matter transport is also imaginable. The basic version of the convection-dispersion equation is:
+In soil, nutrients are transported with the moving water. So far, MONICA only describes the translocation of dissolved nitrate ions. However, using the convection-dispersion equation, modeling of ammonium, sulphate, and dissolved organic matter transport is also imaginable. The basic version of the convection-dispersion equation is:
 
 $$\frac{\partial \theta c}{\partial t}  = \frac{\partial}{\partial z} \cdot \left ( \theta \cdot D \cdot \frac{\partial c}{\partial z}\right ) - \frac{\partial q c}{\partial z}$$
 
