@@ -100,11 +100,13 @@ the simulation.
 ]
 ```
 
-!!! warning
+!!! note
 
-    The periods of `rotations` must cover the whole simulation, without gaps;
-    a day without a rotation stops MONICA with an error. A crop should be
-    harvested before its rotation's period ends.
+    Days outside every period of `rotations` - between two of them, or after
+    the last one - have no management. A crop growing when its rotation's
+    period ends stays in the field and is still harvested by its own
+    cultivation method's worksteps; harvest it before the period ends if the
+    next rotation starts with a sowing.
 
 ### Cultivation methods
 

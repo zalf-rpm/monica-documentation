@@ -69,7 +69,7 @@ For reproducible results use a fixed image (a version tag, or your own build) ra
 
 ## 5. Parameters and data
 
-Inside the container, `MONICA_PARAMETERS` is `/run/monica`, which contains only the soil tables (and MONICA 4 has those built in anyway). Requests that *include* parameter files (`{"include": "crops/wheat.json"}`) need the parameters in the container - mount a copy of [monica-parameters](https://github.com/zalf-rpm/monica-parameters) and point `MONICA_PARAMETERS` to it:
+The image contains no parameter files: MONICA 4 has the soil tables it needs built in, and `MONICA_PARAMETERS` isn't set. Requests with all parameter sets inline (or [by hash](../advanced/monica_server.md#3-parameter-sets-by-hash)) need nothing else. Requests that *include* parameter files (`{"include": "crops/wheat.json"}`) need the parameters in the container - mount a copy of [monica-parameters](https://github.com/zalf-rpm/monica-parameters) and point `MONICA_PARAMETERS` to it:
 
 ```bash
 docker run -p 6666:6666 -p 7777:7777 \
@@ -97,7 +97,7 @@ Climate files named in a request must be readable inside the container. The imag
 | `monica_autostart_proxies`, `monica_autostart_worker` | `true` | start the proxies / the workers |
 | `monica_auto_restart_proxies`, `monica_auto_restart_worker` | `true` | restart them if they stop |
 | `monica_proxy_out_mode` | `-pps` | socket types of the output proxy |
-| `MONICA_PARAMETERS` | `/run/monica` | the parameter directory |
+| `MONICA_PARAMETERS` | not set | the parameter directory for included parameter files (mount one, see above) |
 | `MONICA_MODULE_PLUGINS` | `/run/monica/plugins/amei.so` | MONICA 4: the AMEI modules' plugin library, loaded by every worker ([Modules](../configuration/modules.md)) |
 
 ---

@@ -114,7 +114,7 @@ Organ arrays use the order root, leaf, stem/shoot, and storage organ.
 | `root_growth_lag` | number | °C d *(guess)* | Thermal-time threshold or offset controlling the beginning of rooting-depth growth. Negative values are permitted. | `RootGrowthLag` | `"root_growth_lag": -30` |
 | `root_penetration_rate` | number | m °C-1 d-1 *(guess)* | Increase in rooting depth per accumulated degree-day | `RootPenetrationRate` | `"root_penetration_rate": 0.0011` |
 | `root_distribution_parameter` | number | 1 *(guess)* | Legacy root-distribution parameter. Its former calculation is currently commented out. Root distribution is controlled by `root_form_factor`. | `RootDistributionParam`, `root_distribution_param` | `"root_distribution_parameter": 0.002787` |
-| `root_form_factor` | number | 1 *(guess)* | Exponential shape coefficient used to distribute root density over soil depth Physically m-1 (the root density falls with `exp(-root_form_factor × depth [m])`); give it as a plain number. | `RootFormFactor` | `"root_form_factor": 3` |
+| `root_form_factor` | number | m-1 | Exponential shape coefficient used to distribute root density over soil depth: the root density falls with `exp(-root_form_factor × depth [m])`. | `RootFormFactor` | `"root_form_factor": 3` |
 | `specific_root_length` | number | m g-1 *(guess)* | Root length per unit root dry-matter biomass. It is used to calculate total root length from root biomass. | `SpecificRootLength` | `"specific_root_length": 300` |
 
 ---

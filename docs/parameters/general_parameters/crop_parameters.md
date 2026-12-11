@@ -21,7 +21,7 @@ They are the set `parameters.crop_module` of a format 2 document (MONICA 3: `Cro
 | `reference_albedo` | number | 0-1 | Reference surface albedo used to calculate evapotranspiration | `ReferenceAlbedo` | `"reference_albedo": 0.23` |
 | `reference_leaf_area_index` | number | m2 m-2 | Leaf area index used for the reference canopy calculation | `ReferenceLeafAreaIndex` | `"reference_leaf_area_index": 1.44` |
 | `reference_max_assimilation_rate` | number | kgCO2 ha-1 h-1 | Maximum assimilation rate of the reference canopy | `ReferenceMaxAssimilationRate` | `"reference_max_assimilation_rate": 30` |
-| `saturation_beta` | number | 1 *(guess)* | Controls the effect of vapor pressure deficit on stomatal resistance Physically kPa (it divides the saturation deficit); give it as a plain number. | `SaturationBeta` | `"saturation_beta": 2.5` |
+| `saturation_beta` | number | kPa | Controls the effect of the vapour pressure deficit on stomatal resistance (it divides the saturation deficit). | `SaturationBeta` | `"saturation_beta": 2.5` |
 | `stomata_conductance_alpha` | number | 1 *(guess)* | Relates reference photosynthesis to stomatal conductance | `StomataConductanceAlpha` | `"stomata_conductance_alpha": 40` |
 | `tortuosity` | number | 1 *(guess)* | Multiplier used when calculating soil nitrogen diffusion towards roots | `Tortuosity` | `"tortuosity": 0.002` |
 | `use_root_depth_adjusted_to_soil` | true/false |  | Adjusts maximum rooting depth for soil texture and bulk density | `AdjustRootDepthForSoilProps`, `adjust_root_depth_for_soil_props`, `adjust_root_depth_for_soil_properties` |  |
