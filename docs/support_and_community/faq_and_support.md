@@ -93,7 +93,7 @@ The MONICA source repository and the `monica-parameters` repository are required
 
 Use the `monica-run` executable with a simulation configuration file: `monica-run path/to/sim.json`
 
-See [Running MONICA from the Command Line](../user_guide/how_to_run/command_line.md) for command-line options and examples..
+See [Running MONICA from the Command Line](../user_guide/how_to_run/command_line.md) for command-line options and examples.
 
 **Can MONICA be run with Python?**
 

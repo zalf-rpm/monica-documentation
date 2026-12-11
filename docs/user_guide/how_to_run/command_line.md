@@ -8,7 +8,7 @@ The main executable is `monica-run` which runs a simulation from a `sim.json` co
 
 ## 1. MONICA Executables
 
-The build and Windows installer provide the following executables:
+A build and the Windows ZIP package (in its `bin` folder) provide the following executables:
 
 | Executable                   | Purpose                                     |
 |------------------------------|---------------------------------------------|
@@ -53,10 +53,10 @@ For the repository examples, use:
 ./monica-run installer/Hohenfinow2/sim.json
 ```
 
-On Windows, the standard installer places the examples in:
+In the Windows ZIP package (since 3.6.12), the example is in the `projects` folder of the unpacked package, e.g.:
 
 ```
-%USERPROFILE\MONICA\Examples\Hohenfinow2
+C:\monica\projects\Hohenfinow2-single-run
 ```
 
 ---
@@ -177,23 +177,15 @@ monica-run -m Examples/Hohenfinow2/sim.json
 
 ---
 
-## 6. Windows Installation and PATH
+## 6. Windows ZIP package and PATH
 
-The Windows installer adds the MONICA executable directory to the user `PATH`.
-
-After installation, open a new CMD or PowerShell window before running MONICA.
-
-If MONICA is not found, run it using its full installation path or add the installation directory to the user PATH manually. The executable installation directory is normally:
+Since 3.6.12, MONICA for Windows is a ZIP package without an installer (see [Windows installation](../installation/windows_installation.md)). Unpack it, e.g. to `C:\monica`; the executables are in its `bin` folder:
 
 ```
-%LOCALAPPDATA%\MONICA
+C:\monica\bin\monica-run.exe
 ```
 
-The examples, parameters, and conversion tools are installed below:
-
-```
-%USERPROFILE%\MONICA
-```
+To call `monica-run` from any directory, add the `bin` folder to the user `PATH` (and open a new CMD or PowerShell window afterwards); otherwise run it with its full path. The examples' `run_monica.cmd` scripts call `..\..\bin\monica-run.exe` relative to the project folder.
 
 For PowerShell, an executable in the current directory must normally be prefixed with `.\`:
 
@@ -221,9 +213,9 @@ The `sim.json` file should reference the other files, for example:
 
 ```json
 {
-  "crop": "crop.json",
-  "site": "site.json",
-  "climate": "climate.csv"
+  "crop.json": "crop.json",
+  "site.json": "site.json",
+  "climate.csv": "climate.csv"
 }
 ```
 
@@ -239,7 +231,7 @@ Relative crop, site, and climate paths are resolved relative to the directory co
 
 ## 8. Converting HERMES Configuration to MONICA JSON
 
-The repository and Windows installer include the Python converter:
+The MONICA repository includes the Python converter (`src/python/monica-ini-to-json`):
 
 ```
 monica-ini-to-json/
@@ -370,7 +362,7 @@ Review the output carefully before overwriting existing configuration files.
 
 ### 8.5 Climate Date Handling
 
-The converted combines the yearly HERMES weather files into one climate CSV file.
+The converter combines the yearly HERMES weather files into one climate CSV file.
 
 The simulation start and end years are read from the `[simulation_time]` section of `monica.ini`. The converter:
 

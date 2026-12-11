@@ -201,7 +201,7 @@ The consumer must connect to the output endpoint exposed by the MONICA server.
 
 ```py
 run_consumer(
-   server={"server": "monica-server.example.org", "port": 7777}), 
+   server={"server": "monica-server.example.org", "port": 7777},
    path_to_output_dir="output/"
 )
 ```
@@ -226,7 +226,7 @@ Check that:
 Check that:
 
 - The consumer is connected to port `7777`.
-- The producer succesfully submitted a job.
+- The producer successfully submitted a job.
 - The MONICA server can read all JSON and climate files.
 - The output configuration in `sim-min.json` requests result data.
 
@@ -235,7 +235,7 @@ Check that:
 Verify the environment variable:
 
 ```
-echo %MONICA_PARAMETERS
+echo %MONICA_PARAMETERS%
 ```
 
 It must point to the directory containing the MONICA base parameter files.

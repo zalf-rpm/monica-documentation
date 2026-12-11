@@ -41,7 +41,7 @@ tcp://my-domain.example:6666
 
 This means that TCP is used to connect to port `6666` on `my-domain.example`.
 
-A process the provides an endpoint usually uses `bind`:
+A process that provides an endpoint usually uses `bind`:
 
 ```
 tcp://*:6666
@@ -202,7 +202,7 @@ tcp://localhost:7777
 A MONICA worker can instead connect to endpoints bound by other processes:
 
 ```
-C:\> monica-zmq-server -ci -i tcp://*:5555 -co -o tcp://*:5556
+C:\> monica-zmq-server -ci -i tcp://localhost:5555 -co -o tcp://localhost:5556
 ```
 
 The options mean:
@@ -315,6 +315,7 @@ The default Docker configuration starts three workers. The default container por
 |------------------------------|--------|
 | Producer-facing input proxy  | `6666` |
 | Worker-facing input proxy    | `6677` |
+| Worker-facing output proxy   | `7788` |
 | Consumer-facing output proxy | `7777` |
 
 The Docker workers connect to the internal proxy addresses, while producers and consumers connect to the externally exposed producer and consumer ports.

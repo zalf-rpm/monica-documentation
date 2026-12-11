@@ -11,11 +11,11 @@ $A_c$ CO<sub>2</sub> assimilation under clear sky $[kg\ , CO_2 \, ha^{-1} \, h^{
 
 where
 
-$$O_r = \frac{R_c - (0.5 \cdot R_s \cdot 10^9)} {0.8 \cdot R_c}$$
+$$O_r = \frac{R_c - (0.5 \cdot R_s \cdot 10^6)} {0.8 \cdot R_c}, \qquad 0 \leq O_r \leq 1$$
 
 $O_r$ Relative sky cover duration $[d \, d^{-1}]$<br>
-$R_s$ Global radiation $[MJ \, m^2 \, d^{-1}]$<br>
-$R_c$ Irradiation under clear sky $[J \, m^2]$<br>
+$R_s$ Global radiation $[MJ \, m^{-2} \, d^{-1}]$<br>
+$R_c$ Irradiation under clear sky $[J \, m^{-2}]$<br>
 
 Gross CO<sub>2</sub> assimilation includes assimilation under clouded and under clear sky conditions:
 
@@ -29,25 +29,27 @@ $LAI$ Leaf area index $[m^2 \, m^{-2}]$<br>
 
 The following auxiliary algorithms were used:
 
-$$PHCL = \begin{cases} PHC3 \cdot \left(  1-e^{\frac{PHC4}{PHC3}}  \right) & PHC3 < PHC4 \\ PHC4 \cdot \left(  1-e^{\frac{PHC3}{PHC4}}\right) & PHC3 \geq PHC4 \end{cases}$$
+$$PHCL = \begin{cases} PHC3 \cdot \left(  1-e^{-\frac{PHC4}{PHC3}}  \right) & PHC3 < PHC4 \\ PHC4 \cdot \left(  1-e^{-\frac{PHC3}{PHC4}}\right) & PHC3 \geq PHC4 \end{cases}$$
 
 $$PHCH = 0.95 \cdot (PHCH1 + PHCH2) + 20.5$$
 
-$$PHOL = \begin{cases} PHO3 \cdot \left(  1-e^{\frac{PHC4}{PHO3}}  \right) & PHO3 < PHC4 \\ PHC4 \cdot \left(  1-e^{\frac{PHO3}{PHC4}}\right) & PHO3 \geq PHC4 \end{cases}$$
+$$PHOL = \begin{cases} PHO3 \cdot \left(  1-e^{-\frac{PHC4}{PHO3}}  \right) & PHO3 < PHC4 \\ PHC4 \cdot \left(  1-e^{-\frac{PHO3}{PHC4}}\right) & PHO3 \geq PHC4 \end{cases}$$
 
 $$PHOH = 0.9935 \cdot PHOH1 + 1.1$$
 
 where
 
-$$PHC3 = PHCH \cdot (1-e^{-0.8 \cdot LAI})$$
+$$PHC3 = PHCH \cdot (1-e^{-k \cdot LAI})$$
+
+$k$ Light extinction coefficient (`LightExtinctionCoefficient`, since 3.6.54)<br>
 
 $$PHC4 = N_{atmo} \cdot LAI \cdot A$$
 
-$N_{atmo}$ Atmospheric day length $[h]$<br>
+$N_{atmo}$ Astronomic day length $[h]$<br>
 $LAI$ Leaf area index $[m^2 \, m^{-2}]$<br>
-$A$ CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, ha^{-1} \, h^{1}]$<br>
+$A$ CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, ha^{-1} \, h^{-1}]$<br>
 
-$$PHO3 = PHOH \cdot (1-e{-0.8 \cdot LAI})$$
+$$PHO3 = PHOH \cdot (1-e^{-k \cdot LAI})$$
 
 $$PHCH1 = h_p \cdot A \cdot N_{eff} \cdot \frac{X}{1+X}$$
 
@@ -56,7 +58,7 @@ $h_p$ Sun’s culmination (vertical projection) $[^{\circ}]$<br>
 $A$	CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, ha^{-1} \, h^{1}]$<br>
 $N_{eff}$ Effective day length $[h]$<br>
 
-$$X = log \left( \frac{1+0.45 \cdot R_c} {N_{eff} \cdot 3600} \right)  \cdot \frac{\varepsilon_N}{h_p \cdot A}$$
+$$X = \ln \left( 1 + \frac{0.45 \cdot R_c} {N_{eff} \cdot 3600} \cdot \frac{\varepsilon_N}{h_p \cdot A} \right)$$
 
 $R_c$ Irradiation under clear sky $[J \, m^{-2}]$<br>
 $\varepsilon_N$	Net radiation use efficiency of CO<sub>2</sub> assimilation	$[kg \, CO_2 \, ha^{-1} \, h^{1}]$<br>
@@ -70,14 +72,14 @@ $h_p$ Sun’s culmination (vertical projection) $[^{\circ}]$<br>
 $A$ CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, ha^{-1} \, h^{-1}]$<br>
 $N_{eff}$ Effective day length $[h]$<br>
 
-$$Y=log \left(  \frac{1+0.55 \cdot R_c}{N_{eff} \cdot 3600} \right) \cdot \frac{\varepsilon_N}{(5-h_p) \cdot A}$$
+$$Y = \ln \left( 1 + \frac{0.55 \cdot R_c}{N_{eff} \cdot 3600} \cdot \frac{\varepsilon_N}{(5-h_p) \cdot A} \right)$$
 
 $A$	CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, ha^{-1} \, h^{-1}]$<br>
 $\varepsilon_N$	Net radiation use efficiency of CO<sub>2</sub> assimilation	$[kg \, CO_2 \, J^{-1} \, ha^{-1} \, h^{-1}]$<br>
 $R_c$ Irradiation under clear sky $[J \, m^{-2}]$<br>
 $h_p$ Sun’s culmination (vertical projection) $[^{\circ}]$<br>
 
-$$PHOH1 = 5 \cdot A \cdot \varepsilon_N \cdot \frac{Z}{1+Z}$$
+$$PHOH1 = 5 \cdot A \cdot N_{eff} \cdot \frac{Z}{1+Z}$$
 
 $A$	CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, ha^{-1} \, h^{-1}]$<br>
 $\varepsilon_N$	Net radiation use efficiency of CO<sub>2</sub> assimilation	$[kg \, CO_2 \, J^{-1} \, ha^{-1} \, h^{-1}]$<br>
@@ -89,16 +91,16 @@ $N_{eff}$ Effective day length $[h]$<br>
 $\varepsilon_N$	Net radiation use efficiency of CO<sub>2</sub> assimilation	$[kg \, CO_2 \, J^{-1} \, ha^{-1} \, h^{-1}]$<br>
 $A$	CO<sub>2</sub> assimilation rate $[kg \, CO_2 \, J^{-1} \, ha^{-1} \, h^{-1}]$<br>
 
-$$h_p = \sin(90 + \delta + \varphi) \cdot \left( \frac{\pi}{180}\right)$$
+$$h_p = \sin\left((90 + \delta - \varphi) \cdot \frac{\pi}{180}\right)$$
 
-$h_p$ Sun’s culmination (vertical projection) $[rad]$<br>
+$h_p$ Sine of the sun's elevation at noon (culmination)<br>
 $\delta$ Solar declination $[^{\circ}]$<br>
 $\varphi$ Latitude $[^{\circ}]$<br>
 
 $$\varepsilon_N = (1-\alpha_c) \cdot \varepsilon_L$$
 
 $\varepsilon_N$	Net radiation use efficiency of CO<sub>2</sub> assimilation	$[kg \, CO_2 \, J^{-1} \, ha^{-1} \, h^{-1}]$<br>
-$\alpha_c$ Crop albedo<br>
+$\alpha_c$ Canopy reflection coefficient (`CanopyReflectionCoefficient` of the crop module parameters)<br>
 $\varepsilon_L$	Radiation use efficiency of CO<sub>2</sub> assimilation	$[kg \, CO_2 \, J^{-1} \, ha^{-1} \, h^{-1}]$<br>
 
 $$N_{atmo} = 12 \cdot \frac{ \left( \pi + 2 \cdot \arcsin \left( \frac{\delta_{sin}}{\delta{cos}} \right) \right)}{\pi}$$
@@ -113,7 +115,7 @@ $$N_{photo} = 12 \cdot \frac{\left(\pi + 2 \cdot \arcsin \left( \frac{(-\sin(\fr
 
 $N_{photo}$ Photoperiodic day length $[h]$<br>
 
-$$R_c = 0.5 \cdot 1300 \cdot \bar{R}_{photo} \cdot e^{\frac{-0.14}{\bar{R}_{photo}}}$$
+$$R_c = 0.5 \cdot 1300 \cdot \bar{R}_{photo} \cdot e^{-0.14 \cdot \frac{N_{astro} \cdot 3600}{\bar{R}_{photo}}}$$
 
 $R_c$	Irradiation under clear sky	$[J \, m^{-2}]$<br>
 
@@ -151,12 +153,7 @@ $$O_i = 210 + \frac {( 0.047 - 1.3087 \cdot 10^{-4} \cdot T + 2.5603 \cdot 10^{-
 $O_i$ Inter-cellular O<sub>2</sub> concentration $[\mu mol \, mol^{-1}]$<br>
 $T$ Daily mean air temperature in 2 m height $[^{\circ} C]$<br>
 
-The seasonal dynamic of the atmospheric CO<sub>2</sub> concentration from 1958 until today is described using:
-
-$$C_a = 222 + e ^{0.0119 \cdot (t_{dec} - 1580)} + 2.5 \cdot \sin \left( \frac{t_{dec} - 0.5} {0.1592} \right)$$
-
-$C_a$ Atmospheric CO<sub>2</sub> concentration $[\mu mol \, mol^{-1}]$<br>
-$t_{dec}$ Date in decimal form <br>
+The atmospheric CO<sub>2</sub> concentration $C_a$ comes from the climate data, the environment parameter `AtmosphericCO2`, or an RCP scenario curve; see [Transpiration](transpiration.md).
 
 The algorithm used for light intensities below saturation which Mitchell et al. (1995) presented, was not applied. Instead, $A_{max}$ is adapted to light interception according to Goudriaan and van Laar (1978). Mitchell et al. (1995) proposed the following algorithm for the transition between photosynthetic quantum use efficiency and light-saturated photosynthesis:
 
@@ -187,11 +184,20 @@ $k(T)_{v_{cmax}}$ Temperature function for $V_{c_{max}}$<br>
 
 *Figure 1: Temperature function for $V_{c_{max}}$ (Long, 1991).*
 
-For crops using the C4 metabolism, no direct impact of the atmospheric CO<sub>2</sub> concentration on photosynthesis is assumed. The crop-specific maximum CO<sub>2</sub> assimilation rate is merely modified by a simple temperature function.
+For crops using the C4 metabolism (`CarboxylationPathway` 2), no direct impact of the atmospheric CO<sub>2</sub> concentration on photosynthesis is assumed. The crop-specific maximum CO<sub>2</sub> assimilation rate is merely modified by a simple temperature function.
 
 ![](../../images/model_science/crop_processes/photosynthesis_temperature_c4.png){ width="50%" }
 
 *Figure 2: Temperature function for the CO<sub>2</sub> assimilation rate of C4 crops (Sage & Kubien 2007).*
+
+## Optional variants
+
+- **Hourly photosynthesis (Farquhar-von Caemmerer-Berry)**: `__enable_hourly_FvCB_photosynthesis__` calculates the photosynthesis of C3 crops hour by hour with the FvCB model instead of the daily approach above.
+- **Wang-Engel temperature response**: `__enable_Photosynthesis_WangEngelTemperatureResponse__` uses the temperature response of Wang & Engel (1998) for the assimilation rate.
+
+## Parameters
+
+The crop-specific values are in the [species and cultivar parameters](../../parameters/crop_parameters/overview.md), e.g. `MaxAssimilationRate`, `MinimumTemperatureForAssimilation`, `OptimumTemperature`, `CarboxylationPathway`, `LightExtinctionCoefficient`.
 
 ---
 
@@ -206,6 +212,8 @@ For crops using the C4 metabolism, no direct impact of the atmospheric CO<sub>2<
 * Mitchell, R. A. C., Lawlor, D. W., Mitchell, V. J., Gibbard, C. L., White, E. M., & Porter, J. R. (1995). Effects of elevated CO2 concentration and increased temperature on winter-wheat - Test of ARCWHEAT1 simulation model. Plant Cell and Environment 18 (7), 736-748.
 
 * Nendel, C., Kersebaum, K. C., Mirschel, W., Manderscheid, R., Weigel, H. J., & Wenkel, K.-O. (2009). Testing different CO2 response algorithms against a FACE crop rotation experiment. NJAS - Wageningen Journal of Life Sciences 57 (1), 17-25.
+
+* Wang, E. & Engel, T. (1998). Simulation of phenological development of wheat crops. Agricultural Systems 58 (1), 1-24.
 
 * Sage, R. F. & Kubien, D. S. (2007). The temperature response of C3 and C4 photosynthesis. Plant Cell and Environment 30 (9), 1086-1106.
 

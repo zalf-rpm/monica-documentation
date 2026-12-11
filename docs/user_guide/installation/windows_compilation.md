@@ -67,7 +67,8 @@ The required vcpkg version is stored in `monica/vcpkg_tag.txt`. Clone that exact
 
 ```powershell
 cd C:\zalf-rpm
-git clone -b 2025.10.17 https://github.com/Microsoft/vcpkg.git
+$tag = (Get-Content .\monica\vcpkg_tag.txt).Trim()
+git clone -b $tag https://github.com/Microsoft/vcpkg.git
 ```
 
 Bootstrap vcpkg:
@@ -158,16 +159,17 @@ C:\zalf-rpm\monica\_cmake_win64\Release
 
 ## 5. Run the local example
 
-From the MONICA repository root:
-
-```
-cd C:\zalf-rpm\monica .\_cmake_win64\Release\monica-run.exe -o .\installer\Hohenfinow2\sim-min.json
-```
-
-If the example requires parameter files, set the parameter directory:
+The example reads crop and fertiliser parameters from `monica-parameters`. Set the parameter directory first (the clone from step 1; since 3.7.0 the MONICA repository also has it as the submodule `monica-parameters`):
 
 ```
 $env:MONICA_PARAMETERS = "C:\zalf-rpm\monica-parameters"
+```
+
+Then run the example from the MONICA repository root; `-o` names the output file:
+
+```
+cd C:\zalf-rpm\monica
+.\_cmake_win64\Release\monica-run.exe -o sim-min-out.csv .\installer\Hohenfinow2\sim-min.json
 ```
 
 ---

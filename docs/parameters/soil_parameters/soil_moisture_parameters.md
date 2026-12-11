@@ -41,7 +41,7 @@ This section documents the parameters in MONICA's `general/soil-moisture.json` f
 
 ## Rain and snow partitioning
 
-MONICA divides net precipitation into liquid and soil fractions using two temperature thresholds:
+MONICA divides net precipitation into liquid and solid fractions using two temperature thresholds:
 
 1. At or above `SnowAccumulationTresholdTemperature`, all precipitation is treated as rain.
 2. At or below `TemperatureLimitForLiquidWater`, all precipitation is treated as snow.

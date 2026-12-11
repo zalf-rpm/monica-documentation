@@ -33,7 +33,7 @@ This guide covers common problems when building or running MONICA from source, u
     cd monica
     
     sh create_cmake_release.sh
-    cd _cmake release
+    cd _cmake_release
     make
     ```
     
@@ -317,10 +317,10 @@ This guide covers common problems when building or running MONICA from source, u
     docker stop <container_id>
     ```
     
-    Alternatively, map the container ports to different host ports:
+    Alternatively, map the container ports to different host ports (here 16666 and 17777; producers and consumers then use these):
     
     ```
-    docker run --rm -p 6666:6666 -p 7777:7777 monica
+    docker run --rm -p 16666:6666 -p 17777:7777 zalfrpm/monica-cluster:<version-tag>
     ```
     
     The internal ports are normally used between processes inside the container and should not be exposed unless required by the deployment.
@@ -475,7 +475,7 @@ This guide covers common problems when building or running MONICA from source, u
 
 ??? warning "Climate Data Issues"
 
-    **Error:** "Climate file not found”
+    **Error:** "Climate file not found"
     
     Check:
 
@@ -532,7 +532,7 @@ This guide covers common problems when building or running MONICA from source, u
     **Fix:** Ensure that the output directory exists and is writable:
     
     ```
-    mkdor -p output
+    mkdir -p output
     touch output/test-file
     ```
     

@@ -1,6 +1,6 @@
 # Assimilate partitioning
 
-Assimilates being produced in the photosynthesis module are distributed to the single plant organs. The partitioning coefficients are taken from a matrix which includes the development stages of the crop.
+Assimilates being produced in the photosynthesis module are distributed to the single plant organs. The partitioning coefficients are taken from a matrix which includes the development stages of the crop (the cultivar's `AssimilatePartitioningCoeff`: one list of organ shares per stage).
 
 *Table 1: Matrix of assimilate partitioning for winter wheat*
 

@@ -14,13 +14,13 @@ $p_N$ N distribution coefficient<br>
 $N_{crop}^{*}$ Total crop N content in the past time step $[kg \, N \, ha^{-1}]$<br>
 $\Delta t$ Time step $[d]$<br>
 
-Its maximum amount is $6 \, kg \, N \, ha^{-1} \, d^{-1}$. The daily N uptake is determined by the root length and a threshold which decreases linearly with the plant’s ontogenesis and thus considers the decreasing fraction of active root surface as compared to transport roots.
+Its maximum amount is `MaxCropNDemand` ($6 \, kg \, N \, ha^{-1} \, d^{-1}$). The daily N uptake is determined by the root length and a threshold which decreases linearly with the plant’s ontogenesis and thus considers the decreasing fraction of active root surface as compared to transport roots.
 
 $$\Delta N_{lim} = L_{root} \cdot \left( N_{up \, max} - \frac{DD_{act}}{DD_{crop}} \right)$$
 
 $\Delta N_{lim}$ Limit of the daily N uptake $[kg \, N \, m^{-2}]$<br>
 $L_{root}$ Total root length $[m \, m^{-2}]$<br>
-$N_{up \, max}$	Plant-specific maximum N uptake	$[kg \, N \, m \, Wurzel^{-1}]$<br>
+$N_{up \, max}$	Plant-specific maximum N uptake (`MaxNUptakeParam`)	$[kg \, N \, m \, root^{-1}]$<br>
 $DD_{act}$ Actual temperature sum $[^{\circ}C \, d]$<br>
 $DD_{crop}$	Plant-specific total temperature sum $[^{\circ}C \, d]$<br>
 
@@ -38,13 +38,13 @@ $\Delta t$ Time step $[d]$<br>
 
 In case the convective supply exceeds the crop’s uptake potential, N uptake will be calculated in the single layers as:
 
-$$N_{konv_z} = T_z \cdot c_z \cdot \frac{N_{pot}}{N_{mas}} \cdot \Delta z \cdot \Delta t$$
+$$N_{konv_z} = T_z \cdot c_z \cdot \frac{N_{pot}}{N_{konv\,max}} \cdot \Delta z \cdot \Delta t$$
 
 $N_{konv_z}$ Daily convective N uptake from the soil layer $z$ $[kg \, N \, m^{-2}]$<br>
 $T_z$ Transpiration from layer $z$ $[mm]$<br>
 $c_z$ N concentration in the soil solution $[kg \, N \, m^{-3}]$<br>
 $N_{pot}$ Daily N uptake potential $[kg \, N \, ha^{-1}]$<br>
-$N_{mas}$ Limit of the daily N uptake $[kg \, N \, m^{-2}]$<br>
+$N_{konv\,max}$ Maximum convective N uptake $[kg \, N \, m^{-2}]$<br>
 $\Delta z$ Layer depth $[m]$<br>
 $\Delta t$ Time step $[d]$<br>
 
@@ -78,8 +78,8 @@ $$D= \frac{1}{\tau} \cdot D_0 + D_v \cdot \vert \frac{q}{\theta}\vert$$
 
 $D$	Effective dispersion coefficient $[m^2 \, d^{-1}]$<br>
 $\tau$ Tortuosity<br>
-$D_0$ Diffusion coefficient in solution (2.14·10–5)	$[m^2 \, d^{-1}]$<br>
-$d_v$ Dispersion factor (0.05) $[m]$<br>
+$D_0$ Diffusion coefficient in solution (`DiffusionCoefficientStandard`, 2.14·10<sup>-4</sup>)	$[m^2 \, d^{-1}]$<br>
+$D_v$ Dispersion length (`DispersionLength`, 0.049) $[m]$<br>
 $q$	Water flux density $[m^2 \, d^{-1}]$<br>
 $\theta$ Volumetric water content $[m^3 \, m^{-3}]$<br>
 
@@ -109,7 +109,7 @@ $N_{up_z}$ Daily N uptake from soil layer $z$ $[kg \, N \, m^{-2}]$<br>
 $N_{konv_z}$ Daily convective N uptake from soil layer $z$ $[kg \, N \, m^{-2}]$<br>
 $N_{diff_z}$ Daily diffusive N uptake from soil layer $z$ $[kg \, N \, m^{-2}]$<br>
 $N_z$ N content of the soil layer $z$ $[kg \, N \, m^{-2}]$<br>
-$N_{min\,av}$ Minimum N content in the soil layer $z$ $[kg \, N \, m^{-2}]$<br>
+$N_{min\,av}$ Minimum available N content in the soil layer $z$ (`MinimumAvailableN` of the crop module parameters) $[kg \, N \, m^{-2}]$<br>
 
 and
 

@@ -58,7 +58,7 @@ monica-zmq-server [options]
 | `-v`         | `--version`               | Display MONICA and ZeroMQ version information.                                              | —                                    |
 | `-d`         | `--debug`                 | Enable debug output.                                                                        | Disabled                             |
 | `-s`         | `--serve-address`         | Address on which direct request/reply requests are accepted.                                | `tcp://*:6666`                       |
-| `-p`         | `--proxy-address`         | Connect to one or more ZeroMQ proxy backend addresses. Addresses can be comma-separated.    | Use an explicit proxy backed address |
+| `-p`         | `--proxy-address`         | Connect to one or more ZeroMQ proxy backend addresses. Addresses can be comma-separated.    | `tcp://localhost:5566` (the `--help` text shows the input address instead) |
 | `-bi`        | `--bind-input`            | Bind the input socket locally.                                                              | —                                    |
 | `-ci`        | `--connect-input`         | Connect the input socket to a remote address.                                               | Default                              |
 | `-i`         | `--input-address`         | Input address or comma-separated input addresses.                                           | `tcp://localhost:6666`               |
@@ -68,7 +68,7 @@ monica-zmq-server [options]
 | `-or`        | `--router-output-address` | Use a ROUTER output socket instead of the normal PUSH output socket. Enables pipeline mode. | —                                    |
 | `-c`         | `--control-address`       | Address of the ZeroMQ control publisher to which the server subscribes.                     | `tcp://localhost:8888`               |
 
-When the `--output-adress` or `--router-output-address` is supplied, MONICA uses pipeline mode. In that mode, input and output socket options must be configured explicitly when the server is binding locally.
+When the `--output-address` or `--router-output-address` is supplied, MONICA uses pipeline mode. In that mode, input and output socket options must be configured explicitly when the server is binding locally.
 
 ---
 
@@ -261,10 +261,10 @@ The relevant defaults are:
 This corresponds conceptually to:
 
 ```
-monica-zmq-proxy -pps -f 6666 --b 6677
+monica-zmq-proxy -pps -f 6666 -b 6677
 monica-zmq-proxy -pps -f 7788 --b 7777
 
-monica zmq-server -i tcp://proxy-hostname:6677 -o tcp://proxy-hostname:7788 -c tcp://proxy-hostname:8899
+monica-zmq-server -i tcp://proxy-hostname:6677 -o tcp://proxy-hostname:7788 -c tcp://proxy-hostname:8899
 ```
 
 Additional worker processes can be started with the same input, output, and control addresses.

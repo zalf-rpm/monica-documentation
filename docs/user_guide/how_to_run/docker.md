@@ -46,7 +46,7 @@ The cluster exposes two external ports:
 | Input proxy  | 6666           | Receives MONICA simulation requests |
 | Output proxy | 7777           | Provides MONICA simulation results  |
 
-The image also uses internal proxy hosts `6677` and `7788`. These normally do not need to be published to the host.
+The image also uses internal proxy ports `6677` and `7788`. These normally do not need to be published to the host.
 
 ---
 
@@ -61,7 +61,7 @@ Example:
 The following command starts a cluster with nine MONICA workers:
 
 ```
-docker run -p 6666:7777 -p 7777:7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
+docker run -p 6666:6666 -p 7777:7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
 ```
 
 This configuration provides:
@@ -87,7 +87,7 @@ Use a specific version tag for reproducible runs. The `latest` tag may point to 
 If you want Docker to select random host ports, omit the host-port portion of the mapping:
 
 ```
-docker run -p 6666 -p 7777 --env monica_instance=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
+docker run -p 6666 -p 7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
 ```
 
 Find the assigned ports with:
@@ -105,7 +105,7 @@ If the `-p` options are omitted entirely, the ports are not published to the hos
 Docker publishes ports to all host interfaces by default. To restrict access to the local machine, bind the ports to `127.0.0.1`:
 
 ```
-docker run -p 127.0.0.1:6666:6666 -p 127.0.0.1:7777:7777 --env monica_instance=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
+docker run -p 127.0.0.1:6666:6666 -p 127.0.0.1:7777:7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
 ```
 
 ---
@@ -179,10 +179,10 @@ docker logs -f my-monica-cluster
 
 ## 11. Restart the Cluster
 
-Since `-rm` removes the container when it stops, restart if by running the `docker run` command again:
+Since `--rm` removes the container when it stops, restart it by running the `docker run` command again:
 
 ```
-docker run -p 6666:6666 -p 7777:7777 --env monica_instance=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
+docker run -p 6666:6666 -p 7777:7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:<version-tag>
 ```
 
-Choose `monica_instance` according to the available CPU cores and memory. More workers do not necessarily improve performance if the host is resource-constrained.
+Choose `monica_instances` according to the available CPU cores and memory. More workers do not necessarily improve performance if the host is resource-constrained.

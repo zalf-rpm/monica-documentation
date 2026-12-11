@@ -8,7 +8,7 @@ $N$	Nitrification rate	$[kg \, N \, m^{-3} \, d^{-1}]$<br>
 $K_{NO}$ Nitrification rate coefficient at standard conditions $[d^{-1}]$<br>
 $c_{NH_4^+}$ $NH_4^+$ concentration in soil	$[kg \, N \, m^{-3}]$<br>
 $f_N(T)$ Reduction factor temperature (Fig. 2)<br>
-$f_N(\theta)$ Reduction factor soil moisture (Fig. 3)	 
+$f_N(\theta)$ Reduction factor soil moisture (Fig. 1)	 
 
 ![](../../images/model_science/soil_processes/nitrification_fig1.png)
 
@@ -21,9 +21,9 @@ $f_N(\theta)$ Reduction factor soil moisture (Fig. 3)
 $$D_{pot} = K_{DO} \cdot \Phi_{CO_2} \cdot f_D(T)$$
 
 $D_{pot}$ Potential denitrification rate $[kg \, N \, m^{-3} \, d^{-1}]$<br>
-$K_{DO}$ Anaerobic denitrification rate	$[kg \, N \, m^{-3} \, d^{-1}]$<br>
-$\Phi_{CO_2}$ Microbial CO<sub>2</sub> release rate	$[kg \, C \, d^{-1}]$<br>
-$f_D(T)$ Reduction factor temperature (Fig. 2)<br>
+$K_{DO}$ Specific anaerobic denitrification (`SpecAnaerobDenitrification`)<br>
+$\Phi_{CO_2}$ CO<sub>2</sub> release rate of the soil microbial biomass $[kg \, C \, m^{-3} \, d^{-1}]$<br>
+$f_D(T)$ Reduction factor temperature (Fig. 2, the same function as for nitrification)<br>
 
 ![](../../images/model_science/soil_processes/nitrification_fig3.png)
 
@@ -33,9 +33,15 @@ $$D_{act} = min \begin{cases} D_{pot} f_D(\theta) \\ V_{NO_3} \cdot C_{NO_3}  \e
 
 $D_{act}$	Actual denitrification rate	$[kg \, N \, m^{-3} \, d^{-1}]$<br>
 $D_{pot}$	Potential denitrification rate $[kg \, N \, m^{-3} \, d^{-1}]$<br>
-$f_D(\theta)$ Reduction factor soil moisture (Fig. 3) $[d^{-1}]$<br>
-$V_{NO_3}$ Transport rate $NO_3^-$ $[kg \, N \, m^{-3}]$<br>
-$C_{NO_3}$ Soil $NO_3^-$ concentration <br>
+$f_D(\theta)$ Reduction factor soil moisture (Fig. 3)<br>
+$V_{NO_3}$ Transport rate coefficient for NO<sub>3</sub><sup>-</sup> (`TransportRateCoeff`) $[d^{-1}]$<br>
+$C_{NO_3}$ Soil NO<sub>3</sub><sup>-</sup> content $[kg \, N \, m^{-3}]$<br>
+
+The parameters are in the [soil organic parameters](../../parameters/soil_parameters/soil_organic_parameters.md).
+
+## STICS nitrification, denitrification and N<sub>2</sub>O
+
+Alternatively, nitrification, denitrification and the N<sub>2</sub>O emissions can be calculated with the algorithms of the STICS model (since MONICA 3.2.0): the switches `use_nit`, `use_denit` and `use_n2o` and their parameters in the `stics` object of the soil organic parameters (`general/soil-organic.json`).
 
 ___
 

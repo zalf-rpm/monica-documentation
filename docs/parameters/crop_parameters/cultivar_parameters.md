@@ -16,7 +16,7 @@ Cultivar parameters describe characteristics that may differ between cultivars o
 
         1. root
         2. leaf
-        3. steam or shoot
+        3. stem or shoot
         4. storage organ, such as fruit, grain, or ear
 
 - Numeric values may be written directly:

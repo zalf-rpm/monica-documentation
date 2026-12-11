@@ -282,11 +282,11 @@ MONICA does not calculate O<sub>3</sub> dynamically. If `AtmosphericO3` is omitt
 | **`WindSpeedHeight`**          | m     | `2.0`         | Height above the ground at which wind speed was measured                                           | `"WindSpeedHeight": 2.5`                                     |
 | **`LeachingDepth`**            | m     | `0.0`         | Depth at which water and nitrate outflow are evaluated                                             | `"LeachingDepth": 2.0`                                       |
 | **`MaxGroundwaterDepth`**      | m     | `18.0`        | Maximum annual groundwater depth below the ground surface                                          | `"MaxGroundwaterDepth": 1.0`                                 |
-| **`MinGroundwaterDept`**       | m     | `20.0`        | Minimum annual groundwater depth below the ground surface                                          | `"MinGroundwaterDepth": 0.5`                                 |
+| **`MinGroundwaterDepth`**      | m     | `20.0`        | Minimum annual groundwater depth below the ground surface                                          | `"MinGroundwaterDepth": 0.5`                                 |
 | **`MinGroundwaterDepthMonth`** | month | `3`           | Month (1-12) in which the minimum average groundwater depth is reached                             | `"MinGroundwaterDepthMonth": 3`                              |
 | **`rcp`**                      |       | `rcp85`       | Pathway used for dynamic CO<sub>2</sub> calculation                                                | `"rcp": "rcp45"`                                             |
 
-The groundwater parameters are interpolated using an annual sinusoidal function. `MinGroundwaterDepth` is reached during `MinGroundwaterDepthMonth`, while `MaxGroundwaterDepth` is reached approximately six months later.
+The groundwater parameters are interpolated using an annual sinusoidal function. `MinGroundwaterDepth` is reached during `MinGroundwaterDepthMonth`, while `MaxGroundwaterDepth` is reached approximately six months later. The built-in defaults (`MaxGroundwaterDepth` 18 m, `MinGroundwaterDepth` 20 m, also in `general/environment.json` of monica-parameters) have the minimum *below* the maximum; as both are far below the simulated profile, the groundwater then has no effect. When you set the groundwater, give `MinGroundwaterDepth` the smaller depth (the highest water level, typically in early spring).
 
 #### Supported RCP pathways
 

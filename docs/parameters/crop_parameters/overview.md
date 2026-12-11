@@ -5,7 +5,7 @@ MONICA organizes crop-specific parameters into two main groups:
 - **Species-level parameters** describe properties shared by a crop species, such as wheat. 
 - **Cultivar-level parameters** describe properties of a particular cultivar or crop type, such as winter wheat.
 
-A complete crop definition also contains a separate set fo **residue parameters**, which MONICA uses when processing crop residues.
+A complete crop definition also contains a separate set of **residue parameters**, which MONICA uses when processing crop residues.
 
 These parameter sets are linked to crop definitions in `crop.json`.
 
@@ -13,7 +13,7 @@ These parameter sets are linked to crop definitions in `crop.json`.
 
 ## Example: `crop.json`
 
-The `crops` object defines crops that can be reference from the crop rotation. Each key is a user-defined crop code.
+The `crops` object defines crops that can be referenced from the crop rotation. Each key is a user-defined crop code.
 
 ```json
 {

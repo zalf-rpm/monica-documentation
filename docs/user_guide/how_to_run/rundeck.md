@@ -32,13 +32,13 @@ This section provides a step-by-step guide to starting a MONICA simulation on th
 
 ### Step 2: Navigate to the MONICA jobs
 
-![Rundeck Login Page](../../images/user_guide/rundeck_dashboard.png)
+![Rundeck dashboard](../../images/user_guide/rundeck_dashboard.png)
 
 1. In the left-hand menu, click **Jobs**.
 
 2. Go to the **MONICA** job folder.
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job.png)
+    ![Rundeck job list](../../images/user_guide/rundeck_job.png)
 
 3.	You will see several MONICA-related jobs. The most relevant one for running your simulation is the job **Monica Project**.
 
@@ -48,11 +48,11 @@ This section provides a step-by-step guide to starting a MONICA simulation on th
 
 2. The job configuration form will open.
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job_config_form1.png)
+    ![Rundeck job configuration form, part 1](../../images/user_guide/rundeck_job_config_form1.png)
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job_config_form2.png)
+    ![Rundeck job configuration form, part 2](../../images/user_guide/rundeck_job_config_form2.png)
 
-    ![Rundeck Login Page](../../images/user_guide/rundeck_job_config_form3.png)
+    ![Rundeck job configuration form, part 3](../../images/user_guide/rundeck_job_config_form3.png)
 
 3. All parameters required to start the MONICA simulation are specified on this page.
 
@@ -181,23 +181,3 @@ Simulation outputs are written to:
 `/beegfs/rpm/projects/monica_user/<USER>/<DATE>_<JOB_EXEC_ID>_<DATE>_<JOB_NAME>/out/`
 
 You can use tools such as WinSCP to access and download your simulation results from the HPC system.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

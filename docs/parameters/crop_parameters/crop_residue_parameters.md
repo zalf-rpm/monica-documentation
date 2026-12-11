@@ -24,7 +24,7 @@ The parameters are used for material returned after harvest, cutting, root turno
     "AOM_DryMatterContent": [1.0, "kg DM kg FM-1", "Dry matter content of added organic matter"]
     ```
 
-- MONICA reads the first numeric element. Unit and description strings are not validated, intepreted, or converted. Values must therefore already use the units documented below.
+- MONICA reads the first numeric element. Unit and description strings are not validated, interpreted, or converted. Values must therefore already use the units documented below.
 - Missing numeric parameters generally retain their default value of zero. A zero value is not necessarily meaningful or safe for every parameter.
 
 ---

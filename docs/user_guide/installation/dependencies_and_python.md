@@ -6,7 +6,7 @@ MONICA's simulation core is implemented in C++. Python is used by selected examp
 
 ## 1. Python Environment
 
-A virtual environmment is recommended for Python-based examples:
+A virtual environment is recommended for Python-based examples:
 
 ```bash
 python -m venv monica-env
@@ -22,13 +22,13 @@ monica-env\Scripts\activate
 source monica-env/bin/activate
 ```
 
-Use a Python version compatible with the selected example and its external MONICA infrastructure dependencies. The MONICNA repository itself does not formally specify or test a Python range.
+Use a Python version compatible with the selected example and its external MONICA infrastructure dependencies. The MONICA repository itself does not formally specify or test a Python range.
 
 ---
 
 ## 2. Python Dependencies
 
-Insall only the dependencies required by the workflow.
+Install only the dependencies required by the workflow.
 
 **Producer/consumer examples**
 
@@ -54,7 +54,7 @@ The Cap'n Proto service examples import the `capnp` module, provided by the `pyc
 python -m pip install pycapnp
 ```
 
-These examples may also require generated Python schema modules and supporting packages from the MONICA/MAS infrastucture repositories. Installing `pycapnp` alone may not be sufficient.
+These examples may also require generated Python schema modules and supporting packages from the MONICA/MAS infrastructure repositories. Installing `pycapnp` alone may not be sufficient.
 
 ---
 

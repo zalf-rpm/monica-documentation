@@ -177,7 +177,7 @@ C:\Users\USER_NAME\MONICA\monica-parameters\crops\rye.json
 
     `include-file-base-path` should be set explicitly in `sim.json`. `${MONICA_PARAMETERS}/` is a convention used by supplied configurations, not a built-in loader default.
 
-If `crop.json` or `site.json` does not define its own `include-file-base-pth`, it inherits the value from `sim.json`. Either file can override the inherited value by defining a local base path:
+If `crop.json` or `site.json` does not define its own `include-file-base-path`, it inherits the value from `sim.json`. Either file can override the inherited value by defining a local base path:
 
 ```json
 "include-file-base-path": "../project-parameters/"

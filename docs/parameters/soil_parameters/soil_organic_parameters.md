@@ -19,13 +19,13 @@ The parameters control:
 - Most numeric parameters may be supplied either as a plain number:
 
     ```json
-    "QTenFactor": 2.9
+    "QTenFactor": 3.15
     ```
 
     or as a value-unit array:
 
     ```json
-    "QTenFactor": [2.9, ""]
+    "QTenFactor": [3.15, ""]
     ```
   
     MONICA ignores the unit string when reading the parameter. Its serializer generally emits the array form.
@@ -86,7 +86,7 @@ MONICA also accepts the following internal compatibility switches:
 | Parameter Name                              | Type    | Description                                                                                                                    | Example                                             |
 |---------------------------------------------|---------|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
 | `__enable_kaiteew_TempOnDecompostion__`     | Boolean | Enables the current empirical temperature response. If `false`, the legacy temperature response is used.                       | `"__enable_kaiteew_TempOnDecompostion__": true`     |
-| `__enable_kaiteew_MoistureOnDecompostion__` | Boolean | Enables the current water-filled pore space decomposition response. If `false`, the legacy pF-based moisture response is used. | `"__enable_kaiteew_MoistureOnDecompostion__": true` |
+| `__enable_kaiteew_MoistOnDecompostion__` | Boolean | Enables the current water-filled pore space decomposition response. If `false`, the legacy pF-based moisture response is used. | `"__enable_kaiteew_MoistureOnDecompostion__": true` |
 | `__enable_kaiteew_ClayOnDecompostion__`     | Boolean | Enables the current sigmoid clay response. If `false`, the legacy threshold response is used.                                  | `"__enable_kaiteew_ClayOnDecompostion__": true`     |
 
 ---
@@ -159,16 +159,18 @@ When a switch is `false`, MONICA uses its standard implementation for that proce
 
 ---
 
-## Example: `soilorganic.json`
+## Example: `general/soil-organic.json`
+
+The file of monica-parameters (without its `stics` object), as of MONICA 3.7.4:
 
 ```json
 {
-    "QTenFactor": [2.95, ""],
+    "QTenFactor": [3.15, ""],
     "TempDecOptimal": [38.2, "C"],
     "MoistureDecOptimal": [0.45, "%"],
     "AOM_FastMaxC_to_N": [1000, ""],
-    "AOM_FastUtilizationEfficiency": [0.1, ""],
-    "AOM_SlowUtilizationEfficiency": [0.4, ""],
+    "AOM_FastUtilizationEfficiency": [0.27, ""],
+    "AOM_SlowUtilizationEfficiency": [0.16, ""],
     "ActivationEnergy": [41000, ""],
     "AmmoniaOxidationRateCoeffStandard": [0.1, "d-1"],
     "AtmosphericResistance": [0.0025, "s m-1"],
@@ -186,20 +188,20 @@ When a switch is `false`, MONICA uses its standard implementation for that proce
     "MaxMineralisationDepth": 0.4,
     "N2OProductionRate": [0.015, "d-1"],
     "NitriteOxidationRateCoeffStandard": [0.2, "d-1"],
-    "PartSMB_Fast_to_SOM_Fast": [0.6, ""],
-    "PartSMB_Slow_to_SOM_Fast": [0.6, ""],
+    "PartSMB_Fast_to_SOM_Fast": [0.66, ""],
+    "PartSMB_Slow_to_SOM_Fast": [0.61, ""],
     "PartSOM_Fast_to_SOM_Slow": [0.3, ""],
     "PartSOM_to_SMB_Fast": [0.0002, ""],
     "PartSOM_to_SMB_Slow": [0.015, ""],
-    "SMB_FastDeathRateStandard": [0.01, "d-1"],
+    "SMB_FastDeathRateStandard": [0.12, "d-1"],
     "SMB_FastMaintRateStandard": [0.01, "d-1"],
-    "SMB_SlowDeathRateStandard": [0.001, "d-1"],
+    "SMB_SlowDeathRateStandard": [0.0054, "d-1"],
     "SMB_SlowMaintRateStandard": [0.001, "d-1"],
-    "SMB_UtilizationEfficiency": [0, "d-1"],
-    "SOM_FastDecCoeffStandard": [0.00014, "d-1"],
-    "SOM_FastUtilizationEfficiency": [0.5, ""],
-    "SOM_SlowDecCoeffStandard": [0.000043, "d-1"],
-    "SOM_SlowUtilizationEfficiency": [0.4, ""],
+    "SMB_UtilizationEfficiency": [0.43, "d-1"],
+    "SOM_FastDecCoeffStandard": [8.6e-05, "d-1"],
+    "SOM_FastUtilizationEfficiency": [0.35, ""],
+    "SOM_SlowDecCoeffStandard": [1.3e-05, "d-1"],
+    "SOM_SlowUtilizationEfficiency": [0.49, ""],
     "SpecAnaerobDenitrification": [0.1, "g gas-N g CO2-C-1"],
     "TransportRateCoeff": [0.1, "d-1"],
     "type": "UserSoilOrganicParameters"

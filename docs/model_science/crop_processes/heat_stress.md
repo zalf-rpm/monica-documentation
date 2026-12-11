@@ -8,14 +8,14 @@ $T_{photo}$	Temperature during the photo period	$[^{\circ}C]$<br>
 $T_{max}$ Daily maximum temperature	$[^{\circ}C]$<br>
 $T_{min}$ Daily minimum temperature	$[^{\circ}C]$<br>
 
-During a defined plant-specific phase of increased sensitivity, extreme temperatures affect the crop according to Challinor et al. (2005):
+During a defined plant-specific phase of increased sensitivity (between the temperature sums `BeginSensitivePhaseHeatStress` and `EndSensitivePhaseHeatStress` of the cultivar), extreme temperatures affect the crop according to Challinor et al. (2005):
 
 $$F_H = 1 - \left( \frac{T_{photo} - T_{critH}}{T_{limH} - T_{critH}} \right) \cdot r_F$$
 
 $F_H$ Heat impact on ovules	$[d^{-1}]$<br>
 $T_{photo}$	Temperature during the photo period	$[^{\circ}C]$<br>
-$T_{critH}$	Critical temperature for heat stress effect	$[^{\circ}C]$<br>
-$T_{limH}$ Maximum temperature for heat stress effect $[^{\circ}C]$<br>
+$T_{critH}$	Critical temperature for heat stress effect (`CriticalTemperatureHeatStress`)	$[^{\circ}C]$<br>
+$T_{limH}$ Maximum temperature for heat stress effect (`LimitingTemperatureHeatStress`) $[^{\circ}C]$<br>
 $r_F$ Daily flower emergence rate $[d^{-1}]$<br>
 
 The daily flower emergence rate during bloom is calculated following an idea of Moriondo et al. (2011):

@@ -8,7 +8,7 @@
 
 This site is the official documentation of the MONICA model.
 
-MONICA is a **dynamic, process-based simulation model** which describes transport and bio-chemical turn-over of carbon, nitrogen and water in agro-ecosystems. On **daily time steps** the most important processes in soil and plant are modelled mechanistically. They are linked in such way that feed-back relations of the single processes are reproduced as close to nature as possible. MONICA works **one-dimensional** and represents a space of 1 m<sup>2</sup> surface area and 2 m depth.
+MONICA is a **dynamic, process-based simulation model** which describes transport and bio-chemical turn-over of carbon, nitrogen and water in agro-ecosystems. On **daily time steps** the most important processes in soil and plant are modelled mechanistically. They are linked in such way that feed-back relations of the single processes are reproduced as close to nature as possible. MONICA works **one-dimensional** and represents a space of 1 m<sup>2</sup> surface area and, by default, 2 m depth (20 soil layers of 10 cm; both can be configured).
 
 The acronym MONICA is derived from “**MO**del of **NI**trogen and **C**arbon dynamics in **A**gro-ecosystems”.
 
@@ -34,7 +34,7 @@ If oxygen is deficient, nitrate can be transformed into atmospheric nitrogen (de
 
 The crop’s biomass increases according to the daily radiation and temperature. A target and a critical nitrogen concentration are calculated for the plant tissue. The first serves the calculation of nitrogen uptake from the soil, while the second is used to determine nitrogen deficiency. In the latter case, similar to drought stress, the crop’s daily growth increment will be reduced. In daily time steps the root grows into depth. The calculated root biomass is distributed to the discrete soil layers accordingly. The calculation of water and nitrogen uptake by the plant considers this distribution and consumes from the respective soil layers. 
 
-At harvest, crop residues remain. They are decomposed and contribute to soil organic matter pools, nitrogen mineralisation, and CO<sub>2</sub> release. Every organic material has its own properties which determine its decay. That way a lettuce leaf will be mineralised much faster than wheat straw. Currently, MONICA is able to simulate eight different crops.
+At harvest, crop residues remain. They are decomposed and contribute to soil organic matter pools, nitrogen mineralisation, and CO<sub>2</sub> release. Every organic material has its own properties which determine its decay. That way a lettuce leaf will be mineralised much faster than wheat straw. The parameter collection [monica-parameters](https://github.com/zalf-rpm/monica-parameters) currently contains parameters for about 25 crop species with more than 50 cultivars - cereals, maize, potato, sugar beet, rape, legumes, grassland and cover crops among them.
 
 ---
 
@@ -93,7 +93,7 @@ However, HERMES used some input information that was specific for Germany, such 
 
 ### Including other models and algorithms
 
-There were a few more functionalities that HERMES was lacking, and that were gradually added to MONICA. One of them was the soil temperature module, which was borrowed from the 4C forest simulation model (Bugmann et al., 1997). From the THESEUS modelling toolbox (Wegehenkel, 2000), the control of the water flux via an empirical conductivity parameter was added. This allowed the addition of a module for soil water freezing, thawing and for a snow layer. Groundwater dynamics were introduced, enabling the simulation of ascending water from surface-near groundwater (Khaledi et al., 2024b).
+There were a few more functionalities that HERMES was lacking, and that were gradually added to MONICA. One of them was the soil temperature module, which was borrowed from the 4C forest simulation model (Bugmann et al., 1997; Lasch et al., 2002). From the THESEUS modelling toolbox (Wegehenkel, 2000), the control of the water flux via an empirical conductivity parameter was added. This allowed the addition of a module for soil water freezing, thawing and for a snow layer. Groundwater dynamics were introduced, enabling the simulation of ascending water from surface-near groundwater (Khaledi et al., 2024b).
 
 The crop module was enhanced by integrating a more sophisticated plant physiology module from ARCWHEAT1 (Mitchell et al., 1995). It allows to simulate the effect of elevated atmospheric CO<sub>2</sub> concentrations on both the photosynthesis and the transpiration (Nendel et al., 2009). For this purpose, the Penman-Monteith equation for evapotranspiration (Allen et al., 1998) was introduced to MONICA, linking photosynthesis and transpiration via the stomata.
 

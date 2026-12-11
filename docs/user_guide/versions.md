@@ -18,6 +18,9 @@ The following table contains every release published on the [MONICA GitHub Relea
 
 | Version                                                                             | Git tag                     | Published  | Main changes or release note                                                                                                                                                                                                                                                                                                                                             |
 |-------------------------------------------------------------------------------------|-----------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [3.7.4](https://github.com/zalf-rpm/monica/releases/tag/3.7.4.updated_soil_organic_params) | `3.7.4.updated_soil_organic_params` | 2026-11-11 | Summarises 3.7.2 and 3.7.3 (not published separately). Updated soil organic matter parameters (`general/soil-organic.json`, after Aiteew et al. 2024) - more soil carbon, less N mineralisation and lower yields; three bug fixes; the default of `TimeUnderAnoxiaThreshold` is now 365 days, which practically switches oxygen stress off. Results change. |
+| [3.7.1](https://github.com/zalf-rpm/monica/releases/tag/3.7.1.improved_merge_climate_data) | `3.7.1.improved_merge_climate_data` | 2026-10-29 | Atmospheric CO<sub>2</sub> is set at the beginning of each day; consistent ET<sub>0</sub> in the soil moisture and crop modules; `eReducer1` uses the updated soil moisture. Climate data from several files can replace or add elements. Results change. |
+| [3.7.0](https://github.com/zalf-rpm/monica/releases/tag/3.7.0.cr_math) | `3.7.0.cr_math` | 2026-10-29 | Correctly rounded math functions (CORE-MATH): bit-identical results on Windows and Linux from this version on; needs an x86-64 CPU with FMA. `monica-parameters` becomes a submodule of the MONICA repository. Results change. |
 | [3.6.56](https://github.com/zalf-rpm/monica/releases/tag/3.6.56.OxygenDeficit_fix)  | `3.6.56.OxygenDeficit_fix`  | 2026-05-27 | Prevents negative oxygen stress factors during prolonged waterlogging and adds the optional `VanGenuchtenToth` method for estimating soil hydraulic properties                                                                                                                                                                                                           |
 | [3.6.54](https://github.com/zalf-rpm/monica/releases/tag/3.6.54.fixed_rounding_bug) | `3.6.54.fixed_rounding_bug` | 2026-03-26 | Adds automatic irrigation start dates, PASW-dependent root penetration, perennial crop dormancy parameters, configurable light extinction, flexible RCP input, and residue incorporation depth. It also fixes rounding overflow, negative yields, and transpiration and nitrogen stress outputs.                                                                         |
 | [3.6.32](https://github.com/zalf-rpm/monica/releases/tag/3.6.32.toth_ser_TUA)       | `3.6.32.toth_ser_TUA`       | 2025-02-24 | Adds the Toth method for estimating field capacity, saturation, and permanent wilting point. Adds the `TimeUnderAnoxia` output.                                                                                                                                                                                                                                          |
@@ -57,6 +60,8 @@ The following table contains every release published on the [MONICA GitHub Relea
 - Treat the model version, parameter version, and input data as one reproducibility unit. Results can change when any of these changes.
 - Version 2.0.0 requires the JSON configuration format and crop reparameterization unless the parameters were already prepared for 2.0.0.
 - Version 3.6.12 contains model changes that can produce different results from 3.3.1 with the same inputs. Existing projects should be validated against measurements and may require reparameterization.
+- Versions 3.7.0, 3.7.1 and 3.7.4 each change simulation results (see the table). From 3.7.0 on, Windows and Linux give bit-identical results; the executables need an x86-64 CPU with FMA instructions (Intel since 2013, AMD since 2012).
+- From 3.7.0 on, each release contains the `monica-parameters` it was tested with (a submodule of the MONICA repository).
 - From 3.6.12 onward, public Windows builds use ZIP archives rather than the older installer workflow, allowing multiple versions to be kept side by side.
 
 ## Obtaining a release
@@ -66,5 +71,5 @@ Download packaged builds and their source archives from the [GitHub Releases pag
 ```sh
 git clone https://github.com/zalf-rpm/monica.git
 cd monica
-git checkout 3.6.56.OxygenDeficit_fix
+git checkout 3.7.4.updated_soil_organic_params
 ```

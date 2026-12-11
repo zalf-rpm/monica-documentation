@@ -39,7 +39,7 @@ You need:
 Choose a MONICA version that exists as a Docker Hub tag:
 
 ```bash
-VERSION=2.2.1.170
+VERSION=3.7.4.updated_soil_organic_params
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 singularity pull --name "$IMAGE" "docker://zalfrpm/monica-cluster:${VERSION}"
@@ -48,7 +48,7 @@ singularity pull --name "$IMAGE" "docker://zalfrpm/monica-cluster:${VERSION}"
 Store the resulting image in a shared, read-only location:
 
 ```bash
-/shared/apps/monica/monica-cluster_2.2.1.170.sif
+/shared/apps/monica/monica-cluster_3.7.4.updated_soil_organic_params.sif
 ```
 
 Verify that the image is available on a compute node:
@@ -103,7 +103,7 @@ Create `run_monica_proxy.sh`:
 #SBATCH --output=monica_proxy_%x_%j.out
 #SBATCH --error=monica_proxy_%x_%j.err
 
-VERSION=2.2.1.170
+VERSION=3.7.4.updated_soil_organic_params
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 LOG_DIR="$HOME/log/supervisor/monica/proxy"
@@ -132,7 +132,7 @@ sbatch run_monica_proxy.sh
 Find the node running the proxy:
 
 ```bash
-squeue -u "$USER" -n monica_proxy -o "%.18i %.20j %.20 B %.10T"
+squeue -u "$USER" -n monica_proxy -o "%.18i %.20j %.20B %.10T"
 ```
 
 Use the node hostname as `PROXY_SERVER` in the worker script. Confirm that the hostname is resolvable and reachable from compute nodes.
@@ -159,7 +159,7 @@ Create `run_monica_worker.sh`:
 #SBATCH --output=monica_worker_%x_%j.out
 #SBATCH --error=monica_worker_%x_%j.err
 
-VERSION=2.2.1.170
+VERSION=3.7.4.updated_soil_organic_params
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 # Replace this with the hostname or IP address of the proxy node
@@ -213,7 +213,7 @@ done
 On a node where direct execution is permitted:
 
 ```shell
-VERSION=2.2.1.170
+VERSION=3.7.4.updated_soil_organic_params
 IMAGE=/shared/apps/monica/monica-cluster_${VERSION}.sif
 
 PROXY_SERVER=<proxy-hostname-or-ip>
@@ -266,5 +266,5 @@ Common problems include:
 - using a climate-data path that is not shared across compute nodes
 - insufficient permissions on the mounted log directory
 - firewall rules blocking ports `6677` or `7788`
-- requesting fewer CPUs that the configured `monica_instances` value
+- requesting fewer CPUs than the configured `monica_instances` value
 - using a Docker image tag that does not exist
