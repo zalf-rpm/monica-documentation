@@ -197,10 +197,11 @@ The path of a parameter set include is relative to `include_base_path`, which
 defaults to `"${MONICA_PARAMETERS}/"`: the
 [monica-parameters](https://github.com/zalf-rpm/monica-parameters) directory
 (see [below](#where-monica-finds-monica-parameters)). An absolute path is
-used as it is. `include_base_path` can name another directory, also with
-environment variables (`"${HOME}/my-parameters/"`); give it as an absolute
-path - a relative one is taken relative to the current working directory,
-not to the document.
+used as it is, and so is one that starts with an environment variable
+(`"${MY_PARAMETERS}/crops/wheat.json"`). `include_base_path` can name
+another directory, also with environment variables
+(`"${HOME}/my-parameters/"`); a relative one is relative to the document, as
+every other path in it.
 
 ### Changing values of an included set: `override`
 

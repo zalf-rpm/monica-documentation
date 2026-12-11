@@ -136,11 +136,11 @@ This page covers common problems with MONICA 4's release packages, building from
 
 ??? warning "Output"
 
-    **Error:** `Error while opening output file "results/out.csv"`
+    **Error:** `Error: can't open the output file "results/out.csv": ...`
 
     **Cause:** The file can't be written: no permission, or the file is open in a program that locks it (Excel on Windows).
 
-    **Fix:** Close the file, or write elsewhere with `-o`. MONICA then writes the results to the console instead, so they are not lost - but the exit code is 0, so check the messages in scripts.
+    **Fix:** Close the file, or write elsewhere with `-o`. MONICA stops with exit code 1.
 
     ---
 

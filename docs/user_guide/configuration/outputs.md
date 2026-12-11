@@ -93,8 +93,10 @@ The shortcuts are: `"daily"` = `{"at": "xxxx-xx-xx"}`, `"monthly"` =
 
 !!! tip
 
-    With `file_per_event`, give an event in the object or list form a
-    `"file"` of its own - its name would otherwise become the file name.
+    With `file_per_event`, an event named by a word gets a file named after
+    it (`sim-out_crop.csv`); one in the object or list form is numbered by
+    its place in `events` (`sim-out_event-3.csv`) - give it a `"file"` of its
+    own for a better name.
 
 ---
 
@@ -136,7 +138,7 @@ operation has no effect.
 ### Layers and depth ranges
 
 A value per soil layer (`Mois`, `NO3`, `STemp`, `SOC`, ...) needs layers or a
-depth range. A **layer range** `[from, to, op]` gives one column per layer,
+depth range - without them it is written as 0, and MONICA warns about it. A **layer range** `[from, to, op]` gives one column per layer,
 or with `op` one value:
 
 | `op` | one value from the layers |
