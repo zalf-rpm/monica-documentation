@@ -184,15 +184,38 @@ The object form has these keys:
 | `name` | the column name (default: the path) |
 | `unit` | the unit shown (default: the value's own) |
 | `layers` | as above: `1`, `[1, 3]`, `[1, 3, "AVG"]`, `{"depth": [0, 0.3]}` |
-| `organ` | for a value per organ |
+| `organ` | for a value per organ: `root`, `leaf`, `shoot`, `fruit`, `struct`, `sugar` |
 | `agg` | the aggregation over time |
 | `round` | decimal places (also of a value aggregated over layers or a depth range) |
 | `calc` | a calculation, see below |
+| `missing` | what a value that isn't there is written as, see [below](#missing-values-missing) |
 
 The paths start with the parts of the model: `soil_column` (and its
 `layers`), `soil_moisture`, `soil_organic`, `soil_transport`,
 `current_crop_module`, `climate_data.#last` (today's weather), and
 `modules.<process>_drivers.<name>` for [modules](modules.md).
+
+An organ can be named in the path too:
+`current_crop_module.organ_biomass.leaf`.
+
+### Derived values: `derived.*`
+
+Some values aren't stored in the model but computed from it: the date's
+parts, the crop's name, the yields, the soil's organic carbon per layer, the
+pools of the organic layers. They have paths of their own under `derived.`
+and are used like any other path:
+
+```jsonc
+"derived.crop.primary_yield",
+["derived.soil.organic_carbon", {"depth": [0, 0.3]}],
+{"path": "derived.crop.organ_biomass", "organ": "leaf", "round": 1},
+{"path": "derived.date.day_of_year", "cast": "INT"}
+```
+
+The complete list, with units, is at the end of the
+[format 2 reference](../../parameters/format2_reference.md#derived-values-output-paths).
+They aren't rounded; MONICA 3's output ids round them as before (`Yield` is
+`{"path": "derived.crop.primary_yield", "round": 1}`).
 
 ### Calculations: `calc`
 
@@ -216,6 +239,36 @@ results. Values per layer are combined layer by layer.
 
 The arithmetic follows IEEE: a division by zero gives `inf`, `0/0` gives
 `NaN`, and the CSV shows them.
+
+**The conditional step** `["?", then, else]`: where the value so far isn't 0
+(a comparison gives 1 or 0), `then`, otherwise `else` - each a number or an
+output. A ratio without a division by zero:
+
+```jsonc
+{"path": "Pot_ET", "name": "ETa/ETc", "round": 2,
+ "calc": [[">", 0], ["?", {"path": "Act_ET", "calc": ["/", "Pot_ET"]}, 1]]}
+```
+
+### Missing values: `missing`
+
+A value that isn't there - no crop yet, a layer below the soil profile, an
+organ the species doesn't have - is written as `missing` says:
+
+| `missing` | written | in a layer aggregate (`AVG`, `SUM`, ...) |
+|---|---|---|
+| `0` (the default, as MONICA 3) | 0 | counts as 0 |
+| a number, e.g. `-9999` | that number | left out |
+| `"NaN"` | `NaN` | left out |
+| `null` | an empty cell (`null` in JSON) | left out; the aggregation over time leaves it out too |
+| `"last"` | for a layer: the value of the last layer there is | left out |
+
+```jsonc
+{"path": "LAI", "missing": null, "agg": "AVG"}   // the average LAI of the days with a crop
+```
+
+In a `calc` a missing value stays missing (also through the branch a `"?"`
+takes, not through the other one), and the result is written as `missing`
+says - `LAI + 1` without a crop is not 1.
 
 ### Your own output names: `library.outputs`
 
@@ -253,7 +306,7 @@ and an average over the crop's days would be too.)
   MONICA's built-in names, then as a path. A definition may use its own name
   for the built-in one (`"Mois"` above). One that comes back to itself
   (`A` → `B` → `A`) is left out with a message.
-- **With a `calc`** the value is read unrounded and only the result is
+- **With a `calc`** the value and its operands are read unrounded and only the result is
   rounded, as `round` says; the column has no unit unless `unit` gives one. A
   name's own `calc` comes first, then the steps of the column that uses it.
 - **Everywhere an output id goes:** in the array form (`["Yield_t", "MAX"]`,
@@ -275,12 +328,16 @@ uses it.
 
 The built-in names are defined the same way, in
 [`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/outputs.jsonc),
-which is built into MONICA: 127 of them are a path plus rounding, e.g.
+which is built into MONICA: a path plus rounding, e.g.
 `"Act_ET": {"path": "soil_moisture.actual_evapotranspiration", "round": 1, "unit": "mm"}`,
-the other 55 are computed by MONICA's code (marked `"computed": true` there:
-the date, the crop's name, the yields, sums over the organs, ...). They give
-exactly MONICA 3's values. Unlike your own definitions, they don't round a
-value aggregated over layers or a depth range (as in MONICA 3).
+a [derived value](#derived-values-derived) (`"Yield": {"path": "derived.crop.primary_yield", "round": 1}`)
+or a `calc` (`Pot_ET`, `ETa/ETc`). They give exactly MONICA 3's values.
+Unlike your own definitions, they don't round a value aggregated over layers
+or a depth range (as in MONICA 3). The organic outputs (`SOMf`, `Nmin`,
+`OrgN`, ...) have `"missing": "last"`: below the organic layers they repeat
+the last organic layer's value, as MONICA 3 did - except that a layer range
+past them now has as many values as columns (MONICA 3 wrote fewer, and the
+row's later columns shifted).
 
 !!! note
 

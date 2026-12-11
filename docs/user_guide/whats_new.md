@@ -48,6 +48,7 @@ See [Run and climate](configuration/run_and_climate.md).
 
 - **Any value by its path** in the model, e.g. `soil_column.layers.temperature`, with its unit, and with a `calc` (e.g. the difference of two values).
 - **Your own output names** in `library.outputs`, e.g. `"Yield_t": {"path": "Yield", "calc": ["/", 1000], "unit": "t ha-1"}`, also from a shared file. MONICA 3's output ids are built-in definitions of the same kind.
+- **Derived values** (`derived.crop.primary_yield`, `derived.soil.organic_carbon`, ...), **organs by name** (`current_crop_module.organ_biomass.leaf`), a **conditional step** in `calc` (`["?", then, else]`) and **missing values** written as you choose (`"missing"`: 0, a number, `NaN`, empty).
 - **Depth ranges** instead of layer numbers: `["Mois", {"depth": [0, 0.3]}]` averages 0-30 cm whatever the layers are; `INT` integrates over the depth, `SUM`, `MIN`, `MAX` and others aggregate.
 - **A file per event** (`"file"` on an event, or `file_per_event`), and rows as JSON objects for scripts.
 - `RootingDepth` in m.
