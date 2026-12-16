@@ -78,7 +78,7 @@ with open("hohenfinow2.jsonc", encoding="utf-8") as f:
 doc["run"]["end"] = "1995-12-31"
 ```
 
-A server request is plain JSON: build it as a dict and send it with `socket.send_json(request)` (pyzmq). A document written by `monica-run --resolved` has no comments, so Python's `json` module reads it.
+A server request is plain JSON: build it as a dict and send it with `socket.send_json(request)` (pyzmq). A document written by `monica-run resolve` has no comments, so Python's `json` module reads it.
 
 ---
 

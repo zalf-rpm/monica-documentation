@@ -13,7 +13,7 @@ It is meant for multi-core machines and servers where MONICA runs as a service f
 The MONICA 4 image is a drop-in replacement for the MONICA 3 image: the same Debian base, the same layout (`/run/monica`), the same environment variables, ports and Supervisor configuration. Clients don't need to change, and they may send format 2 requests as well as MONICA 3 requests ([MONICA servers](../advanced/monica_server.md)).
 
 !!! note "Which image?"
-    The images published on Docker Hub as [`zalfrpm/monica-cluster`](https://hub.docker.com/r/zalfrpm/monica-cluster) contain MONICA 3 at the time of writing. Build the MONICA 4 image from the sources (next section) until it is published; everything below applies to both - replace `<image>` with `zalfrpm/monica-cluster:<version-tag>` or with the name of your build.
+    The images published on Docker Hub as [`zalfrpm/monica-cluster`](https://hub.docker.com/r/zalfrpm/monica-cluster) are tagged by version: tags `4.x.y` contain MONICA 4, tags `3.x.y` MONICA 3. Everything below applies to both - replace `<image>` with `zalfrpm/monica-cluster:<version-tag>` or with the name of your own build (next section).
 
 ---
 
@@ -24,7 +24,7 @@ Install Docker ([Docker Desktop](https://www.docker.com/products/docker-desktop)
 Build the MONICA 4 image in the root of a MONICA clone with its submodules ([Building from source](../installation/building.md#2-get-the-sources)):
 
 ```bash
-docker build -f odin/Dockerfile -t zalfrpm/monica-odin .
+docker build -f docker/Dockerfile -t zalfrpm/monica-cluster:local .
 ```
 
 The build compiles Cap'n Proto, MONICA and the AMEI module plugin; it takes a few minutes the first time.
@@ -53,7 +53,7 @@ docker run -p <host-input-port>:6666 -p <host-output-port>:7777 --env monica_ins
 For example, a cluster with nine workers:
 
 ```bash
-docker run -p 6666:6666 -p 7777:7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-odin
+docker run -p 6666:6666 -p 7777:7777 --env monica_instances=9 --rm --name my-monica-cluster zalfrpm/monica-cluster:local
 ```
 
 - input proxy at host port `6666`,
@@ -75,7 +75,7 @@ The image contains no parameter files: MONICA 4 has the soil tables it needs bui
 docker run -p 6666:6666 -p 7777:7777 \
   -v /path/to/monica-parameters:/monica-parameters:ro \
   --env MONICA_PARAMETERS=/monica-parameters \
-  --env monica_instances=4 --rm --name my-monica-cluster zalfrpm/monica-odin
+  --env monica_instances=4 --rm --name my-monica-cluster zalfrpm/monica-cluster:local
 ```
 
 Otherwise send the parameter sets inline in the request (as MONICA 3 clients usually do), or by hash ([MONICA servers](../advanced/monica_server.md#3-parameter-sets-by-hash)).

@@ -52,7 +52,7 @@ Every parameter, its unit and its MONICA 3 name is in the [Parameter Reference](
 1. Download a release package and run the example simulation in `projects/Hohenfinow2-single-run`.
 2. Read the configuration overview before adapting the example.
 3. Change the site, crops, management, climate and outputs for your simulation. An editor with JSON Schema support (e.g. VS Code) checks and completes the file while you type.
-4. Use `monica-run --resolved` to see exactly what MONICA runs.
+4. Use `monica-run resolve` to see exactly what MONICA runs.
 5. Use the MONICA servers, Docker or an HPC workflow when scaling beyond local runs.
 
 ## Troubleshooting

@@ -46,7 +46,7 @@ MONICA 4 is MONICA re-implemented in the Odin programming language. For the same
 
 **Can I keep using my MONICA 3 files?**
 
-Yes. `monica-run sim.json` runs them as before. `monica-run --convert sim.jsonc sim.json` converts them into one format 2 file that gives the same results; see [Converting from MONICA 3](../user_guide/configuration/converting_from_monica_3.md).
+Yes. `monica-run sim.json` runs them as before. `monica-run convert sim.json sim.jsonc` converts them into one format 2 file that gives the same results; see [Converting from MONICA 3](../user_guide/configuration/converting_from_monica_3.md).
 
 **Where can I find the MONICA parameter files?**
 

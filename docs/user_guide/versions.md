@@ -73,14 +73,14 @@ The following table contains every release published on the [MONICA GitHub Relea
 - Version 3.6.12 contains model changes that can produce different results from 3.3.1 with the same inputs. Existing projects should be validated against measurements and may require reparameterization.
 - From 3.6.12 onward, public Windows builds use ZIP archives rather than the older installer workflow, allowing multiple versions to be kept side by side.
 - Versions 3.7.0, 3.7.1 and 3.7.4 each change results (math functions; evapotranspiration fixes; soil organic parameters) - see their release notes.
-- **MONICA 4.0** gives the same results as the C++ MONICA 3.7 for the same input and parameters, with the usual 10 cm soil layers - compared with the C++ code of the same state: the water uptake changes after 3.7.4 (see [What's new](whats_new.md#model-changes)) come with the next 3.7.x release. With other layer thicknesses MONICA 4 uses depths where MONICA 3 used layer numbers, so the results differ. MONICA 4 reads MONICA 3's input files (`sim.json`, `crop.json`, `site.json`, server requests) and its parameter files; `monica-run --convert` turns them into format 2. Parameter names changed (snake_case, switches start with `use_`); the MONICA 3 names are still read, with a warning - the [format 2 reference](../parameters/format2_reference.md) lists both.
+- **MONICA 4.0** gives the same results as the C++ MONICA 3.7 for the same input and parameters, with the usual 10 cm soil layers - compared with the C++ code of the same state: the water uptake changes after 3.7.4 (see [What's new](whats_new.md#model-changes)) come with the next 3.7.x release. With other layer thicknesses MONICA 4 uses depths where MONICA 3 used layer numbers, so the results differ. MONICA 4 reads MONICA 3's input files (`sim.json`, `crop.json`, `site.json`, server requests) and its parameter files; `monica-run convert` turns them into format 2. Parameter names changed (snake_case, switches start with `use_`); the MONICA 3 names are still read, with a warning - the [format 2 reference](../parameters/format2_reference.md) lists both.
 - A format 2 document that leaves out a parameter set gets MONICA's general parameters (`monica-parameters/general/*.json`). In MONICA 3, a missing set had the C++ code's built-in values, which partly differ.
 - The release packages of MONICA 4 contain the parameters of the `format2` branch of monica-parameters (the same values with format 2 names); MONICA 3 uses its `master` branch.
 
 ## Obtaining a release
 
 !!! note "MONICA 4"
-    Until MONICA 4.0 is released, MONICA 4 is developed on the branch `simplify_copilot` of the MONICA repository; it will become the default branch.
+    MONICA 4 is developed on the branch `main`, the default branch of the MONICA repository. MONICA 3 (C++) is on the branch `monica_cpp_legacy`, which still gets bugfix releases (3.x).
 
 
 Download packaged builds and their source archives from the [GitHub Releases page](https://github.com/zalf-rpm/monica/releases). To check out an exact source revision, use its complete tag. For example:

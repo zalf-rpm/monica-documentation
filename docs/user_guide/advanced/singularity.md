@@ -15,7 +15,7 @@ The same container image is used for both components.
     The images on Docker Hub (`zalfrpm/monica-cluster`) contain MONICA 3 at the time of writing. A MONICA 4 image built locally ([Building from source](../installation/building.md#8-docker)) can be turned into a Singularity image with
 
     ```bash
-    singularity build /shared/apps/monica/monica-odin.sif docker-daemon://zalfrpm/monica-odin:latest
+    singularity build /shared/apps/monica/monica-cluster.sif docker://zalfrpm/monica-cluster:<version-tag>
     ```
 
 ---

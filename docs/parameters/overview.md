@@ -83,7 +83,7 @@ In MONICA 3 the unit was only documentation: MONICA read the number and ignored 
 
 ## Names: format 2 and MONICA 3
 
-Format 2 names are lower case with underscores (`begin_sensitive_phase_heat_stress`); MONICA 3 used CamelCase and other spellings (`BeginSensitivePhaseHeatStress`). The tables give both. MONICA 4 reads the MONICA 3 names too and warns about each; `monica-run --convert` writes a format 2 document with the new names, and `monica-run --convert-parameters DIR` converts a directory of parameter files.
+Format 2 names are lower case with underscores (`begin_sensitive_phase_heat_stress`); MONICA 3 used CamelCase and other spellings (`BeginSensitivePhaseHeatStress`). The tables give both. MONICA 4 reads the MONICA 3 names too and warns about each; `monica-run convert` writes a format 2 document with the new names, and `monica-run convert-parameters DIR` converts a directory of parameter files.
 
 The true/false switches follow one rule: a switch that turns a process or a variant of MONICA on is called `use_...` (`use_frost_kill`, `use_texture_kr`), a property of a thing `is_...` (`is_winter_crop`), and the options of worksteps and files have no prefix (`export`, `incorporate`).
 
@@ -98,10 +98,10 @@ Keys that start with `x-` are ignored (for notes and scripts). Any other key MON
 - the branch **`format2`** in the format 2 names. The release packages of MONICA 4 contain it.
 - the branch **`master`** in the MONICA 3 names, for MONICA 3 (which reads only those). MONICA 4 reads it too.
 
-Both give the same results. The `format2` branch was converted from `master` with `monica-run --convert-parameters`; keys that no MONICA reads are kept there as `x-...`.
+Both give the same results. The `format2` branch was converted from `master` with `monica-run convert-parameters`; keys that no MONICA reads are kept there as `x-...`.
 
 ---
 
 ## Editor support
 
-MONICA 4 can write a JSON Schema of format 2, `monica-run --schema monica-format2.schema.json`. With it, an editor such as VS Code completes the names, shows each parameter's unit, and checks the values while typing: put `"$schema": "monica-format2.schema.json"` (the path to the file) at the top of a document.
+MONICA 4 can write a JSON Schema of format 2, `monica-run schema monica-format2.schema.json`. With it, an editor such as VS Code completes the names, shows each parameter's unit, and checks the values while typing: put `"$schema": "monica-format2.schema.json"` (the path to the file) at the top of a document.

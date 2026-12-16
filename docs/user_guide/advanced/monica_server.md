@@ -34,7 +34,7 @@ MONICA 3's requests (`"type": "Env"`, with `customId` and `sharedId`) still work
 | `--old-env warn` | they are converted and run, with a warning in each result |
 | `--old-env reject` | they are refused with an error |
 
-`monica-run --resolved request.json env.json` turns a MONICA 3 request saved as a file into a format 2 request (keeping its `custom_id`).
+`monica-run resolve env.json request.json` turns a MONICA 3 request saved as a file into a format 2 request (keeping its `custom_id`).
 
 ### Results
 
@@ -70,7 +70,8 @@ Both sides must also use matching socket types: REQ/REP for request-reply, PUSH/
 |--------|-------------|---------|-------------|
 | `-h` | `--help` | | show the options |
 | `-v` | `--version` | | show MONICA's and ZeroMQ's versions |
-| `-d` | `--debug` | off | debug output |
+| | `--log LEVEL` | `warning` | what the server says on standard error: `debug`, `info`, `warning`, `error`; a request's warnings also go into its reply (`"warnings"`) |
+| `-d` | `--debug` | off | `--log debug` |
 | `-s [ADDRESS]` | `--serve-address` | `tcp://*:6666` | request-reply mode: bind a REP socket |
 | `-p [ADDRESSES]` | `--proxy-address` | `tcp://localhost:6666` | worker mode: connect to a proxy's backend (several addresses separated by commas) |
 | `-i ADDRESSES` | `--input-address` | `tcp://localhost:6666` | pipeline mode: where requests come from |
@@ -215,7 +216,8 @@ monica-capnp-server [options]
 |--------|---------|-------------|
 | `--help` | | show the options (`-h` is `--host`!) |
 | `-v`, `--version` | | show the version |
-| `-d`, `--debug` | | debug output |
+| `--log LEVEL` | `warning` | as for the ZeroMQ server |
+| `-d`, `--debug` | | `--log debug` |
 | `-n`, `--name NAME` | | the service's name |
 | `--description TEXT` | | the service's description |
 | `-h`, `--host HOST` | `localhost` | host or IP address to bind to |

@@ -103,7 +103,7 @@ The run takes well under a second and writes `sim-out.csv` next to `hohenfinow2.
 To see what MONICA actually runs - every included file read, every value in MONICA's units - write the *resolved* document:
 
 ```bash
-../../bin/monica-run --resolved resolved.jsonc hohenfinow2.jsonc
+../../bin/monica-run resolve hohenfinow2.jsonc resolved.jsonc
 ```
 
 ---

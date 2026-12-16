@@ -123,7 +123,7 @@ given.
 
     MONICA 3's `SoilOrganicCarbon` was in percent (`0.8` meant 0.8 %). Format
     2's `organic_carbon` is a fraction like every share: write `0.008` or
-    `[0.8, "%"]`. The converter (`monica-run --convert`) writes `[0.8, "%"]`
+    `[0.8, "%"]`. The converter (`monica-run convert`) writes `[0.8, "%"]`
     for you. The same holds for `initial_moisture_of_fc` (MONICA 3:
     `SoilMoisturePercentFC`, in percent).
 

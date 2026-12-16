@@ -2,7 +2,7 @@
 
 Many simulations - different sites, years, managements, climate scenarios - are usually not run one file at a time. Instead, a script (the **producer**) creates one request per simulation and sends it to a MONICA server; another script (the **consumer**) receives the results and writes or aggregates them. The server can be one `monica-zmq-server` or a cluster of them behind proxies ([MONICA servers](../advanced/monica_server.md), [Docker](docker.md), [HPC](../advanced/hpc.md)).
 
-The release package contains a complete, small example: `projects/Hohenfinow2-producer-consumer/` ([on GitHub](https://github.com/zalf-rpm/monica/tree/simplify_copilot/installer/format2/projects/Hohenfinow2-producer-consumer)).
+The release package contains a complete, small example: `projects/Hohenfinow2-producer-consumer/` ([on GitHub](https://github.com/zalf-rpm/monica/tree/main/examples/format2/projects/Hohenfinow2-producer-consumer)).
 
 ```mermaid
 flowchart LR
@@ -178,7 +178,7 @@ The example request has `"rows_as_objects": true` in its `output` section, so ea
 
 MONICA 3 producers build an `Env` request from sim.json, crop.json and site.json (`monica_io.create_env_json_from_json_config`). MONICA 4's servers still accept these, convert them and give the same results ([the servers' `--old-env` option](../advanced/monica_server.md#format-2-and-monica-3-requests)). The MONICA 3 example and its scripts are described in the [MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/user_guide/how_to_run/python_producer_consumer/).
 
-To turn a MONICA 3 request into a format 2 request, save it as a file and run `monica-run --resolved request.json env.json`.
+To turn a MONICA 3 request into a format 2 request, save it as a file and run `monica-run resolve env.json request.json`.
 
 ---
 

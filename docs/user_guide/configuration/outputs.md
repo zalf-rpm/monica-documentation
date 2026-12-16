@@ -41,8 +41,8 @@ Year,Recharge,NLeach
 ```
 
 (MONICA 3: `path-to-output` + `file-name` were relative to the working
-directory; format 2's `file` is relative to the document. `monica-run -m`
-still works and means `file_per_event`.)
+directory; format 2's `file` is relative to the document. MONICA 3's
+`monica-run -m` is `"file_per_event": true`.)
 
 ### CSV options (`csv`)
 
@@ -327,7 +327,7 @@ the keys above); whether its path and `calc` work is checked when a column
 uses it.
 
 The built-in names are defined the same way, in
-[`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/outputs.jsonc),
+[`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/main/src/monica/io/outputs.jsonc),
 which is built into MONICA: a path plus rounding, e.g.
 `"Act_ET": {"path": "soil_moisture.actual_evapotranspiration", "round": 1, "unit": "mm"}`,
 a [derived value](#derived-values-derived) (`"Yield": {"path": "derived.crop.primary_yield", "round": 1}`)
@@ -350,8 +350,8 @@ row's later columns shifted).
 ## Common output ids
 
 The complete list, with every name's path, rounding and unit, is MONICA's
-[`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/outputs.jsonc)
-(the computed ones: [`build_output.odin`](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/monica/io/build_output.odin));
+[`outputs.jsonc`](https://github.com/zalf-rpm/monica/blob/main/src/monica/io/outputs.jsonc)
+(the computed ones: [`build_output.odin`](https://github.com/zalf-rpm/monica/blob/main/src/monica/io/build_output.odin));
 the MONICA 3 documentation describes them by topic. The output ids are the
 same in MONICA 3 and 4.
 

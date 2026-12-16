@@ -10,7 +10,7 @@ outputs.
 
     MONICA 4 still runs `sim.json` + `crop.json` + `site.json` unchanged, and it
     converts them into one format 2 document for you:
-    `monica-run --convert sim.jsonc sim.json`. See
+    `monica-run convert sim.json sim.jsonc`. See
     [Converting from MONICA 3](converting_from_monica_3.md). The MONICA 3 formats
     are documented in the
     [MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/).
@@ -103,8 +103,8 @@ general parameters (see [Left-out parameter sets](#left-out-parameter-sets-are-t
 
 More examples come with every MONICA 4 release package (`projects/` in the
 zip) and are in MONICA's repository:
-[`installer/format2/projects`](https://github.com/zalf-rpm/monica/tree/simplify_copilot/installer/format2/projects)
-and [`odin/format2`](https://github.com/zalf-rpm/monica/tree/simplify_copilot/odin/format2)
+[`examples/format2/projects`](https://github.com/zalf-rpm/monica/tree/main/examples/format2/projects)
+and [`docs/format2`](https://github.com/zalf-rpm/monica/tree/main/docs/format2)
 (`hohenfinow2.jsonc` is the complete MONICA 3 Hohenfinow2 example in format 2,
 with comments on every section).
 
@@ -120,7 +120,7 @@ is optional.
 |---|---|---|
 | `format` | `"monica/2"` | |
 | `include_base_path` | where parameter set includes are read from, default `"${MONICA_PARAMETERS}/"` | [below](#including-files) |
-| `run` | `start`, `end` (dates), `debug` | [Run and climate](run_and_climate.md) |
+| `run` | `start`, `end` (dates) | [Run and climate](run_and_climate.md) |
 | `climate` | the climate files and how to read them | [Run and climate](run_and_climate.md) |
 | `site` | latitude, elevation, the soil layers, the soil profile, groundwater | [Site and soil](site_and_soil.md) |
 | `parameters` | the model's parameter sets: `simulation`, `crop_module`, `environment`, `soil_moisture`, `soil_organic`, `soil_temperature`, `soil_transport` | [Model parameters](parameters.md) |
@@ -303,7 +303,7 @@ are case-sensitive (`"G CM-3"` is an error).
   ```
 
   The [Parameter Reference](../../parameters/format2_reference.md) lists the
-  old names of every parameter. `monica-run --convert` writes a document with
+  old names of every parameter. `monica-run convert` writes a document with
   the new names.
 
 ---
@@ -387,7 +387,7 @@ document includes is read from monica-parameters.
 MONICA can describe format 2 as a [JSON Schema](https://json-schema.org/):
 
 ```sh
-monica-run --schema monica-format2.schema.json
+monica-run schema monica-format2.schema.json
 ```
 
 The release packages contain it as `documentation/monica-format2.schema.json`.
@@ -409,16 +409,16 @@ or map `*.jsonc` files to the schema in the editor's settings (VS Code:
 
 ---
 
-## Seeing what MONICA runs: `--resolved`
+## Seeing what MONICA runs: `resolve`
 
 ```sh
-monica-run --resolved resolved.jsonc sim.jsonc
+monica-run resolve sim.jsonc resolved.jsonc
 ```
 
 writes the document MONICA actually runs, and runs nothing: every include
 read, every `override` applied, library ids replaced by their entries, the
 defaults of the output filled in, the old names renamed, the values in
-MONICA's units, the command line options applied. It has the same structure
+MONICA's units. It has the same structure
 as the document and the climate files' absolute paths, so it can be run from
 any directory (`monica-run resolved.jsonc`) and edited by scripts. See
 [Converting from MONICA 3](converting_from_monica_3.md#the-resolved-document-resolved).
@@ -430,5 +430,5 @@ any directory (`monica-run resolved.jsonc`) and edited by scripts. See
 Every section, every parameter set and every key - with its value type, its
 unit and its old names - is listed in the
 [format 2 reference](../../parameters/format2_reference.md). MONICA writes the
-same list with `monica-run --reference reference.md`; the release packages
+same list with `monica-run reference reference.md`; the release packages
 contain it as `documentation/reference.md`.

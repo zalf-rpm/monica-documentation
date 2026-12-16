@@ -1,6 +1,6 @@
 # All names: the format 2 reference
 
-Every key MONICA 4 reads in a format 2 document, per kind of object: its value, its unit, and its older names (MONICA 3's and earlier format 2 spellings), which MONICA 4 still reads with a warning. This list is generated from MONICA itself (`monica-run --reference FILE` writes it), so it is complete; the other pages of the [Parameter reference](overview.md) describe what the parameters mean.
+Every key MONICA 4 reads in a format 2 document, per kind of object: its value, its unit, and its older names (MONICA 3's and earlier format 2 spellings), which MONICA 4 still reads with a warning. This list is generated from MONICA itself (`monica-run reference FILE` writes it), so it is complete; the other pages of the [Parameter reference](overview.md) describe what the parameters mean.
 
 Values:
 
@@ -8,7 +8,7 @@ Values:
 - unit *(guess)*: the unit isn't documented in the code; only that unit is taken, not converted
 - shares are fractions (0.8); `[80, "%"]` is percent
 - a parameter set may also be `{"include": "file", "override": {...}}` (relative to `include_base_path`), in a server's requests `{"sha256": "..."}` (also a soil profile; see [MONICA servers](../user_guide/advanced/monica_server.md))
-- old names are read with a warning; `monica-run --convert` writes the new ones; an old name marked *(inverted)* means the opposite of the new name (`true` there is `false` here)
+- old names are read with a warning; `monica-run convert` writes the new ones; an old name marked *(inverted)* means the opposite of the new name (`true` there is `false` here)
 - keys starting with `x-` are ignored
 
 ## Document
@@ -17,15 +17,16 @@ Values:
 |---|---|
 | `format` | `"monica/2"` - required |
 | `include_base_path` | where parameter set includes are read from (default `${MONICA_PARAMETERS}/`) |
-| `run` | `start`, `end` (dates), `debug` |
+| `run` | `start`, `end` (dates) |
 | `climate` | `files` (one or a list) with `csv` (its options and `columns`), or `data` / `text`; `capnp`: Cap'n Proto sturdy refs to TimeSeries services, merged with the files' data (the servers read them); `annual_average_temperature`, `annual_temperature_amplitude` [°C] |
 | `site` | [Site](#site), with `soil_profile` and `groundwater_information` |
 | `parameters` | the model's parameter sets: `simulation`, `crop_module`, `environment`, `soil_moisture`, `soil_organic`, `soil_temperature`, `soil_transport`; one left out is MONICA's defaults, the same as `general/crop.json`, `general/environment.json`, ... |
-| `library` | `crops`, `mineral_fertilizers`, `organic_fertilizers` by id - what the worksteps name; `outputs`: output names (name -> definition as a column object; built-in: `odin/monica/io/outputs.jsonc`) |
+| `library` | `crops`, `mineral_fertilizers`, `organic_fertilizers` by id - what the worksteps name; `outputs`: output names (name -> definition as a column object; built-in: `src/monica/io/outputs.jsonc`) |
 | `rotation` | a list of [Cultivation Method](#cultivation-method)s |
 | `rotations` | a list of `{start, end, rotation}` |
 | `modules` | [Modules](#modules): which module computes what |
 | `output` | `file`, `write_file`, `file_per_event`, `rows_as_objects`, `csv` (its options), `events` |
+| `intercrops` | crops grown together with the one of `rotation`/`rotations` (intercropping): a list of `{rotation` or `rotations, output}`, each crop its own run and output (the servers reply with both, `{"1": ..., "2": ...}`); today one intercrop |
 | `custom_id` | servers: any value, returned in the reply (`customId`); `{"nodata": true}` returns at once without running |
 | `shared_id` | servers (ZeroMQ): a text sent ahead of the reply (a router's frame) |
 
@@ -402,6 +403,7 @@ In: `parameters.soil_moisture`
 | `use_infiltration_by_depth` | true/false |  | `InfiltrationByDepth`, `infiltration_by_depth` |
 | `use_pond_evaporation_by_coverage` | true/false |  | `PondEvaporationByCoverage`, `pond_evaporation_by_coverage` |
 | `use_texture_kr` | true/false |  | `texture_kr` |
+| `use_water_as_rates` | true/false |  |  |
 | `xsa_critical_soil_moisture` | number | 1 *(guess)* | `XSACriticalSoilMoisture` |
 
 ## Soil Temperature
@@ -845,6 +847,7 @@ In: [Crop Module](#crop-module) `intercropping`
 | `use_auto_ph_reduction` | true/false |  | `auto_PHredux`, `auto_ph_redux`, `auto_ph_reduction` |
 | `use_intercropping` | true/false |  | `is_intercropping` |
 | `use_sequential_water_use` | true/false |  | `sequential_water_use` |
+| `use_shared_water_use` | true/false |  |  |
 | `use_two_way_sync` | true/false |  | `two_way_sync` |
 | `writer_sr` | text |  |  |
 

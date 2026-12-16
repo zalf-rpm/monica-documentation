@@ -16,14 +16,14 @@ The MONICA 3 formats are documented in the
 
 ---
 
-## Converting the files: `--convert`
+## Converting the files: `convert`
 
 ```sh
-monica-run --convert sim.jsonc sim.json
+monica-run convert sim.json sim.jsonc
 monica-run sim.jsonc
 ```
 
-`--convert` writes `sim.json` with its `crop.json` and `site.json` as one
+`monica-run convert` writes `sim.json` with its `crop.json` and `site.json` as one
 format 2 document, and runs nothing. Running the result gives the same output
 as the original files.
 
@@ -46,10 +46,10 @@ What the converter does:
 
 ---
 
-## The resolved document: `--resolved`
+## The resolved document: `resolve`
 
 ```sh
-monica-run --resolved resolved.jsonc sim.json     # or a format 2 document
+monica-run resolve sim.json resolved.jsonc     # or a format 2 document
 monica-run resolved.jsonc
 ```
 
@@ -57,8 +57,7 @@ writes the document MONICA actually runs, and runs nothing:
 
 - every include read, every `override` applied, library ids replaced by
   their entries;
-- the defaults of the output filled in, the command line options (`-sd`,
-  `-ed`, `-d`, ...) applied;
+- the defaults of the output filled in;
 - the new names, values in MONICA's units, the keys in the files' order;
 - the climate files' and the output file's absolute paths, so it runs from any
   directory.
@@ -67,15 +66,15 @@ It doesn't contain the climate data. Library entries that no rotation uses
 are left out. A script can change this file and run it again; the results
 are the same as from the original files.
 
-`--resolved` also turns a MONICA 3 server request saved as a file into a
+`monica-run resolve` also turns a MONICA 3 server request saved as a file into a
 format 2 request.
 
 ---
 
-## Converting parameter files: `--convert-parameters`
+## Converting parameter files: `convert-parameters`
 
 ```sh
-monica-run --convert-parameters path/to/monica-parameters-copy
+monica-run convert-parameters path/to/monica-parameters-copy
 ```
 
 converts the parameter files of a monica-parameters directory **in place**
@@ -84,7 +83,7 @@ into format 2's names: `crops/`, `crop-residues/`, `mineral-fertilisers/`,
 The directories keep their names; in the `format2` branch the fertilizer
 directories are spelled with a *z* (`mineral-fertilizers/`,
 `organic-fertilizers/`). MONICA 4 finds a file under either name, and
-`--convert` writes the new name into the includes.
+`monica-run convert` writes the new name into the includes.
 Values keep their units (`[0.002, "d-1"]`); the descriptions of MONICA 3's
 `[value, "unit", "description"]` are left out. Work on a copy or a branch.
 
@@ -142,7 +141,7 @@ Other differences:
 | `climate.csv-options.start-date`, `end-date` | `run.start`, `run.end` |
 | `climate.csv-options.header-to-acd-names` | `climate.csv.columns` (keyed the other way round) |
 | `csv-separator`, `no-of-climate-file-header-lines` | `separator`, `header_lines` |
-| `debug?` | `run.debug` |
+| `debug?` | left out (`monica-run --log debug`) |
 | `include-file-base-path` | `include_base_path` |
 | sim.json `UseSecondaryYields`, `NitrogenResponseOn`, `UseAutomaticIrrigation`, ... | `parameters.simulation`: `use_secondary_yields`, `use_nitrogen_response`, `use_automatic_irrigation`, ... |
 | sim.json `LayerThickness`, `NumberOfLayers` | `site.layer_thickness`, `site.number_of_layers` |
@@ -197,8 +196,8 @@ Every parameter with its old names is in the
 Scripts that generate `sim.json`/`crop.json`/`site.json` or server requests
 keep working. To move them to format 2:
 
-1. Convert one generated set of files with `--convert` (or a saved request
-   with `--resolved`) and compare it with what the script writes.
+1. Convert one generated set of files with `monica-run convert` (or a saved
+   request with `monica-run resolve`) and compare it with what the script writes.
 2. Write format 2 from the script. Old names are accepted with a warning in
    between, so the switch can be made step by step.
 3. Run both and compare the results.

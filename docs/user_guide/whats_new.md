@@ -29,8 +29,9 @@ A simulation is **one file** (`"format": "monica/2"`) instead of `sim.json`, `cr
 - **A library** of crops and fertilizers by id, used by the worksteps.
 - **Several rotations with their own time ranges** (`rotations`).
 - **Left-out parameter sets are MONICA's defaults**, which are exactly its general parameters (`monica-parameters/general/*.json`) - nothing has to be included for them. The soil tables MONICA needs are built in as well.
-- **Editor support**: a JSON Schema (`monica-run --schema`) gives completion, the unit of every parameter, and the checks while typing, e.g. in VS Code.
-- **Converting**: `monica-run --convert new.jsonc sim.json` turns MONICA 3 input into one format 2 file that gives the same results; `monica-run --resolved` writes what MONICA actually runs, with every include read and every value in MONICA's units.
+- **Editor support**: a JSON Schema (`monica-run schema`) gives completion, the unit of every parameter, and the checks while typing, e.g. in VS Code.
+- **Converting**: `monica-run convert sim.json new.jsonc` turns MONICA 3 input into one format 2 file that gives the same results; `monica-run resolve` writes what MONICA actually runs, with every include read and every value in MONICA's units.
+- **A simpler command line**: `monica-run DOCUMENT` runs a simulation, with `-o FILE` and `--log LEVEL` as its only options; `convert`, `resolve`, `schema`, `reference` and `convert-parameters` are commands. Everything about the simulation is in the document: MONICA 3's `-sd`, `-ed`, `-w`, `-c`, `-s`, `-m`, `-op` and `-d` are gone, and using one is an error that names what replaces it ([command line](how_to_run/command_line.md#5-options)).
 
 See [Configuration (format 2)](configuration/overview.md) and [Converting from MONICA 3](configuration/converting_from_monica_3.md).
 

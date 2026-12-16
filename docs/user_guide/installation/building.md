@@ -11,16 +11,16 @@ MONICA 4 is written in [Odin](https://odin-lang.org). The build is driven by [pi
 
 ## 1. Ways to build
 
-| Platform | Way | Command (in `odin/`) | Result | For |
+| Platform | Way | Command (in the repository root) | Result | For |
 |----------|-----|----------------------|--------|-----|
-| Linux, Windows | pixi | `pixi run build` | all programs in `odin/build/` | everyday work |
+| Linux, Windows | pixi | `pixi run build` | all programs in `build/` | everyday work |
 | Linux, Windows | pixi, debug | `pixi run build-debug` | unoptimized, with debug information | a debugger |
 | Linux, Windows | pixi, standalone | `pixi run build-standalone` | the five release programs as single, self-contained files | releases, servers, HPC |
 | Linux, Windows | pixi, plain | `pixi run build-plain` | `monica-run` without Cap'n Proto | a quick build without vcpkg |
-| Linux | Nix | `nix build .#monica-odin` (in the repository root) | `result/bin/` | a reproducible build |
-| any | Docker | `docker build -f odin/Dockerfile -t zalfrpm/monica-odin .` (in the repository root) | an image | the server image ([Docker](../how_to_run/docker.md)) |
+| Linux | Nix | `nix build .#monica` | `result/bin/` | a reproducible build |
+| any | Docker | `docker build -f docker/Dockerfile -t zalfrpm/monica-cluster:local .` | an image | the server image ([Docker](../how_to_run/docker.md)) |
 
-All of them build the programs from `odin/cmd/`:
+All of them build the programs from `src/cmd/`:
 
 | Program | What |
 |---------|------|
@@ -36,7 +36,7 @@ All of them build the programs from `odin/cmd/`:
 Clone MONICA with its git submodules (CORE-MATH for the mathematical functions, the Cap'n Proto shim):
 
 ```bash
-git clone --recurse-submodules -b simplify_copilot https://github.com/zalf-rpm/monica.git
+git clone --recurse-submodules https://github.com/zalf-rpm/monica.git
 cd monica
 ```
 
@@ -68,11 +68,11 @@ Follow [pixi.sh](https://pixi.sh/latest/#installation):
     powershell -ExecutionPolicy ByPass -c "irm -useb https://pixi.sh/install.ps1 | iex"
     ```
 
-Open a new shell afterwards. All further commands run in the `odin/` folder of the clone; `pixi run <task>` sets up the environment on first use.
+Open a new shell afterwards. All further commands run in the root folder of the clone; `pixi run <task>` sets up the environment on first use.
 
 ### Windows: an MSVC toolchain
 
-On Windows, Odin needs the Microsoft linker and the Windows SDK libraries, which may not be redistributed and therefore can't come with pixi. If Visual Studio (or the *Build Tools for Visual Studio*) with *Desktop development with C++* is installed, nothing else is needed. Otherwise fetch a portable toolchain into `odin/msvc/` (this accepts Microsoft's license; don't redistribute it):
+On Windows, Odin needs the Microsoft linker and the Windows SDK libraries, which may not be redistributed and therefore can't come with pixi. If Visual Studio (or the *Build Tools for Visual Studio*) with *Desktop development with C++* is installed, nothing else is needed. Otherwise fetch a portable toolchain into `msvc/` (this accepts Microsoft's license; don't redistribute it):
 
 ```powershell
 pixi run setup-msvc -- --accept-license
@@ -85,26 +85,25 @@ pixi run setup-msvc -- --accept-license
 ## 4. The quick build: `monica-run` without Cap'n Proto
 
 ```bash
-cd odin
 pixi run build-plain
 ```
 
-builds `odin/build/monica-run` (`monica-run.exe` on Windows) without the Cap'n Proto shim, so vcpkg isn't needed. Everything `monica-run` does works, except reading climate or soil data from Cap'n Proto services (sturdy refs), which then gives an error.
+builds `build/monica-run` (`monica-run.exe` on Windows) without the Cap'n Proto shim, so vcpkg isn't needed. Everything `monica-run` does works, except reading climate or soil data from Cap'n Proto services (sturdy refs), which then gives an error.
 
 Check it:
 
 ```bash
 ./build/monica-run --version
 export MONICA_PARAMETERS=/path/to/monica-parameters      # Windows: set MONICA_PARAMETERS=C:\path\to\monica-parameters
-cd ../installer/format2/projects/Hohenfinow2-single-run
-../../../../odin/build/monica-run hohenfinow2.jsonc
+cd examples/format2/projects/Hohenfinow2-single-run
+../../../../build/monica-run hohenfinow2.jsonc
 ```
 
 ---
 
 ## 5. The full build: all programs
 
-The Cap'n Proto programs (and `monica-run`'s sturdy refs) call Cap'n Proto's C++ library through a small C library, the *Cap'n Proto shim*. Cap'n Proto comes from [vcpkg](https://vcpkg.io), at the version pinned in `odin/versions.json`.
+The Cap'n Proto programs (and `monica-run`'s sturdy refs) call Cap'n Proto's C++ library through a small C library, the *Cap'n Proto shim*. Cap'n Proto comes from [vcpkg](https://vcpkg.io), at the version pinned in `versions.json`.
 
 1. Clone and bootstrap vcpkg once (with its full history: the pinned baseline must be reachable):
 
@@ -128,11 +127,11 @@ The Cap'n Proto programs (and `monica-run`'s sturdy refs) call Cap'n Proto's C++
 
     ```bash
     pixi run capnp-shim       # once; the first time compiles Cap'n Proto (a few minutes)
-    pixi run build            # all programs into odin/build/
+    pixi run build            # all programs into build/
     pixi run test             # the unit tests (optional)
     ```
 
-The Cap'n Proto programs find the shim library (`libmas_capnp_dynamic_shim.so`, `mas_capnp_dynamic_shim.dll`) next to them in `odin/build/`. To build only some programs, name them: `pixi run build monica-run monica-zmq-server`.
+The Cap'n Proto programs find the shim library (`libmas_capnp_dynamic_shim.so`, `mas_capnp_dynamic_shim.dll`) next to them in `build/`. To build only some programs, name them: `pixi run build monica-run monica-zmq-server`.
 
 ### Standalone programs (as in the release packages)
 
@@ -141,7 +140,7 @@ pixi run capnp-shim-static     # the shim and ZeroMQ as static libraries (needs 
 pixi run build-standalone      # monica-run, the ZeroMQ server and proxy, the Cap'n Proto server and FBP component
 ```
 
-The programs then contain Cap'n Proto, the shim and ZeroMQ: single files that need nothing but the system's C library (on Linux glibc 2.28 or newer). `pixi run package --version <x> --parameters /path/to/monica-parameters` puts them into a release package like the downloadable one (`odin/build/dist/`); `--check` runs the examples in it afterwards.
+The programs then contain Cap'n Proto, the shim and ZeroMQ: single files that need nothing but the system's C library (on Linux glibc 2.28 or newer). `pixi run package --version <x> --parameters /path/to/monica-parameters` puts them into a release package like the downloadable one (`build/dist/`); `--check` runs the examples in it afterwards.
 
 ---
 
@@ -149,14 +148,14 @@ The programs then contain Cap'n Proto, the shim and ZeroMQ: single files that ne
 
 | Task | Does |
 |------|------|
-| `pixi run build [programs]` | builds into `odin/build/`, optimized (`-o:speed`); `--opt <level>` for another level |
+| `pixi run build [programs]` | builds into `build/`, optimized (`-o:speed`); `--opt <level>` for another level |
 | `pixi run build-debug` | unoptimized, with debug information |
 | `pixi run build-plain` | `monica-run` without Cap'n Proto |
 | `pixi run capnp-shim` / `capnp-shim-static` | the Cap'n Proto shim, as a shared or a static library |
 | `pixi run build-standalone` | the self-contained release programs |
 | `pixi run package` | a release package from them |
 | `pixi run test` | the unit tests |
-| `pixi run clean` | removes `odin/build/` and the shim's build folders |
+| `pixi run clean` | removes `build/` and the shim's build folders |
 | `pixi run odin -- <args>` | the pinned Odin compiler, e.g. `pixi run odin -- version` |
 
 ---
@@ -166,7 +165,7 @@ The programs then contain Cap'n Proto, the shim and ZeroMQ: single files that ne
 With [Nix](https://nixos.org) and flakes enabled, in the repository root:
 
 ```bash
-nix build .#monica-odin      # or just: nix build
+nix build .#monica      # or just: nix build
 ./result/bin/monica-run --version
 ```
 
@@ -177,10 +176,10 @@ Nix builds everything - Odin, ZeroMQ, Cap'n Proto, the shim, CORE-MATH - from pi
 ## 8. Docker
 
 ```bash
-docker build -f odin/Dockerfile -t zalfrpm/monica-odin .
+docker build -f docker/Dockerfile -t zalfrpm/monica-cluster:local .
 ```
 
-Run it in the repository root: the build needs `docker/` as well as `odin/`. It builds the checked-out sources (including the submodules) on Debian. How to run the image: [Running MONICA in Docker](../how_to_run/docker.md).
+Run it in the repository root: the build needs `docker/` as well as `src/` and `vendor/`. It builds the checked-out sources (including the submodules) on Debian. How to run the image: [Running MONICA in Docker](../how_to_run/docker.md).
 
 ---
 
@@ -188,5 +187,5 @@ Run it in the repository root: the build needs `docker/` as well as `odin/`. It 
 
 - **CPU with FMA.** CORE-MATH, which MONICA uses for every exponential, logarithm, power, ..., is built with FMA instructions, so the programs need an x86-64 CPU from about 2013 on.
 - **The same results everywhere.** MONICA's own code is built without fast-math and without FMA contraction, and every transcendental function comes from CORE-MATH (correctly rounded). So a simulation gives the same numbers on Linux and Windows, optimized and unoptimized - and the same as MONICA 3 (the C++ version), which the project's CI checks on every change.
-- **Pinned versions.** The Odin compiler, ZeroMQ, Cap'n Proto and vcpkg's baseline are pinned in `odin/versions.json`; pixi's tools in `odin/pixi.lock`.
-- **More detail** for developers: [how-to-build.md](https://github.com/zalf-rpm/monica/blob/simplify_copilot/odin/how-to-build.md) in the repository.
+- **Pinned versions.** The Odin compiler, ZeroMQ, Cap'n Proto and vcpkg's baseline are pinned in `versions.json`; pixi's tools in `pixi.lock`.
+- **More detail** for developers: [how-to-build.md](https://github.com/zalf-rpm/monica/blob/main/docs/how-to-build.md) in the repository.

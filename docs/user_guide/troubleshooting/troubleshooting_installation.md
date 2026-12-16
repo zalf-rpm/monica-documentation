@@ -50,7 +50,7 @@ This page covers common problems with MONICA 4's release packages, building from
 
 ??? warning "Configuration and parameters"
 
-    MONICA checks a document before it runs anything, and names the place of each problem: the file with line and column for syntax errors, the path in the document (`site.latitude`, `library.crops.WW.species`) for everything else. To see what MONICA makes of a document, write the resolved version: `monica-run --resolved resolved.jsonc doc.jsonc`. An editor with the format 2 JSON Schema shows most problems while typing ([command line](../how_to_run/command_line.md#4-converting-and-inspecting)).
+    MONICA checks a document before it runs anything, and names the place of each problem: the file with line and column for syntax errors, the path in the document (`site.latitude`, `library.crops.WW.species`) for everything else. To see what MONICA makes of a document, write the resolved version: `monica-run resolve doc.jsonc resolved.jsonc`. An editor with the format 2 JSON Schema shows most problems while typing ([command line](../how_to_run/command_line.md#4-commands-converting-and-inspecting)).
 
     ---
 
@@ -74,7 +74,7 @@ This page covers common problems with MONICA 4's release packages, building from
 
     **Cause:** An older name - from MONICA 3, or from an earlier format 2 version.
 
-    **Fix:** None needed, the value is used. To get rid of the warning, rename the key, or convert old files once: `monica-run --convert new.jsonc sim.json`.
+    **Fix:** None needed, the value is used. To get rid of the warning, rename the key, or convert old files once: `monica-run convert sim.json new.jsonc`.
 
     ---
 
@@ -116,7 +116,7 @@ This page covers common problems with MONICA 4's release packages, building from
 
     **Cause:** The climate file doesn't cover the simulation period (`run.start` to `run.end`), or days are missing in between.
 
-    **Fix:** Shorten the period (`-sd`, `-ed` or `run`), or complete the file.
+    **Fix:** Shorten the period (`run.start`, `run.end`), or complete the file.
 
     ---
 
@@ -172,7 +172,7 @@ This page covers common problems with MONICA 4's release packages, building from
 
     ---
 
-    **Error:** submodule folders are empty (`mas_cpp_misc`, `odin/support/capnp`)
+    **Error:** submodule folders are empty (`vendor/mas_cpp_misc`, `src/support/capnp`, `monica-parameters`)
 
     **Fix:** `git submodule update --init --recursive`.
 
@@ -227,7 +227,7 @@ This page covers common problems with MONICA 4's release packages, building from
 
     **Error:** building the image fails
 
-    **Fix:** Build in the repository root with the submodules checked out: `docker build -f odin/Dockerfile -t zalfrpm/monica-odin .`. The build needs network access (it downloads Cap'n Proto and the Odin compiler) and a few GB of disk space.
+    **Fix:** Build in the repository root with the submodules checked out: `docker build -f docker/Dockerfile -t zalfrpm/monica-cluster:local .`. The build needs network access (it downloads Cap'n Proto and the Odin compiler) and a few GB of disk space.
 
     ---
 
@@ -266,7 +266,7 @@ This page covers common problems with MONICA 4's release packages, building from
 
     **Error:** results come back with errors
 
-    The result's `errors` say what is wrong with the request, as `monica-run` would for a file. Run the same request with `monica-run` to look at it more closely: save it as a file and run `monica-run --resolved check.jsonc request.json`.
+    The result's `errors` say what is wrong with the request, as `monica-run` would for a file. Run the same request with `monica-run` to look at it more closely: save it as a file and run `monica-run resolve request.json check.jsonc`.
 
     ---
 
@@ -292,7 +292,7 @@ This page covers common problems with MONICA 4's release packages, building from
     - the operating system and its version,
     - how MONICA was installed (release package, built from source, Docker, ...),
     - the complete command and the complete messages,
-    - the document - best the resolved one (`monica-run --resolved resolved.jsonc doc.jsonc`), which contains everything MONICA read,
+    - the document - best the resolved one (`monica-run resolve doc.jsonc resolved.jsonc`), which contains everything MONICA read,
     - for Docker, Singularity or HPC: the container or job logs.
 
     Report problems on [GitHub](https://github.com/zalf-rpm/monica/issues).

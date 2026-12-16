@@ -54,7 +54,7 @@ A sowing workstep names the crop by its id:
 The same crop can be sown in several cultivation methods and rotations. A crop can also be given inline in the sowing, `"crop": {"is_winter_crop": true, "species": {...}, "cultivar": {...}, "residue": {...}}`.
 
 !!! note "MONICA 3"
-    In MONICA 3 the crops were the `crops` object of `crop.json` (`"cropParams": {"species": ..., "cultivar": ...}`, `"residueParams": ...`), included with `["include-from-file", "..."]` and referenced with `["ref", "crops", "WW"]`. `monica-run --convert` turns such files into a format 2 document; see [Converting from MONICA 3](../../user_guide/configuration/converting_from_monica_3.md).
+    In MONICA 3 the crops were the `crops` object of `crop.json` (`"cropParams": {"species": ..., "cultivar": ...}`, `"residueParams": ...`), included with `["include-from-file", "..."]` and referenced with `["ref", "crops", "WW"]`. `monica-run convert` turns such files into a format 2 document; see [Converting from MONICA 3](../../user_guide/configuration/converting_from_monica_3.md).
 
 ## Parameter loading
 
@@ -68,7 +68,7 @@ When a sowing workstep sows `WW`, MONICA
 
 The species and cultivar parameters must be compatible. For example, lists describing developmental stages or crop organs must have matching lengths where required.
 
-`monica-run --resolved resolved.jsonc sim.jsonc` writes the document MONICA runs, with every include read and every override applied, so the crop's final parameters can be checked.
+`monica-run resolve sim.jsonc resolved.jsonc` writes the document MONICA runs, with every include read and every override applied, so the crop's final parameters can be checked.
 
 ---
 

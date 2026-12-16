@@ -3,19 +3,17 @@
 ## `run`: the simulation period
 
 ```jsonc
-"run": {"start": "1991-01-01", "end": "1997-12-31", "debug": false}
+"run": {"start": "1991-01-01", "end": "1997-12-31"}
 ```
 
 | Key | Value | Default |
 |---|---|---|
 | `start` | the first day, `"YYYY-MM-DD"` | the first day of the climate data |
 | `end` | the last day | the last day of the climate data |
-| `debug` | `true`: MONICA prints debug messages | `false` |
 
-Without `run`, MONICA simulates every day the climate data has. The command
-line options `-sd`/`--start-date` and `-ed`/`--end-date` of `monica-run`
-replace `start` and `end`. (In MONICA 3 they were the `start-date` and
-`end-date` of `climate.csv-options`.)
+Without `run`, MONICA simulates every day the climate data has. (In MONICA 3
+the period was the `start-date` and `end-date` of `climate.csv-options`, or
+`monica-run`'s `-sd` and `-ed`, which MONICA 4 no longer has.)
 
 The days from `start` to `end` must all be in the climate data; a missing day
 is an error that names it.

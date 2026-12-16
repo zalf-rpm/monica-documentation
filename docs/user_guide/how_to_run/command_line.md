@@ -54,7 +54,7 @@ Paths in a document - the climate files, the output file, included files - are r
 monica-run sim.json
 ```
 
-MONICA converts them to a format 2 document first and runs that, with the same results as MONICA 3. To move to format 2 for good, convert them once with `--convert` ([below](#4-converting-and-inspecting)). A server request saved as a file (`"type": "Env"`) runs the same way.
+MONICA converts them to a format 2 document first and runs that, with the same results as MONICA 3. To move to format 2 for good, convert them once with `monica-run convert` ([below](#4-commands-converting-and-inspecting)). A server request saved as a file (`"type": "Env"`) runs the same way.
 
 ### Files with comments: `.jsonc`
 
@@ -84,22 +84,24 @@ Messages - errors and warnings - go to standard error, so they never end up in t
 
 ---
 
-## 4. Converting and inspecting
+## 4. Commands: converting and inspecting
+
+Besides running a simulation, `monica-run` has five commands. Each reads its input first and writes its output second, and runs no simulation:
 
 | Command | Does |
 |---------|------|
-| `monica-run --convert new.jsonc sim.json` | converts `sim.json` with its `crop.json` and `site.json` into one format 2 document, `new.jsonc`, and stops. The new document gives the same results. |
-| `monica-run --resolved resolved.jsonc doc.jsonc` | writes the document MONICA actually runs and stops: every include read, every `override` applied, library ids replaced, old names renamed, the command-line options applied, all values in MONICA's units. Works for format 2 documents, `sim.json` and saved requests. |
-| `monica-run --schema monica-format2.schema.json` | writes the JSON Schema of format 2, for editors (completion, units, checks while typing) |
-| `monica-run --reference reference.md` | writes the reference of every format 2 parameter, its value, unit and old names (Markdown) |
-| `monica-run --convert-parameters DIR` | converts the parameter files in `DIR` (crops, crop residues, fertilizers, general; e.g. a copy of monica-parameters) to format 2 names, in place |
+| `monica-run convert sim.json new.jsonc` | converts `sim.json` with its `crop.json` and `site.json` into one format 2 document, `new.jsonc`. The new document gives the same results. |
+| `monica-run resolve doc.jsonc resolved.jsonc` | writes the document MONICA actually runs: every include read, every `override` applied, library ids replaced, old names renamed, all values in MONICA's units. Works for format 2 documents, `sim.json` and saved requests. |
+| `monica-run schema monica-format2.schema.json` | writes the JSON Schema of format 2, for editors (completion, units, checks while typing) |
+| `monica-run reference reference.md` | writes the reference of every format 2 parameter, its value, unit and old names (Markdown) |
+| `monica-run convert-parameters DIR` | converts the parameter files in `DIR` (crops, crop residues, fertilizers, general; e.g. a copy of monica-parameters) to format 2 names, in place |
 
-`--convert` keeps the old files' explanations (`"__..."` keys) as comments and warns about every value whose meaning needed a guess. `--resolved` is the best way to check what a document really means: the output is a complete, self-contained format 2 document that can be run again (with the climate files as absolute paths, so from any folder), compared or changed by a script.
+`convert` keeps the old files' explanations (`"__..."` keys) as comments and warns about every value whose meaning needed a guess. `resolve` is the best way to check what a document really means: the output is a complete, self-contained format 2 document that can be run again (with the climate files as absolute paths, so from any folder), compared or changed by a script.
 
 ```bash
-monica-run --convert hohenfinow2.jsonc old-format/sim.json
+monica-run convert old-format/sim.json hohenfinow2.jsonc
 monica-run hohenfinow2.jsonc
-monica-run --resolved check.jsonc hohenfinow2.jsonc
+monica-run resolve hohenfinow2.jsonc check.jsonc
 ```
 
 ---
@@ -107,37 +109,32 @@ monica-run --resolved check.jsonc hohenfinow2.jsonc
 ## 5. Options
 
 ```
-monica-run [options] path-to-document
+monica-run [--log LEVEL] [-o FILE] DOCUMENT
+monica-run COMMAND ...
 ```
 
-| Option | Long option | Description |
-|--------|-------------|-------------|
-| `-h` | `--help` | show the options |
-| `-v` | `--version` | show the version |
-| `-d` | `--debug` | debug output; also shows the warnings of reading the parameter sets |
-| `-sd DATE` | `--start-date DATE` | start the simulation on this day (`YYYY-MM-DD`) instead of the document's `run.start` |
-| `-ed DATE` | `--end-date DATE` | end it on this day instead of `run.end` |
-| `-o FILE` | `--path-to-output-file FILE` | write the results to `FILE` |
-| `-w FILE` | `--path-to-climate FILE` | read the weather from `FILE` instead of the document's climate files |
-| `-r FILE` | `--resolved FILE` | write the resolved document to `FILE` and stop (see above) |
-| | `--convert FILE` | convert `sim.json` (+ `crop.json`, `site.json`) to the format 2 document `FILE` and stop |
-| | `--schema FILE` | write format 2's JSON Schema and stop |
-| | `--reference FILE` | write format 2's parameter reference (Markdown) and stop |
-| | `--convert-parameters DIR` | convert a parameter directory to format 2 names, in place, and stop |
-| `-c FILE` | `--path-to-crop FILE` | MONICA 3 files only: use this `crop.json` instead of the one `sim.json` names |
-| `-s FILE` | `--path-to-site FILE` | MONICA 3 files only: use this `site.json` instead |
-| `-m` | `--write-multiple-output-files` | old: a file per event; prints a warning. Use `"file_per_event": true` in the `output` section. |
-| `-op DIR` | `--path-to-output DIR` | old, kept for compatibility; doesn't change where the output file goes. Use `-o` or `output.file`. |
+| Option | Description |
+|--------|-------------|
+| `-o FILE` | write the results to `FILE` (relative to the current folder) instead of the document's `output.file` |
+| `--log LEVEL` | what MONICA says on standard error: `debug`, `info`, `warning` (the default) or `error`. `--log debug` adds what a run does: the files included, the climate data, the simulated period and every workstep applied |
+| `-h`, `--help` | show the options and commands |
+| `-v`, `--version` | show the version |
 
-Without any argument, `monica-run` shows the options. `-sd`, `-ed`, `-d` and `-w` also work with `--resolved`: the resolved document contains them.
+Without any argument, `monica-run` shows the options. Warnings are always shown.
+
+Everything about the simulation is in the document. MONICA 3's options that changed it are gone; using one is an error that names its replacement:
+
+| MONICA 3 option | In MONICA 4 |
+|---|---|
+| `-sd`, `-ed` (`--start-date`, `--end-date`) | `run.start`, `run.end` in the document |
+| `-w` (`--path-to-climate`) | `climate.files` in the document |
+| `-c`, `-s` (`--path-to-crop`, `--path-to-site`) | the `crop.json` and `site.json` that `sim.json` names (or the format 2 document's `rotation` and `site`) |
+| `-m` (`--write-multiple-output-files`) | `"file_per_event": true` in the `output` section |
+| `-op` (`--path-to-output`) | the folder is part of `output.file`, or `-o FILE` |
+| `-d` (`--debug`) | `--log debug` |
+| `-r`/`--resolved`, `--convert`, `--schema`, `--reference`, `--convert-parameters` | the commands above (note: input first, output second) |
 
 ### Examples
-
-Run only 1995:
-
-```bash
-monica-run -sd 1995-01-01 -ed 1995-12-31 hohenfinow2.jsonc
-```
 
 Write the results to another file:
 
@@ -145,16 +142,22 @@ Write the results to another file:
 monica-run -o results/run1.csv hohenfinow2.jsonc
 ```
 
-Run the same document with another weather file:
+See what MONICA does, day by day:
 
 ```bash
-monica-run -w climate-warmer.csv -o warmer.csv hohenfinow2.jsonc
+monica-run --log debug hohenfinow2.jsonc
 ```
 
-Run MONICA 3 files with another crop rotation:
+Run only 1995, or with another weather file: change `run` or `climate.files` in a copy of the document - by hand or with a script. A script that writes one document per scenario is the usual way to run many variants:
 
-```bash
-monica-run -c crop-rotation2.json sim.json
+```python
+import json, json5, subprocess  # pip install json5 (reads .jsonc)
+doc = json5.load(open("hohenfinow2.jsonc"))
+doc["run"] = {"start": "1995-01-01", "end": "1995-12-31"}
+doc["climate"]["files"] = "climate-warmer.csv"
+doc["output"]["file"] = "warmer.csv"
+json.dump(doc, open("warmer.json", "w"), indent=2)   # in the same folder: the relative paths stay valid
+subprocess.run(["monica-run", "warmer.json"], check=True)
 ```
 
 ---
@@ -211,4 +214,4 @@ monica-module from-sim sim.json input.json       # the soil temperature input fr
 
 ## 9. Converting HERMES files
 
-The Python converter `monica-ini-to-json`, which turns a HERMES `monica.ini` with its weather files into MONICA 3 files, is part of MONICA 3 ([MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/user_guide/how_to_run/command_line/#8-converting-hermes-configuration-to-monica-json)). Its result runs with MONICA 4 as it is, and `monica-run --convert` turns it into a format 2 document.
+The Python converter `monica-ini-to-json`, which turns a HERMES `monica.ini` with its weather files into MONICA 3 files, is part of MONICA 3 ([MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/user_guide/how_to_run/command_line/#8-converting-hermes-configuration-to-monica-json)). Its result runs with MONICA 4 as it is, and `monica-run convert` turns it into a format 2 document.
