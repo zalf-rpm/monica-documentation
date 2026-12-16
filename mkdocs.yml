@@ -39,6 +39,55 @@ markdown_extensions:
   - attr_list
   - md_in_html
 
+plugins:
+  - search
+  # llms.txt (https://llmstxt.org) for AI agents, and a Markdown copy of every
+  # page it lists (index.md next to index.html). No llms-full.txt: all pages
+  # together are 800 KB, too much for an agent; agents.md is the short version.
+  - llmstxt:
+      base_url: https://zalf-rpm.github.io/monica-documentation/latest/
+      markdown_description: |
+        MONICA is a process-based agro-ecosystem model: crop growth, soil water,
+        nitrogen and carbon dynamics of a field in daily time steps. This is the
+        documentation of MONICA 4, which reads one JSON document per simulation
+        ("format 2", `"format": "monica/2"`) and is run with `monica-run`.
+        AI agents: start with "MONICA for AI agents" - how to write, check and run
+        a simulation document, the rules that prevent most errors, and where to
+        look up every key. MONICA 3 (C++, sim.json + crop.json + site.json) is
+        documented at https://zalf-rpm.github.io/monica-documentation/3.7/
+      sections:
+        Start here:
+          - agents.md: "MONICA for AI agents: write, check and run a simulation document; the common mistakes"
+          - index.md: What MONICA is
+          - user_guide/whats_new.md: What changed from MONICA 3 to MONICA 4
+        Configuration (format 2):
+          - user_guide/configuration/overview.md: The document, includes, units, defaults, where the parameters are found
+          - user_guide/configuration/run_and_climate.md: The simulation period and the weather files (CSV options, column mapping, units)
+          - user_guide/configuration/site_and_soil.md: Site, soil profile and layers
+          - user_guide/configuration/parameters.md: The model parameter sets
+          - user_guide/configuration/rotations_and_worksteps.md: Crops, fertilizers, rotations and every workstep
+          - user_guide/configuration/outputs.md: Output events, columns, aggregation, calculations, the output ids
+          - user_guide/configuration/modules.md: Exchangeable process modules (experimental)
+          - user_guide/configuration/converting_from_monica_3.md: Converting MONICA 3 files
+        Running MONICA:
+          - user_guide/how_to_run/command_line.md: monica-run, its commands and options
+          - user_guide/installation/release_packages.md: The release packages
+          - user_guide/how_to_run/docker.md: The Docker image
+          - user_guide/advanced/monica_server.md: MONICA as a ZeroMQ or Cap'n Proto server
+          - user_guide/troubleshooting/troubleshooting_installation.md: Errors and how to fix them
+        Parameter reference:
+          - parameters/format2_reference.md: Every key of format 2 with its type, unit, default and old names
+          - parameters/overview.md: The meaning of the model parameters
+          - parameters/crop_parameters/*.md
+          - parameters/soil_parameters/*.md
+          - parameters/management_parameters/*.md
+          - parameters/general_parameters/*.md
+        Optional:
+          - model_science/soil_processes/*.md
+          - model_science/crop_processes/*.md
+          - model_testing_and_applications.md
+          - references/publications.md
+
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
   - javascripts/tablesort.js
@@ -47,6 +96,7 @@ extra_javascript:
 
 nav:
   - Overview: index.md
+  - For AI agents: agents.md
   - User Guide:
       - Overview: user_guide/overview.md
       - What's new in MONICA 4: user_guide/whats_new.md

@@ -5,6 +5,8 @@ This repository hosts the documentation site for MONICA.
 You can view the live site here: https://zalf-rpm.github.io/monica-documentation/
 
 MONICA (Model for Nitrogen and Carbon Dynamics in Agro-Ecosystems) is a dynamic, process-based simulation model which describes transport and biochemical turnover of carbon, nitrogen, and water in agro-ecosystems on a daily time step.
+**AI agents:** start with the page [MONICA for AI agents](https://zalf-rpm.github.io/monica-documentation/latest/agents/) (source: [`docs/agents.md`](docs/agents.md)), or the index [`llms.txt`](https://zalf-rpm.github.io/monica-documentation/llms.txt) ([llmstxt.org](https://llmstxt.org)), which links a Markdown version of every page. Both are generated with the site (the `llmstxt` plugin in `mkdocs.yml`).
+
 The documentation is built using [MkDocs](https://www.mkdocs.org/) with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
 
 ## Getting started (local development)
@@ -20,7 +22,7 @@ git clone https://github.com/zalf-rpm/monica-documentation.git
 
 ### Install dependencies
 ```
-pip install mkdocs-material
+pip install mkdocs-material mkdocs-llmstxt
 ```
 
 ### Serve locally

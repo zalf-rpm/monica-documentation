@@ -18,6 +18,12 @@
     **[MONICA 3 documentation](https://zalf-rpm.github.io/monica-documentation/3.7/)**
     (also in the version selector at the top of each page).
 
+!!! tip "For AI agents"
+    [MONICA for AI agents](agents.md) is a compact guide to writing, checking
+    and running MONICA 4 simulations, and
+    [`llms.txt`](https://zalf-rpm.github.io/monica-documentation/llms.txt)
+    indexes the Markdown versions of all pages.
+
 ## Introduction
 
 This site is the official documentation of the MONICA model.
