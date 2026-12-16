@@ -67,6 +67,7 @@ plugins:
           - user_guide/configuration/parameters.md: The model parameter sets
           - user_guide/configuration/rotations_and_worksteps.md: Crops, fertilizers, rotations and every workstep
           - user_guide/configuration/outputs.md: Output events, columns, aggregation, calculations, the output ids
+          - user_guide/configuration/intercropping.md: Two crops on one field (research extension - light competition and soil water only)
           - user_guide/configuration/modules.md: Exchangeable process modules (experimental)
           - user_guide/configuration/converting_from_monica_3.md: Converting MONICA 3 files
         Running MONICA:
@@ -87,6 +88,9 @@ plugins:
           - model_science/crop_processes/*.md
           - model_testing_and_applications.md
           - references/publications.md
+
+extra_css:
+  - stylesheets/extra.css
 
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
@@ -116,6 +120,7 @@ nav:
           - Model parameters: user_guide/configuration/parameters.md
           - Library, rotations and worksteps: user_guide/configuration/rotations_and_worksteps.md
           - Outputs: user_guide/configuration/outputs.md
+          - Intercropping (research extension): user_guide/configuration/intercropping.md
           - Modules (Crop2ML, experimental): user_guide/configuration/modules.md
           - Converting from MONICA 3: user_guide/configuration/converting_from_monica_3.md
       - Advanced and Distributed Execution:

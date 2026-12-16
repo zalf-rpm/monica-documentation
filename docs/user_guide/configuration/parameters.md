@@ -85,7 +85,9 @@ and options of worksteps and outputs have plain names (`export`,
 | `use_vernalization_factor_fix` | `false` | the corrected vernalization factor |
 
 Intercropping (`crop_module.intercropping`) has `use_intercropping`,
-`use_auto_ph_reduction`, `use_sequential_water_use` and `use_two_way_sync`.
+`use_auto_ph_reduction`, `use_sequential_water_use`, `use_two_way_sync` and
+`use_shared_water_use`; see [Intercropping](intercropping.md) (a research
+extension).
 
 ### Soil moisture
 

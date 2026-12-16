@@ -1,0 +1,19 @@
+/* "Research extension": an addition for scientific studies that isn't part of
+   MONICA's core model (intercropping, ...). Usage: !!! research "Research extension" */
+:root {
+  --md-admonition-icon--research: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2v2h1v6.17L3.3 18.4A2.4 2.4 0 0 0 5.4 22h13.2a2.4 2.4 0 0 0 2.1-3.6L16 10.17V4h1V2H7m3 2h4v6.7l1.6 2.8H8.4l1.6-2.8V4Z"/></svg>');
+}
+.md-typeset .admonition.research,
+.md-typeset details.research {
+  border-color: rgb(124, 77, 255);
+}
+.md-typeset .research > .admonition-title,
+.md-typeset .research > summary {
+  background-color: rgba(124, 77, 255, 0.1);
+}
+.md-typeset .research > .admonition-title::before,
+.md-typeset .research > summary::before {
+  background-color: rgb(124, 77, 255);
+  -webkit-mask-image: var(--md-admonition-icon--research);
+          mask-image: var(--md-admonition-icon--research);
+}

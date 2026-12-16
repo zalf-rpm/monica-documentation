@@ -356,6 +356,11 @@ More: [Troubleshooting](user_guide/troubleshooting/troubleshooting_installation.
   `zalfrpm/monica-cluster` take format 2 documents as requests and send the
   results back as JSON. [MONICA servers](user_guide/advanced/monica_server.md),
   [Docker](user_guide/how_to_run/docker.md).
+- **Two crops on one field:** `intercrops` ([Intercropping](user_guide/configuration/intercropping.md)).
+  It is a *research extension*: only light competition and the soil water
+  are coupled, nitrogen and everything else is simulated per crop. Use it
+  only when asked for intercropping, set `k_t` and `k_s`, and report its
+  limits with the results.
 - **MONICA 3 files:** `monica-run sim.json` runs them;
   `monica-run convert sim.json new.jsonc` converts them into one format 2
   document. [Converting from MONICA 3](user_guide/configuration/converting_from_monica_3.md)
