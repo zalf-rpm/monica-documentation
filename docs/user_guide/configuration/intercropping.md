@@ -101,10 +101,10 @@ A complete example, the MONICA 3 example `sim-min-ic` in format 2:
 in MONICA's repository.
 
 !!! warning "`k_t` and `k_s` are required"
-    The extinction coefficients have no useful default (0). Without them the
-    crops intercept no light once both are in the field, and the outputs
-    become `NaN`. Give both, e.g. `k_t: 0.8`, `k_s: 0.6` as in Yu et al.
-    (2024).
+    The extinction coefficients have no default: they depend on the two
+    crops. Without them (or with 0) MONICA stops with an error. Yu et al.
+    (2024) give `k_t: 0.8`, `k_s: 0.6` for winter wheat with soybean; for
+    other crop pairs they have to be determined.
 
 ---
 
@@ -114,7 +114,7 @@ in MONICA's repository.
 
 | Key | Default | Description |
 |---|---|---|
-| `k_t`, `k_s` | `0` | the light extinction coefficients of the taller and the smaller crop; required |
+| `k_t`, `k_s` | none | the light extinction coefficients of the taller and the smaller crop; required (> 0) |
 | `use_intercropping` | `false` | the smaller crop's maximum height is reduced by `ph_reduction` while the other crop is taller |
 | `ph_reduction` | `0.5` | (0-1) sets the lower part of the taller crop's canopy that shares the light with the smaller crop: `ph_reduction` × (smaller height / taller height) of its LAI; with `use_intercropping` also the smaller crop's reduced maximum height (its maximum height × `ph_reduction`) |
 | `use_auto_ph_reduction` | `true` | `ph_reduction` is computed from the first crop's development (its temperature sums) when the second crop is sown |
