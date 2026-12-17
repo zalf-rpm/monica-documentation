@@ -42,7 +42,11 @@ What the converter does:
   never read as `x-...` keys, with a warning (switched-off keys such as
   `"_key"` or `"1 key"` too);
 - rewrites the paths (climate files, output file) so they are relative to the
-  new document.
+  new document;
+- keeps MONICA 3's output names (`Yield`, `Mois`, ...) and switches them on
+  with `"library": {"outputs": {"include": "monica:monica3"}}`: in format 2
+  they are a set to include, next to the readable names (`crop.yield`,
+  `soil.moisture`, ...), see [Outputs](outputs.md#monica-3s-names-monicamonica3).
 
 ---
 
@@ -122,7 +126,8 @@ Other differences:
 | Switches | `FrostKillOn`, `__enable_..._fix__`, `__disable_daily_root_biomass_to_soil__`, ... | `use_frost_kill`, `use_..._fix`, `use_daily_root_biomass_to_soil` (inverted), ... |
 | Units | mostly ignored | checked; converted where possible, an error where not |
 | Unknown keys | ignored | an error (in format 2); the converter keeps them as `x-...` |
-| Unknown output ids | left out silently | left out with a message |
+| Output names | MONICA 3's (`Yield`, `Mois`) | readable names (`crop.yield`, `soil.moisture`); MONICA 3's with `{"include": "monica:monica3"}` |
+| Unknown output names | left out silently | left out with a message |
 | Comments | `"__key"` entries | `//` comments in `.jsonc` files; a `.json` file must be strict JSON |
 | Includes | `["include-from-file", path]` anywhere, `["ref", ...]` | `{"include": path}` for parameter sets and sections, ids into `library` |
 | Climate columns | `header-to-acd-names`: file column -> element | `columns`: element -> file column; units and calculations per column |

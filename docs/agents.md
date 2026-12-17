@@ -138,11 +138,13 @@ and three output tables. Save it as `sim.jsonc` next to `climate.csv`.
     "file": "sim-out.csv",
     "file_per_event": true,
     "events": [
-      {"event": "crop", "columns": ["Crop", ["Date|sowing", "FIRST"], ["Date|harvest", "LAST"],
-                                     ["Yield", "LAST"], ["AbBiom", "MAX"], ["TraDef", "AVG"], ["NDef", "AVG"]]},
-      {"event": "yearly", "columns": ["Year", ["Precip", "SUM"], ["Act_ET", "SUM"], ["Recharge", "SUM"], ["NLeach", "SUM"]]},
-      {"event": "daily", "columns": ["Date", "Crop", "Stage", "LAI", "AbBiom",
-                                     ["Mois", {"depth": [0, 0.3]}], ["NO3", {"depth": [0, 0.9, "INT"]}]]}
+      {"event": "crop", "columns": ["crop.name", ["date|sowing", "FIRST"], ["date|harvest", "LAST"],
+                                     ["crop.yield", "LAST"], ["crop.aboveground_biomass", "MAX"],
+                                     ["crop.water_stress", "AVG"], ["crop.n_stress", "AVG"]]},
+      {"event": "yearly", "columns": ["date.year", ["weather.precipitation", "SUM"], ["water.et_actual", "SUM"],
+                                      ["water.recharge", "SUM"], ["nitrogen.leaching", "SUM"]]},
+      {"event": "daily", "columns": ["date", "crop.name", "crop.stage", "crop.lai", "crop.aboveground_biomass",
+                                     ["soil.moisture", {"depth": [0, 0.3]}], ["soil.no3", {"depth": [0, 0.9, "INT"]}]]}
     ]
   }
 }
@@ -161,11 +163,11 @@ The run writes `sim-out_crop.csv`, `sim-out_yearly.csv` and
 `sim-out_daily.csv`. `sim-out_crop.csv`:
 
 ```text
-Crop,sowing,harvest,Yield,AbBiom,TraDef,NDef
-[],[],[],[kgDM ha-1],[kgDM ha-1],[0;1],[0;1]
-wheat/winter wheat,1991-10-01,1992-07-23,2746.4,13390.3,0.93798,0.998736
-maize/silage maize,1993-04-25,1993-09-20,1106.2,1188.7,0.958121,1
-wheat/winter wheat,1993-10-01,1994-07-24,6299.2,16048.2,0.974141,0.932393
+crop.name,sowing,harvest,crop.yield,crop.aboveground_biomass,crop.water_stress,crop.n_stress
+[],[],[],[kgDM ha-1],[kgDM ha-1],[0-1],[0-1]
+wheat/winter wheat,1991-10-01,1992-07-23,2746.39,13390.3,0.0620436,0.001264
+maize/silage maize,1993-04-25,1993-09-20,1106.19,1188.7,0.0415758,0
+wheat/winter wheat,1993-10-01,1994-07-24,6299.16,16048.2,0.0258136,0.0676075
 ...
 ```
 
@@ -202,7 +204,7 @@ Every key and its unit: [format 2 reference](parameters/format2_reference.md).
   file must be strict JSON.
 - Names are **snake_case** (`is_winter_crop`, `organic_carbon`). Values that
   are names keep their spelling: workstep types (`"Sowing"`,
-  `"MineralFertilization"`), output ids (`"Yield"`, `"Mois"`), climate
+  `"MineralFertilization"`), output names (`"crop.yield"`, `"soil.moisture"`), climate
   elements (`"tmin"`). *Fertilizer* with a *z*.
 - **Unknown keys are errors** (with a "did you mean"). Don't invent keys:
   take them from the [format 2 reference](parameters/format2_reference.md) or
@@ -286,13 +288,20 @@ Every key and its unit: [format 2 reference](parameters/format2_reference.md).
 - An event is `"daily"`, `"monthly"`, `"yearly"`, `"crop"` (sowing to
   harvest), `"run"`, a date pattern (`"xxxx-06-30"`), or a workstep or crop
   event (`"Harvest"`, `"anthesis"`, `"maturity"`).
-- Over a period, give each column an aggregation: `["Precip", "SUM"]` for
+- Over a period, give each column an aggregation: `["weather.precipitation", "SUM"]` for
   fluxes, `"AVG"` (the default), `"MAX"`, `"FIRST"`/`"LAST"` for texts and
-  states (`["Yield", "LAST"]`, `["Date", "LAST"]`).
-- Values per soil layer (`Mois`, `NO3`, `STemp`, `SOC`, ...) need layers
-  (`["Mois", [1, 3]]`, from 1) or a depth (`["Mois", {"depth": [0, 0.3]}]`);
+  states (`["crop.yield", "LAST"]`, `["date", "LAST"]`).
+- Values per soil layer (`soil.moisture`, `soil.no3`, `soil.temperature`, `soil.soc`, ...) need layers
+  (`["soil.moisture", [1, 3]]`, from 1) or a depth (`["soil.moisture", {"depth": [0, 0.3]}]`);
   without, they are 0 and MONICA warns.
-- Output ids are case-sensitive. An unknown one is left out with a message
+- Use the readable output names (`crop.lai`, `water.et_actual`). MONICA 3's
+  names (`LAI`, `Act_ET`, `Mois`) work only with `"library": {"outputs":
+  {"include": "monica:monica3"}}`; without it MONICA leaves them out and
+  names the readable one on stderr.
+- **The stresses** (`crop.water_stress`, `crop.n_stress`, ...) are 0 = no
+  stress, 1 = the process stops - the opposite of MONICA 3's factors
+  (`TraDef`, `NDef`: 1 = no stress).
+- Output names are case-sensitive. An unknown one is left out with a message
   on stderr; check stderr.
 
 ---
@@ -310,22 +319,22 @@ import pandas as pd
 crop = pd.read_csv("sim-out_crop.csv", skiprows=[1])   # skip the units row
 ```
 
-Output ids used most:
+Output names used most (MONICA 3's in the last column):
 
-| Id | Unit | |
-|---|---|---|
-| `Date`, `Year`, `Crop`, `Stage` | | date, crop name, development stage (from 1) |
-| `Yield`, `AbBiom` | kgDM ha-1 | primary yield, aboveground biomass |
-| `LAI` | m2 m-2 | leaf area index |
-| `TraDef`, `NDef`, `HeatRed`, `FrostRed`, `OxRed` | 0-1 | stress factors (1 = no stress): water, nitrogen, heat, frost, waterlogging |
-| `Precip`, `Irrig`, `Act_ET`, `ET0`, `Recharge`, `RunOff` | mm | water fluxes (aggregate with `SUM`) |
-| `NLeach`, `NFert`, `N2O`, `NH3`, `Denit` | kgN ha-1 | nitrogen fluxes |
-| `Mois` | m3 m-3 | soil moisture (layers or depth) |
-| `NO3`, `NH4` | kgN m-3 | mineral N (layers or depth; `INT` over a depth gives kgN m-2) |
-| `SOC` | kgC kg-1 | soil organic carbon (layers or depth) |
-| `Tmin`, `Tavg`, `Tmax`, `Globrad` | °C, MJ m-2 | the day's weather |
+| Name | Unit | | MONICA 3 |
+|---|---|---|---|
+| `date`, `date.year`, `crop.name`, `crop.stage` | | date, crop name, development stage (from 1) | `Date`, `Year`, `Crop`, `Stage` |
+| `crop.yield`, `crop.aboveground_biomass` | kgDM ha-1 | primary yield, aboveground biomass | `Yield`, `AbBiom` |
+| `crop.lai` | m2 m-2 | leaf area index | `LAI` |
+| `crop.water_stress`, `crop.n_stress`, `crop.heat_stress`, `crop.frost_stress`, `crop.oxygen_stress` | 0-1 | stresses (0 = no stress): water, nitrogen, heat, frost, waterlogging | 1 - `TraDef`, `NDef`, `HeatRed`, `FrostRed`, `OxRed` |
+| `weather.precipitation`, `water.irrigation`, `water.et_actual`, `water.et0`, `water.recharge`, `water.runoff` | mm | water fluxes (aggregate with `SUM`) | `Precip`, `Irrig`, `Act_ET`, `ET0`, `Recharge`, `RunOff` |
+| `nitrogen.leaching`, `nitrogen.fertilizer_mineral`, `nitrogen.n2o`, `nitrogen.volatilization`, `nitrogen.denitrification` | kgN ha-1 | nitrogen fluxes | `NLeach`, `NFert`, `N2O`, `NH3`, `Denit` |
+| `soil.moisture` | m3 m-3 | soil moisture (layers or depth) | `Mois` |
+| `soil.no3`, `soil.nh4` | kgN m-3 | mineral N (layers or depth; `INT` over a depth gives kgN m-2) | `NO3`, `NH4` |
+| `soil.soc` | kgC kg-1 | soil organic carbon (layers or depth) | `SOC` |
+| `weather.tmin`, `weather.tavg`, `weather.tmax`, `weather.radiation` | °C, MJ m-2 | the day's weather | `Tmin`, `Tavg`, `Tmax`, `Globrad` |
 
-The complete list: [Outputs](user_guide/configuration/outputs.md#common-output-ids).
+The complete list: [Outputs](user_guide/configuration/outputs.md#common-output-names).
 Any model value can also be written by its path, e.g.
 `"soil_moisture.actual_evapotranspiration"`.
 

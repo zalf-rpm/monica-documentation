@@ -74,7 +74,7 @@ application per year and the yield of each crop as the output.
   "output": {
     "file": "minimal-out.csv",
     "events": [
-      {"event": "crop", "columns": ["Crop", ["Date|sowing", "FIRST"], ["Date|harvest", "LAST"], ["Yield", "LAST"]]}
+      {"event": "crop", "columns": ["crop.name", ["date|sowing", "FIRST"], ["date|harvest", "LAST"], ["crop.yield", "LAST"]]}
     ]
   }
 }
@@ -133,7 +133,7 @@ is optional.
 The names are **snake_case** everywhere (`latitude`, `is_winter_crop`,
 `organic_carbon`), and they are the same names MONICA uses internally - also
 in the paths of the outputs. Values that are names stay as they are: workstep
-types (`"Sowing"`), output ids (`"Yield"`), climate elements (`"globrad"`),
+types (`"Sowing"`), output names (`"crop.yield"`, MONICA 3's `"Yield"`), climate elements (`"globrad"`),
 units. *Fertilizer* is spelled with a *z*, in format 2 (`mineral_fertilizers`)
 as in the directories of monica-parameters (`mineral-fertilizers/`). MONICA 3's
 directory names (`mineral-fertilisers/`, `organic-fertilisers/`) still work:
@@ -421,7 +421,7 @@ defaults of the output filled in, the old names renamed, the values in
 MONICA's units. It has the same structure
 as the document and the climate files' absolute paths, so it can be run from
 any directory (`monica-run resolved.jsonc`) and edited by scripts. See
-[Converting from MONICA 3](converting_from_monica_3.md#the-resolved-document-resolved).
+[Converting from MONICA 3](converting_from_monica_3.md#the-resolved-document-resolve).
 
 ---
 

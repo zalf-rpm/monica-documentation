@@ -48,11 +48,13 @@ See [Run and climate](configuration/run_and_climate.md).
 ## Outputs
 
 - **Any value by its path** in the model, e.g. `soil_column.layers.temperature`, with its unit, and with a `calc` (e.g. the difference of two values).
-- **Your own output names** in `library.outputs`, e.g. `"Yield_t": {"path": "Yield", "calc": ["/", 1000], "unit": "t ha-1"}`, also from a shared file. MONICA 3's output ids are built-in definitions of the same kind.
+- **Readable output names**: `crop.lai`, `crop.yield`, `water.et_actual`, `soil.moisture`, ... MONICA 3's names (`LAI`, `Yield`, `Act_ET`, `Mois`) are a set a document switches on, `"library": {"outputs": {"include": "monica:monica3"}}`; converted MONICA 3 files have it. The stresses (`crop.water_stress`, ...) are 0 = no stress, the opposite of MONICA 3's factors. See [Outputs](configuration/outputs.md#output-names).
+- **ICASA codes** for AgMIP and AMEI exercises (`LAID`, `CWAD`, `CWAM`, ...): `{"include": "monica:icasa"}`, see [ICASA output codes](configuration/output_names_icasa.md).
+- **Your own output names** in `library.outputs`, e.g. `"yield_t": {"path": "crop.yield", "calc": ["/", 1000], "unit": "t ha-1"}`, also from a file of your own (`{"include": "my-outputs.jsonc"}`).
 - **Derived values** (`derived.crop.primary_yield`, `derived.soil.organic_carbon`, ...), **organs by name** (`current_crop_module.organ_biomass.leaf`), a **conditional step** in `calc` (`["?", then, else]`) and **missing values** written as you choose (`"missing"`: 0, a number, `NaN`, empty).
-- **Depth ranges** instead of layer numbers: `["Mois", {"depth": [0, 0.3]}]` averages 0-30 cm whatever the layers are; `INT` integrates over the depth, `SUM`, `MIN`, `MAX` and others aggregate.
+- **Depth ranges** instead of layer numbers: `["soil.moisture", {"depth": [0, 0.3]}]` averages 0-30 cm whatever the layers are; `INT` integrates over the depth, `SUM`, `MIN`, `MAX` and others aggregate.
 - **A file per event** (`"file"` on an event, or `file_per_event`), and rows as JSON objects for scripts.
-- `RootingDepth` in m.
+- `crop.rooting_depth` (MONICA 3: `RootingDepth`) in m.
 
 See [Outputs](configuration/outputs.md).
 

@@ -103,11 +103,11 @@ values by path:
 
 ```jsonc
 "output": {"events": [{"event": "monthly", "columns": [
-  "Month", ["STemp", 1],
+  "date.month", ["soil.temperature", 1],
   {"path": "modules.soil_temperature_drivers.DSSAT_ST_standalone.output.layer_temperature", "layers": 1, "name": "DSSAT_T1"},
   {"path": "modules.soil_temperature_drivers.ApsimCampbell.output.layer_temperature", "layers": 1, "name": "Campbell_T1"},
   {"path": "modules.evapotranspiration_drivers.Monica_Evapotranspiration.output.reference_evapotranspiration", "name": "ET0_module"},
-  "ET0"
+  "water.et0"
 ]}]}
 ```
 

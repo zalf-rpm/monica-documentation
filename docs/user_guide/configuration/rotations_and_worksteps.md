@@ -35,7 +35,7 @@ in the **library** and referred to by an id.
 | `crops` | crops by id: `{"is_winter_crop", "is_perennial_crop", "species", "cultivar", "residue", "perennial_phase"}` |
 | `mineral_fertilizers` | mineral fertilizers by id: `{"id", "name", "urea", "nh4", "no3"}` (shares of the N) |
 | `organic_fertilizers` | organic fertilizers by id: their composition and decomposition parameters |
-| `outputs` | output names: name → definition of a column ([Outputs](outputs.md#your-own-output-names-libraryoutputs)) |
+| `outputs` | output names: name → definition of a column ([Outputs](outputs.md#output-names)) |
 
 The ids are free names. A workstep refers to an entry by its id - `"crop":
 "WR"`, `"fertilizer": "AN"` - and MONICA looks it up in the library section
@@ -382,14 +382,14 @@ irrigates in addition, for the whole simulation.
 Sets a model value - for example to impose a measured state:
 
 ```jsonc
-{"date": "1993-07-01", "type": "SetValue", "output_id": ["NO3", [1, 3]], "value": [0.001, 0.002, 0.003]}
-{"date": "0000-09-22", "type": "SetValue", "output_id": ["NO2", 1], "value": ["=", ["NO2", 2], "*", 0.5]}
+{"date": "1993-07-01", "type": "SetValue", "output_id": ["soil.no3", [1, 3]], "value": [0.001, 0.002, 0.003]}
+{"date": "0000-09-22", "type": "SetValue", "output_id": ["soil.no2", 1], "value": ["=", ["soil.no2", 2], "*", 0.5]}
 ```
 
 | Key | Description |
 |---|---|
-| `output_id` | the value to set, as an output column: an output id (layers from 1, ranges inclusive) or `{"path": ...}`. Every output that is a model value can be set (`Mois`, `NO3`, `NH4`, `NO2`, `Carb`, `LAI`, `Stage`, any path); calculated outputs (`Yield`, `SOC`, ...) and depth ranges can't |
-| `value` | a number (for every selected layer), a list (one per layer), another output id (its value), or `["=", a, op, b]` with `+ - * /` and numbers or output ids |
+| `output_id` | the value to set, as an output column: an [output name](outputs.md#output-names) (layers from 1, ranges inclusive) or `{"path": ...}`. Every output that is a model value can be set (`soil.moisture`, `soil.no3`, `soil.nh4`, `soil.no2`, `soil.urea`, `crop.lai`, `crop.stage`, any path; MONICA 3's `Mois`, `NO3`, ... with `monica:monica3`); calculated outputs (`crop.yield`, `soil.soc`, ...) and depth ranges can't |
+| `value` | a number (for every selected layer), a list (one per layer), another output name (its value), or `["=", a, op, b]` with `+ - * /` and numbers or output names |
 
 ---
 
