@@ -234,14 +234,19 @@ evaluated; `time_step` is 1 d.
 
 ## Saving and loading the model state
 
-!!! warning "Not yet in MONICA 4"
+A run can save its complete state at its end, and another run can continue
+it the day after - exactly as one run straight through, on any day, also
+mid-season - or start from it with another crop rotation
+(`load.model_only`, e.g. after a spin-up):
 
-    MONICA 3 could save its complete state at the end of a run and start
-    another run from it. MONICA 4 reads the settings
-    (`"serialized_state": {"save": {"at_end", "path", "to_json",
-    "no_of_previous_days_serialized_climate_data"}, "load": {"at_start",
-    "path", "from_json"}}` in `simulation`), but doesn't save or load a state
-    yet.
+```jsonc
+"simulation": {"serialized_state": {
+  "save": {"at_end": true, "path": "state.json", "no_of_previous_days_serialized_climate_data": 10},
+  "load": {"at_start": false, "path": "state.json", "model_only": false}
+}}
+```
+
+The details: [Simulation parameters](../../parameters/general_parameters/simulation_parameters.md#saving-and-loading-the-model-state).
 
 ---
 

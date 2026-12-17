@@ -69,6 +69,10 @@ See [Outputs](configuration/outputs.md).
 
 Soil temperature and evapotranspiration can be computed by other models in the [Crop2ML](https://crop2ml.org) format, e.g. from the AMEI model intercomparison: **integrated** (instead of MONICA's own code), as **drivers** (alongside, for comparison, without changing MONICA's results), or **standalone** without MONICA. Modules can also come from plugin libraries. See [Modules (Crop2ML)](configuration/modules.md).
 
+## Saving and continuing a run
+
+A run can save its state at its end - the model and the run around it (where the crop rotation is, what the worksteps have recorded, the outputs not finished yet) - and another run continues it the day after exactly as one run straight through, on any day, also mid-season. Or it starts from the model only with another crop rotation (`load.model_only`, e.g. after a spin-up). The state is JSON; MONICA 3's Cap'n Proto states can't be loaded. See [Simulation parameters](../parameters/general_parameters/simulation_parameters.md#saving-and-loading-the-model-state).
+
 ## Release packages for Windows and Linux
 
 MONICA 4 comes as **single executables** without further dependencies: unpack and run, on Windows (x64) and on Linux (x86-64, any distribution with glibc 2.28 or newer). The packages contain the examples in format 2 and the parameters. See [Release packages](installation/release_packages.md).

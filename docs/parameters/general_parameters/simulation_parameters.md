@@ -55,7 +55,7 @@ The simulation's dates (`run.start`, `run.end`) and the soil layers (`site.numbe
 | `n_min_fertilizing_doy` | whole number |  | For winter crops, the day of the year on which the N<sub>min</sub> fertilization is calculated. | `JulianDayAutomaticFertilising` |
 | `evapotranspiration_method` | text |  `"Penman-Monteith"` | `"FAO-56-Dual"` switches to the FAO-56 dual crop coefficient method, which partitions evapotranspiration into soil evaporation and transpiration. Its options are in the [soil moisture parameters](../soil_parameters/soil_moisture_parameters.md#new-in-monica-4). | `evapotranspiration-method` |
 | `use_automatic_harvest_trigger` | true/false | `false` | Read, but not used by MONICA. Automatic harvests are `AutomaticHarvest` worksteps. | `UseAutomaticHarvestTrigger` |
-| `serialized_state` | object |  | Saving the model's state at the end of a run and starting from a saved state (below; not yet in MONICA 4). | `serializedMonicaState` |
+| `serialized_state` | object |  | Saving the model's state at the end of a run and continuing or starting from a saved state (below). | `serializedMonicaState` |
 
 ---
 
@@ -162,17 +162,19 @@ With `{"min": 40, "max": 120, "delay": 10}`, calculated requirements below 40 kg
 
 ## Saving and loading the model state
 
-`serialized_state` configures saving MONICA's complete state at the end of a run and starting a run from a saved state (e.g. a spin-up run whose end state starts the scenario runs).
+`serialized_state` configures saving MONICA's complete state at the end of a run and continuing it in another run (e.g. day by day with a weather forecast) or starting other runs from it (e.g. a spin-up run whose end state starts the scenario runs).
 
-!!! warning "Not yet in MONICA 4"
-    MONICA 4 reads these keys but doesn't save or load the state yet; MONICA 3 does. The keys are listed so that documents converted from MONICA 3 keep them.
+The state is a JSON file of MONICA 4's own (not MONICA 3's Cap'n Proto state; MONICA 3's state files can't be loaded). It holds the model (soil, crop, the modules' state, the climate of the last days) and the run around it: where the crop rotation is, what the worksteps have recorded (an automatic sowing's window, an automatic irrigation that is done) and the outputs not finished yet (this year's row, the current crop's). So a run can be saved on any day - between crops, mid-season, in a sowing window - and a run that loads the state continues the day after the saved one exactly as one run straight through would. The loading run must be the saved run's simulation (the same crop rotation and worksteps, otherwise an error); its climate may start earlier (the days up to the saved one are skipped). To save on a given day, end the saving run there (the climate's end date).
+
+With `load.model_only` only the model is taken: the run starts at its own first climate day (give it the climate from the day after the saved one) and its crop rotation anew - for a spin-up continued by scenarios with other crop rotations. With soil temperature modules, give `tav` and `tamp` with the climate: otherwise they are calculated from each run's climate period, and two shorter runs differ from one long one.
 
 | Key | Value | Unit | Description | MONICA 3 name |
 |---|---|---|---|---|
 | `save.at_end` | true/false |  | Save the state at the end of the run. | `atEnd` |
 | `save.path` | text |  | The file to save it to. | `path` |
-| `save.to_json` | true/false |  | Save as JSON (instead of the binary Cap'n Proto form). | `toJson` |
+| `save.to_json` | true/false |  | Save as JSON (MONICA 3: instead of the binary Cap'n Proto form; MONICA 4 always saves JSON). | `toJson` |
 | `save.no_of_previous_days_serialized_climate_data` | whole number | d | How many days of climate data before the end to save with it. | `noOfPreviousDaysSerializedClimateData` |
 | `load.at_start` | true/false |  | Start from a saved state. | `atStart` |
 | `load.path` | text |  | The file to load it from. | `path` |
 | `load.from_json` | true/false |  | The file is JSON. | `fromJson` |
+| `load.model_only` | true/false |  | Only the model, not the saved run (its crop rotation, worksteps, outputs): the crop rotation starts anew. MONICA 4 only. | `modelOnly` |
