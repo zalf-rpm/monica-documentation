@@ -180,8 +180,8 @@ Output events can use these names too ([Outputs](outputs.md)).
 Every workstep has a `type` and the keys `date`, `after`, `days`, `at`,
 `run_at_start_of_day` above. MONICA 3's names of the types
 (`MineralFertiliserApplication`, `OrganicFertiliserApplication`,
-`TillageApplication`, `IrrigationApplication`, `Seed`) are still read, with a
-warning.
+`TillageApplication`, `IrrigationApplication`, `Seed`, `SaveMonicaState`) are
+still read, with a warning.
 
 ### Sowing
 
@@ -390,6 +390,25 @@ Sets a model value - for example to impose a measured state:
 |---|---|
 | `output_id` | the value to set, as an output column: an [output name](outputs.md#output-names) (layers from 1, ranges inclusive) or `{"path": ...}`. Every output that is a model value can be set (`soil.moisture`, `soil.no3`, `soil.nh4`, `soil.no2`, `soil.urea`, `crop.lai`, `crop.stage`, any path; MONICA 3's `Mois`, `NO3`, ... with `monica:monica3`); calculated outputs (`crop.yield`, `soil.soc`, ...) and depth ranges can't |
 | `value` | a number (for every selected layer), a list (one per layer), another output name (its value), or `["=", a, op, b]` with `+ - * /` and numbers or output names |
+
+### SaveState
+
+Saves the [model state](../../parameters/general_parameters/simulation_parameters.md#saving-and-loading-the-model-state) at the end of the day it
+runs on, e.g. every spring of a repeating rotation:
+
+```jsonc
+{"date": "0001-04-15", "type": "SaveState", "path": "states/state-{date}.json"}
+```
+
+| Key | Unit | Default | Description |
+|---|---|---|---|
+| `path` | | | the file; `{date}` is replaced by the day |
+| `no_of_previous_days_serialized_climate_data` | d | the simulation's | the climate days kept in the state |
+
+Always at the end of the day, after the other worksteps and the outputs, so
+that a run can continue the state exactly. Snapshots on calendar days or at
+events, independent of the rotation, are simpler with `save.at` in the
+simulation parameters. MONICA 3's `SaveMonicaState` is read as `SaveState`.
 
 ---
 

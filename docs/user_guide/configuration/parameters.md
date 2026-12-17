@@ -234,14 +234,16 @@ evaluated; `time_step` is 1 d.
 
 ## Saving and loading the model state
 
-A run can save its complete state at its end, and another run can continue
-it the day after - exactly as one run straight through, on any day, also
-mid-season - or start from it with another crop rotation
+A run can save its complete state at its end or on any days during it
+(`save.at`: dates, patterns as `"xxxx-12-31"`, events as `"Harvest"`), and
+another run can continue it the day after - exactly as one run straight
+through, also mid-season - or start from it with another crop rotation
 (`load.model_only`, e.g. after a spin-up):
 
 ```jsonc
 "simulation": {"serialized_state": {
   "save": {"at_end": true, "path": "state.json", "no_of_previous_days_serialized_climate_data": 10},
+  // snapshots: "at": ["1995-06-15", "xxxx-12-31"], "path": "states/state-{date}.json"
   "load": {"at_start": false, "path": "state.json", "model_only": false}
 }}
 ```
