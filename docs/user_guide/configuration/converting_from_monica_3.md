@@ -79,7 +79,8 @@ monica-run convert-parameters path/to/monica-parameters-copy
 
 converts the parameter files of a monica-parameters directory **in place**
 into format 2's names: `crops/`, `crop-residues/`, `mineral-fertilisers/`,
-`organic-fertilisers/` and `general/` (the soil tables and `projects/` stay).
+`organic-fertilisers/`, `general/` and `projects/` (whose files mix the kinds:
+MONICA tells them by their content). The soil tables stay as they are.
 The directories keep their names; in the `format2` branch the fertilizer
 directories are spelled with a *z* (`mineral-fertilizers/`,
 `organic-fertilizers/`). MONICA 4 finds a file under either name, and
