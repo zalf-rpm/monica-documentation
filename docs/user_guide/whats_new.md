@@ -71,7 +71,7 @@ Soil temperature and evapotranspiration can be computed by other models in the [
 
 ## Saving and continuing a run
 
-A run can save its state - at its end, or as snapshots during it on dates, every year's end or at events such as each harvest (`save.at`, or the `SaveState` workstep, MONICA 3's `SaveMonicaState`) - the model and the run around it (where the crop rotation is, what the worksteps have recorded, the outputs not finished yet) - and another run continues it the day after exactly as one run straight through, on any day, also mid-season. Or it starts from the model only with another crop rotation (`load.model_only`, e.g. after a spin-up). The state is JSON; MONICA 3's Cap'n Proto states can't be loaded. See [Simulation parameters](../parameters/general_parameters/simulation_parameters.md#saving-and-loading-the-model-state).
+A run can save its state - at its end, or as snapshots during it on dates, every year's end or at events such as each harvest (`save.at`, or the `SaveState` workstep, MONICA 3's `SaveMonicaState`) - the model and the run around it (where the crop rotation is, what the worksteps have recorded, the outputs not finished yet) - and another run continues it the day after exactly as one run straight through, on any day, also mid-season. Or it starts from the model only with another crop rotation (`load.model_only`, e.g. after a spin-up). The state is JSON, gzipped with a path ending in `.gz` (about 7 times smaller); MONICA 3's Cap'n Proto states can't be loaded. See [Simulation parameters](../parameters/general_parameters/simulation_parameters.md#saving-and-loading-the-model-state).
 
 ## Release packages for Windows and Linux
 

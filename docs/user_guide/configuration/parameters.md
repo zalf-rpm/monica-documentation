@@ -243,7 +243,7 @@ through, also mid-season - or start from it with another crop rotation
 ```jsonc
 "simulation": {"serialized_state": {
   "save": {"at_end": true, "path": "state.json", "no_of_previous_days_serialized_climate_data": 10},
-  // snapshots: "at": ["1995-06-15", "xxxx-12-31"], "path": "states/state-{date}.json"
+  // snapshots: "at": ["1995-06-15", "xxxx-12-31"], "path": "states/state-{date}.json.gz" (.gz: gzip)
   "load": {"at_start": false, "path": "state.json", "model_only": false}
 }}
 ```

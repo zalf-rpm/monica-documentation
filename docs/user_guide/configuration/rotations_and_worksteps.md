@@ -402,7 +402,7 @@ runs on, e.g. every spring of a repeating rotation:
 
 | Key | Unit | Default | Description |
 |---|---|---|---|
-| `path` | | | the file; `{date}` is replaced by the day |
+| `path` | | | the file; `{date}` is replaced by the day; ending in `.gz`: gzip |
 | `no_of_previous_days_serialized_climate_data` | d | the simulation's | the climate days kept in the state |
 
 Always at the end of the day, after the other worksteps and the outputs, so
