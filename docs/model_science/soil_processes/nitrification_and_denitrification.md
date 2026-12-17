@@ -41,6 +41,13 @@ The parameters are in the [soil organic parameters](../../parameters/soil_parame
 
 ## STICS nitrification, denitrification and N<sub>2</sub>O
 
+!!! research "Research extension"
+    The STICS variants are a **research extension**: not part of MONICA's
+    calibrated core model. They are ported from MONICA 3 and give the same
+    results as there; whether they give correct results in MONICA has not
+    been tested. Use them for studies of these processes, and say so with the
+    results.
+
 Alternatively, nitrification, denitrification and the N<sub>2</sub>O emissions can be calculated with the algorithms of the STICS model (since MONICA 3.2.0): the switches `use_nit`, `use_denit` and `use_n2o` and their parameters in the `stics` set of the soil organic parameters.
 
 ___

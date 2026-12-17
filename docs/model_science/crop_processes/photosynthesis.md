@@ -192,7 +192,13 @@ For crops using the C4 metabolism (`carboxylation_pathway` 2), no direct impact 
 
 ## Optional variants
 
-- **Hourly photosynthesis (Farquhar-von Caemmerer-Berry)**: `use_hourly_fvcb_photosynthesis` of the crop module parameters (MONICA 3: `__enable_hourly_FvCB_photosynthesis__`) calculates the photosynthesis of C3 crops hour by hour with the FvCB model instead of the daily approach above.
+- **Hourly photosynthesis (Farquhar-von Caemmerer-Berry)**: `use_hourly_fvcb_photosynthesis` of the crop module parameters (MONICA 3: `__enable_hourly_FvCB_photosynthesis__`) calculates the photosynthesis of C3 crops hour by hour with the FvCB model instead of the daily approach above, with the ozone damage and the emissions of volatile organic compounds (VOC, after Guenther and after JJV).
+
+    !!! research "Research extension"
+        The hourly photosynthesis with ozone and VOC is a **research
+        extension**: not part of MONICA's calibrated core model. It is ported
+        from MONICA 3 and gives the same results as there; whether it gives
+        correct results has not been tested.
 - **Wang-Engel temperature response**: `use_wang_engel_temperature_response_in_photosynthesis` (MONICA 3: `__enable_Photosynthesis_WangEngelTemperatureResponse__`) uses the temperature response of Wang & Engel (1998) for the assimilation rate.
 
 ## Parameters
