@@ -66,8 +66,9 @@ document.
 
 ## Events: when a row is written
 
-Each entry of `events` is `{"event": ..., "columns": [...]}` and produces one
-section (or file). The event is one of
+Each entry of `events` is `{"event": ..., "columns": [...]}` (or a
+[shortcut](#shortcuts-whole-events-by-name)) and produces one section (or
+file). The event is one of
 
 | Event | Meaning |
 |---|---|
@@ -99,8 +100,87 @@ The shortcuts are: `"daily"` = `{"at": "xxxx-xx-xx"}`, `"monthly"` =
 
     With `file_per_event`, an event named by a word gets a file named after
     it (`sim-out_crop.csv`); one in the object or list form is numbered by
-    its place in `events` (`sim-out_event-3.csv`) - give it a `"file"` of its
-    own for a better name.
+    its place in `events` (`sim-out_event-3.csv`) - give it a `"name"`
+    (`{"event": {"from": "Sowing", "to": "anthesis"}, "name": "vegetative",
+    ...}` → `sim-out_vegetative.csv`, and the section is called so) or a
+    `"file"` of its own.
+
+### Shortcuts: whole events by name
+
+A shortcut is a complete entry of `events` - the event and its columns -
+by name. A water balance, say, needs the right columns *and* the right
+event; a shortcut brings both:
+
+```jsonc
+"events": [
+  "monica:water-balance",                                                   // one row per year
+  {"include": "monica:water-balance", "event": "daily", "name": "wb-daily"}, // the same columns, daily
+  {"include": "events/my-n-check.jsonc"},                                   // one of your own
+  "monica:crop-summary"
+]
+```
+
+- `"monica:<name>"` is short for `{"include": "monica:<name>"}`. Next to
+  the include, `event`, `file` and `name` replace the shortcut's own. To
+  change the columns, write the event out yourself.
+- The section - and with `file_per_event` the file, `sim-out_water-balance.csv`
+  - is named after the shortcut (or after the included file: `my-n-check`). Two
+  entries with the same name are an error: give one a `"name"`.
+- **Your own shortcuts** are files holding one event, `{"event": ...,
+  "columns": [...]}`, included relative to the document. So a project shares
+  its standard tables the way it shares [output names](#output-names).
+- `monica-run resolve` writes each shortcut out as the event it runs, with its
+  columns.
+
+The built-in shortcuts and the columns each one writes:
+[format 2 reference, "Output shortcuts"](../../parameters/format2_reference.md#output-shortcuts-outputevents)
+(generated from the same file MONICA reads).
+
+| Shortcut | Event | What |
+|---|---|---|
+| `monica:weather` | `daily` | the day's weather |
+| `monica:crop-daily` | `daily` | the crop's state: stage, LAI, biomass, yield, rooting depth, N, the water and N stress |
+| `monica:crop-summary` | `crop` | one row per crop: sowing, harvest, yield, maximum biomass and LAI, N uptake, transpiration and ET, mean stresses |
+| `monica:water-balance` | `yearly` | the soil's water balance, see below |
+
+#### The water balance: `monica:water-balance`
+
+Its columns are exactly the terms of MONICA's own daily check of the soil's
+water balance, so the rows of the table close:
+
+```text
+water.storage (this row) - water.storage (the row before)
+  =   water.irrigation + water.surface_input + water.capillary_rise_added
+    + water.minimum_moisture_added + water.groundwater_inflow
+    - water.runoff - water.evaporation - water.evaporation_surface
+    - water.transpiration_soil - water.shared_transpiration - water.drainage
+```
+
+with every flux summed over the row's days, all in mm:
+
+| Column | |
+|---|---|
+| `water.storage` | the water in the profile and on its surface, at the row's end (`LAST`) |
+| `water.irrigation` | irrigation (it goes onto the surface, or into a layer, before the day's soil water step) |
+| `water.surface_input` | water reaching the soil surface: rain after interception, minus what the snow keeps, plus its melt water |
+| `water.capillary_rise_added` | water capillary rise brings into the profile |
+| `water.minimum_moisture_added` | water MONICA adds to keep the minimum moisture after evapotranspiration |
+| `water.groundwater_inflow` | with a groundwater table: the groundwater's net exchange with the profile (negative: it takes) |
+| `water.runoff` | surface runoff |
+| `water.evaporation`, `water.evaporation_surface` | evaporation from the soil and from the surface water |
+| `water.transpiration_soil` | transpiration taken from the soil |
+| `water.shared_transpiration` | intercropping with shared water use: the other crop's transpiration from this soil |
+| `water.drainage` | water leaving the profile at its bottom (0 with a groundwater table: then it is part of `water.groundwater_inflow`) |
+
+The first row has no row before it. MONICA's tests check that every row
+closes, daily and yearly, on all test simulations, with a groundwater table
+and with intercropping. It doesn't hold with an evapotranspiration
+[module](modules.md) (its terms aren't MONICA's), and with intercropping only in
+the first crop's output (the second crop's run works on a copy of the soil).
+
+There is no nitrogen balance shortcut yet: the soil's N balance has terms
+between MONICA's components (fertilizers, residues, harvest, incorporation)
+that its check doesn't cover yet.
 
 ---
 

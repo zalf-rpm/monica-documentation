@@ -53,6 +53,7 @@ See [Run and climate](configuration/run_and_climate.md).
 - **Your own output names** in `library.outputs`, e.g. `"yield_t": {"path": "crop.yield", "calc": ["/", 1000], "unit": "t ha-1"}`, also from a file of your own (`{"include": "my-outputs.jsonc"}`).
 - **Derived values** (`derived.crop.primary_yield`, `derived.soil.organic_carbon`, ...), **organs by name** (`current_crop_module.organ_biomass.leaf`), a **conditional step** in `calc` (`["?", then, else]`) and **missing values** written as you choose (`"missing"`: 0, a number, `NaN`, empty).
 - **Depth ranges** instead of layer numbers: `["soil.moisture", {"depth": [0, 0.3]}]` averages 0-30 cm whatever the layers are; `INT` integrates over the depth, `SUM`, `MIN`, `MAX` and others aggregate.
+- **Shortcuts**: a whole output event by name, `"monica:water-balance"` (its columns close MONICA's water balance row by row), `"monica:crop-summary"`, `"monica:weather"`, `"monica:crop-daily"`, or a file of your own; see [Outputs](configuration/outputs.md#shortcuts-whole-events-by-name).
 - **A file per event** (`"file"` on an event, or `file_per_event`), and rows as JSON objects for scripts.
 - `crop.rooting_depth` (MONICA 3: `RootingDepth`) in m.
 

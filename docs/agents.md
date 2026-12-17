@@ -303,6 +303,10 @@ Every key and its unit: [format 2 reference](parameters/format2_reference.md).
   (`TraDef`, `NDef`: 1 = no stress).
 - Output names are case-sensitive. An unknown one is left out with a message
   on stderr; check stderr.
+- Shortcuts give a whole event: `"monica:crop-summary"` (one row per crop),
+  `"monica:water-balance"` (yearly; closes row by row), `"monica:weather"`,
+  `"monica:crop-daily"` - as entries of `events`, e.g. `"events":
+  ["monica:crop-summary", {"include": "monica:water-balance", "event": "daily"}]`.
 
 ---
 
