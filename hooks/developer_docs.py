@@ -8,7 +8,7 @@ files stay in the code repository; the site shows the version of the checkout.
                       unset or missing: no Developers tab, the rest builds as
                       before
     MONICA_CODE_REF   the branch or tag of the checkout, for the links to
-                      GitHub (default: main-next)
+                      GitHub (default: main)
 
 Locally:
 
@@ -84,7 +84,7 @@ def on_config(config):
         if not os.environ.get("MONICA_CODE_DIR"):
             log.info("MONICA_CODE_DIR not set: no Developers tab")
         return config
-    _state["ref"] = os.environ.get("MONICA_CODE_REF", "main-next")
+    _state["ref"] = os.environ.get("MONICA_CODE_REF", "main")
     nav = [{"Overview": f"{DEST}/index.md"}]
     nav += [{title: f"{DEST}/{posixpath.basename(p)}"} for title, p in PAGES]
     entries = [e for e in (config["nav"] or []) if not (isinstance(e, dict) and "Developers" in e)]

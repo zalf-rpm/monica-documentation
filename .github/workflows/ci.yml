@@ -35,21 +35,20 @@ jobs:
             mkdocs-material-
       - run: pip install mkdocs-material mkdocs-llmstxt mike
       # The Developers tab shows docs of the code repository at this ref
-      # (hooks/developer_docs.py). After the switch of the code repository:
-      # main; for a release: its tag.
+      # (hooks/developer_docs.py): the code repository's main.
       - name: The code repository's docs
         if: github.ref_name == 'master' || github.ref_name == 'main'
         uses: actions/checkout@v4
         with:
           repository: zalf-rpm/monica
-          ref: main-next
+          ref: main
           path: monica-code
           sparse-checkout: docs
       - name: Where the Developers tab finds them
         if: github.ref_name == 'master' || github.ref_name == 'main'
         run: |
           echo "MONICA_CODE_DIR=$GITHUB_WORKSPACE/monica-code" >> $GITHUB_ENV
-          echo "MONICA_CODE_REF=main-next" >> $GITHUB_ENV
+          echo "MONICA_CODE_REF=main" >> $GITHUB_ENV
       - name: Deploy MONICA 4 (the default version)
         if: github.ref_name == 'master' || github.ref_name == 'main'
         run: |

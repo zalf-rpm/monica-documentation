@@ -51,8 +51,7 @@ Locally:
 MONICA_CODE_DIR=~/GitHub/monica mkdocs serve
 ```
 In CI the deploy of MONICA 4 checks the code repository out at the ref in
-`.github/workflows/ci.yml` (`main-next` until the code repository's switch,
-then `main`). Which documents the tab shows: `PAGES` in the hook.
+`.github/workflows/ci.yml` (`main`). Which documents the tab shows: `PAGES` in the hook.
 
 ## Versions
 
