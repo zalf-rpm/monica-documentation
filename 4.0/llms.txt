@@ -1,0 +1,88 @@
+# MONICA 4 Documentation
+
+> Model for Nitrogen and Carbon in Agro-ecosystems
+
+MONICA is a process-based agro-ecosystem model: crop growth, soil water,
+nitrogen and carbon dynamics of a field in daily time steps. This is the
+documentation of MONICA 4, which reads one JSON document per simulation
+("format 2", `"format": "monica/2"`) and is run with `monica-run`.
+AI agents: start with "MONICA for AI agents" - how to write, check and run
+a simulation document, the rules that prevent most errors, and where to
+look up every key. MONICA 3 (C++, sim.json + crop.json + site.json) is
+documented at https://zalf-rpm.github.io/monica-documentation/3.7/
+
+
+## Start here
+
+- [For AI agents](https://zalf-rpm.github.io/monica-documentation/latest/agents/index.md): MONICA for AI agents: write, check and run a simulation document; the common mistakes
+- [Overview](https://zalf-rpm.github.io/monica-documentation/latest/index.md): What MONICA is
+- [What's new in MONICA 4](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/whats_new/index.md): What changed from MONICA 3 to MONICA 4
+
+## Configuration (format 2)
+
+- [Overview](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/overview/index.md): The document, includes, units, defaults, where the parameters are found
+- [Run and climate](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/run_and_climate/index.md): The simulation period and the weather files (CSV options, column mapping, units)
+- [Site and soil](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/site_and_soil/index.md): Site, soil profile and layers
+- [Model parameters](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/parameters/index.md): The model parameter sets
+- [Library, rotations and worksteps](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/rotations_and_worksteps/index.md): Crops, fertilizers, rotations and every workstep
+- [Outputs](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/outputs/index.md): Output events, columns, aggregation, calculations, the output names (readable, MONICA 3's, your own)
+- [ICASA output codes (AgMIP, AMEI)](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/output_names_icasa/index.md): ICASA output codes for AgMIP/AMEI exercises (LAID, CWAD, CWAM, ...) and which event each belongs in
+- [Intercropping (research extension)](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/intercropping/index.md): Two crops on one field (research extension - light competition and soil water only)
+- [Modules (Crop2ML, experimental)](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/modules/index.md): Exchangeable process modules (experimental)
+- [Converting from MONICA 3](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/configuration/converting_from_monica_3/index.md): Converting MONICA 3 files
+
+## Running MONICA
+
+- [Running MONICA from the command line](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/how_to_run/command_line/index.md): monica-run, its commands and options
+- [Release packages (Windows, Linux)](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/installation/release_packages/index.md): The release packages
+- [Running MONICA in Docker](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/how_to_run/docker/index.md): The Docker image
+- [MONICA servers](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/advanced/monica_server/index.md): MONICA as a ZeroMQ or Cap'n Proto server
+- [Installation and setup issues](https://zalf-rpm.github.io/monica-documentation/latest/user_guide/troubleshooting/troubleshooting_installation/index.md): Errors and how to fix them
+
+## Parameter reference
+
+- [All names (format 2 reference)](https://zalf-rpm.github.io/monica-documentation/latest/parameters/format2_reference/index.md): Every key of format 2 with its type, unit, default and old names
+- [Overview](https://zalf-rpm.github.io/monica-documentation/latest/parameters/overview/index.md): The meaning of the model parameters
+- [Crop residue parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/crop_parameters/crop_residue_parameters/index.md)
+- [Cultivar parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/crop_parameters/cultivar_parameters/index.md)
+- [Overview](https://zalf-rpm.github.io/monica-documentation/latest/parameters/crop_parameters/overview/index.md)
+- [Species parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/crop_parameters/species_parameters/index.md)
+- [Soil moisture parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/soil_parameters/soil_moisture_parameters/index.md)
+- [Soil organic parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/soil_parameters/soil_organic_parameters/index.md)
+- [Soil temperature parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/soil_parameters/soil_temperature_parameters/index.md)
+- [Soil transport parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/soil_parameters/soil_transport_parameters/index.md)
+- [Mineral fertilizer parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/management_parameters/mineral_fertilizer_parameters/index.md)
+- [Organic fertilizer parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/management_parameters/organic_fertilizer_parameters/index.md)
+- [Crop module parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/general_parameters/crop_parameters/index.md)
+- [Environment parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/general_parameters/environment_parameters/index.md)
+- [Simulation parameters](https://zalf-rpm.github.io/monica-documentation/latest/parameters/general_parameters/simulation_parameters/index.md)
+
+## Optional
+
+- [Evaporation](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/evaporation/index.md)
+- [Matter transport](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/matter_transport/index.md)
+- [Nitrification and denitrification](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/nitrification_and_denitrification/index.md)
+- [Organic matter turn-over](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/organic_matter_turn-over/index.md)
+- [Overview](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/overview/index.md)
+- [Snow](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/snow/index.md)
+- [Soil frost](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/soil_frost/index.md)
+- [Soil moisture](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/soil_moisture/index.md)
+- [Soil temperature](https://zalf-rpm.github.io/monica-documentation/latest/model_science/soil_processes/soil_temperature/index.md)
+- [Assimilate partitioning](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/assimilate_partitioning/index.md)
+- [Drought stress](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/drought_stress/index.md)
+- [Heat stress](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/heat_stress/index.md)
+- [Leaf area and ground coverage](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/leaf_area_and_ground_coverage/index.md)
+- [N concentration](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/n_concentration/index.md)
+- [N uptake](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/n_uptake/index.md)
+- [Nitrogen deficiency](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/nitrogen_deficiency/index.md)
+- [Overview](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/overview/index.md)
+- [Oxygen deficiency](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/oxygen_deficiency/index.md)
+- [Phenology](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/phenology/index.md)
+- [Photosynthesis](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/photosynthesis/index.md)
+- [Respiration](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/respiration/index.md)
+- [Root growth](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/root_growth/index.md)
+- [Transpiration](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/transpiration/index.md)
+- [Yield](https://zalf-rpm.github.io/monica-documentation/latest/model_science/crop_processes/yield/index.md)
+- [Validation and Testing](https://zalf-rpm.github.io/monica-documentation/latest/model_testing_and_applications/index.md)
+- [Publications](https://zalf-rpm.github.io/monica-documentation/latest/references/publications/index.md)
+

@@ -1,0 +1,4853 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Model for Nitrogen and Carbon in Agro-ecosystems">
+      
+      
+      
+        <link rel="canonical" href="https://zalf-rpm.github.io/monica-documentation/4.0/user_guide/configuration/outputs/">
+      
+      
+        <link rel="prev" href="../rotations_and_worksteps/">
+      
+      
+        <link rel="next" href="../output_names_icasa/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Outputs - MONICA 4 Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#outputs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="MONICA 4 Documentation" class="md-header__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MONICA 4 Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Outputs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  For AI agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../overview/" class="md-tabs__link">
+          
+  
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../parameters/overview/" class="md-tabs__link">
+          
+  
+  
+  Parameter Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../model_testing_and_applications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Validation and Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../model_science/soil_processes/overview/" class="md-tabs__link">
+          
+  
+  
+  Model Science and Algorithm
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../references/publications/" class="md-tabs__link">
+          
+  
+  
+  References and Further Reading
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../support_and_community/faq_and_support/" class="md-tabs__link">
+          
+  
+  
+  Support and Community
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../developers/" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="MONICA 4 Documentation" class="md-nav__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MONICA 4 Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats_new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's new in MONICA 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/release_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release packages (Windows, Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/dependencies_and_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python support and dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run MONICA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run MONICA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how_to_run/command_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA from the command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how_to_run/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA in Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how_to_run/python_producer_consumer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running with the Python producer-consumer pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how_to_run/rundeck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA via Rundeck
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration (format 2)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration (format 2)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run_and_climate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and climate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site_and_soil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site and soil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rotations_and_worksteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library, rotations and worksteps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#csv-options-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CSV options (csv)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-when-a-row-is-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events: when a row is written
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Events: when a row is written">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shortcuts-whole-events-by-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shortcuts: whole events by name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#columns-what-is-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns: what is written
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Columns: what is written">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aggregation-over-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggregation over time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers-and-depth-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers and depth ranges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#any-model-value-by-its-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Any model value by its path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-values-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived values: derived.*
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculations-calc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calculations: calc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-values-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing values: missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-output-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common output names
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output_names_icasa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICASA output codes (AgMIP, AMEI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intercropping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercropping (research extension)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules (Crop2ML, experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../converting_from_monica_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Converting from MONICA 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced and Distributed Execution
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced and Distributed Execution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/monica_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/hpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPC clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/singularity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Singularity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/troubleshooting_installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parameter Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/crop_parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/crop_parameters/species_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Species parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/crop_parameters/cultivar_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cultivar parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/crop_parameters/crop_residue_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop residue parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/soil_parameters/soil_organic_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil organic parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/soil_parameters/soil_moisture_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/soil_parameters/soil_temperature_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/soil_parameters/soil_transport_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil transport parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Management parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/management_parameters/mineral_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mineral fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/management_parameters/organic_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/general_parameters/environment_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/general_parameters/crop_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop module parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/general_parameters/simulation_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../parameters/format2_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All names (format 2 reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_testing_and_applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Science and Algorithm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Science and Algorithm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/soil_temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/evaporation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaporation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/soil_moisture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/soil_frost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil frost
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/snow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/organic_matter_turn-over/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic matter turn-over
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/nitrification_and_denitrification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrification and denitrification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/soil_processes/matter_transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matter transport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/photosynthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photosynthesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Respiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/assimilate_partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assimilate partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/phenology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phenology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/root_growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Root growth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/leaf_area_and_ground_coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leaf area and ground coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/transpiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transpiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/n_uptake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N uptake
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/n_concentration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N concentration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/drought_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drought stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/nitrogen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrogen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/oxygen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxygen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/heat_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heat stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../model_science/crop_processes/yield/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yield
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    References and Further Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../references/publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support and Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Support and Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support_and_community/faq_and_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ & Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/process-slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/mass-balances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass balances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/module-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developers/crop2ml-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop2ML modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="outputs">Outputs</h1>
+<p>The <code>output</code> section says <strong>what</strong> MONICA writes (the columns), <strong>when</strong> (the
+events), and <strong>where</strong> (the files).</p>
+<div class="highlight"><pre><span></span><code>"output": {
+  "file": "sim-out.csv",
+  "events": [
+    {"event": "daily", "columns": ["date", "crop.stage", "crop.lai", ["soil.moisture", [1, 3]], "weather.precipitation"]},
+    {"event": "yearly", "columns": ["date.year", ["water.recharge", "SUM"], ["nitrogen.leaching", "SUM"]]},
+    {"event": "crop", "file": "crops.csv",
+     "columns": ["crop.name", ["date|sowing", "FIRST"], ["date|harvest", "LAST"], ["crop.yield", "LAST"]]}
+  ]
+}
+</code></pre></div>
+<p>The columns are <a href="#output-names">output names</a>: readable names such as
+<code>crop.lai</code> are built in; MONICA 3's names (<code>LAI</code>, <code>Mois</code>, ...) and the ICASA
+codes of AgMIP (<code>LAID</code>, <code>CWAD</code>, ...) are sets a document switches on.</p>
+<hr />
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>none</td>
+<td>the output file, relative to the document. Without a file the results go to the screen (stdout)</td>
+</tr>
+<tr>
+<td><code>write_file</code></td>
+<td><code>true</code> if a file is given</td>
+<td><code>false</code>: nothing is written to a file</td>
+</tr>
+<tr>
+<td><code>file_per_event</code></td>
+<td><code>false</code></td>
+<td><code>true</code>: every event without a <code>file</code> of its own goes to a file named after <code>file</code> and the event: <code>sim-out_daily.csv</code>, <code>sim-out_crop.csv</code></td>
+</tr>
+<tr>
+<td><code>csv</code></td>
+<td></td>
+<td>the CSV options below</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td></td>
+<td>the list of events and their columns</td>
+</tr>
+<tr>
+<td><code>rows_as_objects</code></td>
+<td><code>false</code></td>
+<td>for server replies: each row as a JSON object keyed by the column names, instead of one list per column</td>
+</tr>
+</tbody>
+</table>
+<p>An event with its own <code>"file"</code> (relative to the document) is written there,
+with only its rows. The events without one go to <code>file</code>, one section after
+the other, each headed by the event's name:</p>
+<div class="highlight"><pre><span></span><code>"yearly"
+date.year,water.recharge,nitrogen.leaching
+[],[mm],[kgN ha-1]
+1991,74.6,3.1
+...
+</code></pre></div>
+<p>(MONICA 3: <code>path-to-output</code> + <code>file-name</code> were relative to the working
+directory; format 2's <code>file</code> is relative to the document. MONICA 3's
+<code>monica-run -m</code> is <code>"file_per_event": true</code>.)</p>
+<h3 id="csv-options-csv">CSV options (<code>csv</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>separator</code></td>
+<td><code>","</code></td>
+<td>the column separator</td>
+</tr>
+<tr>
+<td><code>include_header_row</code></td>
+<td><code>true</code></td>
+<td>a row with the column names</td>
+</tr>
+<tr>
+<td><code>include_units_row</code></td>
+<td><code>true</code></td>
+<td>a row with the units, e.g. <code>[kgDM ha-1]</code></td>
+</tr>
+<tr>
+<td><code>include_aggregation_rows</code></td>
+<td><code>false</code></td>
+<td>two rows with the columns' definitions, as MONICA understood them and as given</td>
+</tr>
+<tr>
+<td><code>precision</code></td>
+<td><code>6</code></td>
+<td>significant digits of the numbers</td>
+</tr>
+</tbody>
+</table>
+<p>The defaults differ from MONICA 3's (which had no rows and no separator
+unless they were set); the converter writes the old settings into the
+document.</p>
+<hr />
+<h2 id="events-when-a-row-is-written">Events: when a row is written</h2>
+<p>Each entry of <code>events</code> is <code>{"event": ..., "columns": [...]}</code> (or a
+<a href="#shortcuts-whole-events-by-name">shortcut</a>) and produces one section (or
+file). The event is one of</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"daily"</code></td>
+<td>a row every day</td>
+</tr>
+<tr>
+<td><code>"monthly"</code></td>
+<td>a row per month, aggregated over the month</td>
+</tr>
+<tr>
+<td><code>"yearly"</code></td>
+<td>a row per year, aggregated over the year</td>
+</tr>
+<tr>
+<td><code>"run"</code></td>
+<td>one row, aggregated over the whole simulation</td>
+</tr>
+<tr>
+<td><code>"crop"</code></td>
+<td>a row per crop, aggregated from sowing to harvest</td>
+</tr>
+<tr>
+<td><code>"xxxx-03-31"</code></td>
+<td>a row on every date that matches; <code>xxxx</code> is any year, <code>xx</code> any month or day; a day beyond the month's end is its last day (<code>xxxx-xx-31</code>)</td>
+</tr>
+<tr>
+<td>a workstep or crop event</td>
+<td>a row when it happens: <code>"Sowing"</code>, <code>"Harvest"</code>, <code>"Cutting"</code>, <code>"MineralFertilization"</code>, <code>"OrganicFertilization"</code>, <code>"Tillage"</code>, <code>"Irrigation"</code>, <code>"AutomaticIrrigation"</code>, <code>"SetValue"</code>, <code>"emergence"</code>, <code>"anthesis"</code>, <code>"maturity"</code>, <code>"cereal-stem-elongation"</code>, <code>"Stage-1"</code>, <code>"Stage-2"</code>, ...</td>
+</tr>
+<tr>
+<td><code>["at", "crop.stage", "=", 2]</code></td>
+<td>a row each day the condition holds; short: <code>["crop.stage", "=", 2]</code>, also with layers: <code>[["soil.moisture", 1], "&lt;", 0.15]</code></td>
+</tr>
+<tr>
+<td><code>["while", "crop.stage", "=", 5]</code></td>
+<td>aggregated over the days the condition holds</td>
+</tr>
+<tr>
+<td>an object</td>
+<td><code>start</code>/<code>end</code> (the event is active between these dates), <code>from</code>/<code>to</code> (aggregate from one event or date to another), <code>at</code>, <code>while</code></td>
+</tr>
+</tbody>
+</table>
+<p>Examples of the object form:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"from": "Sowing", "to": "anthesis"}</code></td>
+<td>aggregated from sowing to anthesis</td>
+</tr>
+<tr>
+<td><code>{"start": "xxxx-05-01", "end": "xxxx-07-31", "at": "xxxx-xx-15"}</code></td>
+<td>on the 15th of May, June and July</td>
+</tr>
+<tr>
+<td><code>{"from": "Sowing", "to": "anthesis", "while": ["water.et_ratio", "&lt;", 0.4]}</code></td>
+<td>aggregated from sowing to anthesis, on the days with drought stress</td>
+</tr>
+</tbody>
+</table>
+<p>The shortcuts are: <code>"daily"</code> = <code>{"at": "xxxx-xx-xx"}</code>, <code>"monthly"</code> =
+<code>{"from": "xxxx-xx-01", "to": "xxxx-xx-31"}</code>, <code>"yearly"</code> = <code>{"from":
+"xxxx-01-01", "to": "xxxx-12-31"}</code>, <code>"crop"</code> = <code>{"from": "Sowing", "to":
+"Harvest"}</code>, <code>"run"</code> = from the first to the last day.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>With <code>file_per_event</code>, an event named by a word gets a file named after
+it (<code>sim-out_crop.csv</code>); one in the object or list form is numbered by
+its place in <code>events</code> (<code>sim-out_event-3.csv</code>) - give it a <code>"name"</code>
+(<code>{"event": {"from": "Sowing", "to": "anthesis"}, "name": "vegetative",
+...}</code> → <code>sim-out_vegetative.csv</code>, and the section is called so) or a
+<code>"file"</code> of its own.</p>
+</div>
+<h3 id="shortcuts-whole-events-by-name">Shortcuts: whole events by name</h3>
+<p>A shortcut is a complete entry of <code>events</code> - the event and its columns -
+by name. A water balance, say, needs the right columns <em>and</em> the right
+event; a shortcut brings both:</p>
+<div class="highlight"><pre><span></span><code>"events": [
+  "monica:water-balance",                                                   // one row per year
+  {"include": "monica:water-balance", "event": "daily", "name": "wb-daily"}, // the same columns, daily
+  {"include": "events/my-n-check.jsonc"},                                   // one of your own
+  "monica:crop-summary"
+]
+</code></pre></div>
+<ul>
+<li><code>"monica:&lt;name&gt;"</code> is short for <code>{"include": "monica:&lt;name&gt;"}</code>. Next to
+  the include, <code>event</code>, <code>file</code> and <code>name</code> replace the shortcut's own. To
+  change the columns, write the event out yourself.</li>
+<li>The section - and with <code>file_per_event</code> the file, <code>sim-out_water-balance.csv</code></li>
+<li>is named after the shortcut (or after the included file: <code>my-n-check</code>). Two
+  entries with the same name are an error: give one a <code>"name"</code>.</li>
+<li><strong>Your own shortcuts</strong> are files holding one event, <code>{"event": ...,
+  "columns": [...]}</code>, included relative to the document. So a project shares
+  its standard tables the way it shares <a href="#output-names">output names</a>.</li>
+<li><code>monica-run resolve</code> writes each shortcut out as the event it runs, with its
+  columns.</li>
+</ul>
+<p>The built-in shortcuts and the columns each one writes:
+<a href="../../../parameters/format2_reference/#output-shortcuts-outputevents">format 2 reference, "Output shortcuts"</a>
+(generated from the same file MONICA reads).</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Event</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>monica:weather</code></td>
+<td><code>daily</code></td>
+<td>the day's weather</td>
+</tr>
+<tr>
+<td><code>monica:crop-daily</code></td>
+<td><code>daily</code></td>
+<td>the crop's state: stage, LAI, biomass, yield, rooting depth, N, the water and N stress</td>
+</tr>
+<tr>
+<td><code>monica:crop-summary</code></td>
+<td><code>crop</code></td>
+<td>one row per crop: sowing, harvest, yield, maximum biomass and LAI, N uptake, transpiration and ET, mean stresses</td>
+</tr>
+<tr>
+<td><code>monica:water-balance</code></td>
+<td><code>yearly</code></td>
+<td>the soil's water balance, see below</td>
+</tr>
+</tbody>
+</table>
+<h4 id="the-water-balance-monicawater-balance">The water balance: <code>monica:water-balance</code></h4>
+<p>Its columns are exactly the terms of MONICA's own daily check of the soil's
+water balance, so the rows of the table close:</p>
+<div class="highlight"><pre><span></span><code>water.storage (this row) - water.storage (the row before)
+  =   water.irrigation + water.surface_input + water.capillary_rise_added
+    + water.minimum_moisture_added + water.groundwater_inflow
+    - water.runoff - water.evaporation - water.evaporation_surface
+    - water.transpiration_soil - water.shared_transpiration - water.drainage
+</code></pre></div>
+<p>with every flux summed over the row's days, all in mm:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>water.storage</code></td>
+<td>the water in the profile and on its surface, at the row's end (<code>LAST</code>)</td>
+</tr>
+<tr>
+<td><code>water.irrigation</code></td>
+<td>irrigation (it goes onto the surface, or into a layer, before the day's soil water step)</td>
+</tr>
+<tr>
+<td><code>water.surface_input</code></td>
+<td>water reaching the soil surface: rain after interception, minus what the snow keeps, plus its melt water</td>
+</tr>
+<tr>
+<td><code>water.capillary_rise_added</code></td>
+<td>water capillary rise brings into the profile</td>
+</tr>
+<tr>
+<td><code>water.minimum_moisture_added</code></td>
+<td>water MONICA adds to keep the minimum moisture after evapotranspiration</td>
+</tr>
+<tr>
+<td><code>water.groundwater_inflow</code></td>
+<td>with a groundwater table: the groundwater's net exchange with the profile (negative: it takes)</td>
+</tr>
+<tr>
+<td><code>water.runoff</code></td>
+<td>surface runoff</td>
+</tr>
+<tr>
+<td><code>water.evaporation</code>, <code>water.evaporation_surface</code></td>
+<td>evaporation from the soil and from the surface water</td>
+</tr>
+<tr>
+<td><code>water.transpiration_soil</code></td>
+<td>transpiration taken from the soil</td>
+</tr>
+<tr>
+<td><code>water.shared_transpiration</code></td>
+<td>intercropping with shared water use: the other crop's transpiration from this soil</td>
+</tr>
+<tr>
+<td><code>water.drainage</code></td>
+<td>water leaving the profile at its bottom (0 with a groundwater table: then it is part of <code>water.groundwater_inflow</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The first row has no row before it. MONICA's tests check that every row
+closes, daily and yearly, on all test simulations, with a groundwater table
+and with intercropping. It doesn't hold with an evapotranspiration
+<a href="../modules/">module</a> (its terms aren't MONICA's), and with intercropping only in
+the first crop's output (the second crop's run works on a copy of the soil).</p>
+<p>There is no nitrogen balance shortcut yet: the soil's N balance has terms
+between MONICA's components (fertilizers, residues, harvest, incorporation)
+that its check doesn't cover yet.</p>
+<hr />
+<h2 id="columns-what-is-written">Columns: what is written</h2>
+<p>A column is an <strong>output name</strong> - such as <code>"crop.yield"</code> or
+<code>"soil.moisture"</code> - with optional layers or an organ, an aggregation, and a
+display name:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"crop.lai"</code></td>
+<td>the value</td>
+</tr>
+<tr>
+<td><code>["weather.precipitation", "SUM"]</code></td>
+<td>aggregated over the event's period</td>
+</tr>
+<tr>
+<td><code>["soil.moisture", 1]</code></td>
+<td>layer 1 (layers count from 1)</td>
+</tr>
+<tr>
+<td><code>["soil.moisture", [1, 3]]</code></td>
+<td>layers 1 to 3, one column each (<code>soil.moisture_1</code>, <code>soil.moisture_2</code>, <code>soil.moisture_3</code>)</td>
+</tr>
+<tr>
+<td><code>["soil.moisture", [1, 3, "AVG"]]</code></td>
+<td>one value from layers 1 to 3</td>
+</tr>
+<tr>
+<td><code>["soil.moisture", {"depth": [0, 0.3]}]</code></td>
+<td>one value from the soil from 0 to 0.3 m, whatever the layers</td>
+</tr>
+<tr>
+<td><code>["soil.moisture", [1, 9, "AVG"], "LAST"]</code></td>
+<td>layers 1 to 9 averaged each day, the last day of the period</td>
+</tr>
+<tr>
+<td><code>["crop.organ_biomass", "Leaf"]</code></td>
+<td>an organ: <code>Root</code>, <code>Leaf</code>, <code>Shoot</code>, <code>Fruit</code>, <code>Struct</code>, <code>Sugar</code></td>
+</tr>
+<tr>
+<td><code>["crop.organ_biomass", "Leaf", "MAX"]</code></td>
+<td>an organ, aggregated</td>
+</tr>
+<tr>
+<td><code>"date\|sowing"</code></td>
+<td>a display name: the column is called <code>sowing</code></td>
+</tr>
+</tbody>
+</table>
+<p>Output names are case-sensitive; operations and organs aren't.</p>
+<h3 id="aggregation-over-time">Aggregation over time</h3>
+<p>For an event with a period (<code>monthly</code>, <code>yearly</code>, <code>crop</code>, <code>run</code>, <code>from</code>/<code>to</code>,
+<code>while</code>), each column is aggregated over the period:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AVG</code></td>
+<td>the mean (the default for numbers)</td>
+</tr>
+<tr>
+<td><code>SUM</code></td>
+<td>the sum - for fluxes such as <code>weather.precipitation</code>, <code>water.et_actual</code>, <code>water.recharge</code>, <code>nitrogen.leaching</code></td>
+</tr>
+<tr>
+<td><code>MIN</code>, <code>MAX</code>, <code>MEDIAN</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>FIRST</code>, <code>LAST</code></td>
+<td>the value on the first or the last day (use them for texts: <code>["date", "LAST"]</code>, <code>["crop.name", "FIRST"]</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>For an event without a period (<code>daily</code>, a date, a workstep event) the
+operation has no effect.</p>
+<h3 id="layers-and-depth-ranges">Layers and depth ranges</h3>
+<p>A value per soil layer (<code>soil.moisture</code>, <code>soil.no3</code>, <code>soil.temperature</code>, <code>soil.soc</code>, ...) needs layers or a
+depth range - without them it is written as 0, and MONICA warns about it. A <strong>layer range</strong> <code>[from, to, op]</code> gives one column per layer,
+or with <code>op</code> one value:</p>
+<table>
+<thead>
+<tr>
+<th><code>op</code></th>
+<th>one value from the layers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AVG</code></td>
+<td>the mean</td>
+</tr>
+<tr>
+<td><code>SUM</code></td>
+<td>the sum - for amounts per layer, e.g. <code>soil.mineral_n_mass</code> [kgN ha-1]</td>
+</tr>
+<tr>
+<td><code>INT</code></td>
+<td>the integral: value × layer thickness, summed - for values per volume, e.g. <code>soil.no3</code> [kgN m-3] gives kgN m-2, <code>soil.moisture</code> [m3 m-3] gives m of water</td>
+</tr>
+<tr>
+<td><code>MIN</code>, <code>MAX</code>, <code>MEDIAN</code>, <code>FIRST</code>, <code>LAST</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>depth range</strong> <code>{"depth": [from, to, op]}</code> (depths in m, or <code>[30, "cm"]</code>)
+takes the parts of the layers between the two depths, whatever the layer
+thickness - so the same output works with 10 cm and 5 cm layers. <code>op</code> is
+<code>AVG</code> (by thickness, the default), <code>INT</code>, <code>SUM</code> (each layer adds its share),
+<code>MIN</code>, <code>MAX</code>, <code>MEDIAN</code>, <code>FIRST</code> or <code>LAST</code>.</p>
+<div class="highlight"><pre><span></span><code>["soil.moisture", {"depth": [0, 0.3]}],                            // mean moisture 0-30 cm [m3 m-3]
+["soil.moisture|water_0_90cm", {"depth": [0, [90, "cm"], "INT"]}], // water 0-90 cm [m]
+["soil.no3|no3_0_30cm", {"depth": [0, 0.3, "INT"]}],               // nitrate-N 0-30 cm [kgN m-2]
+["nitrogen.mineralization_layer", {"depth": [0, 0.9, "SUM"]}]      // mineralization 0-90 cm [kgN ha-1]
+</code></pre></div>
+<p>MONICA warns about a <code>SUM</code> over a depth of a value per volume (it grows with
+thinner layers) and about an <code>INT</code> of a value that isn't per volume.
+<code>crop.rooted_layers</code> is the rooting depth in layers, <code>crop.rooting_depth</code> in m.</p>
+<h3 id="any-model-value-by-its-path">Any model value by its path</h3>
+<p>Besides the output names, a column can name any value of the model by its
+<strong>path</strong> - the same names as in the parameters:</p>
+<div class="highlight"><pre><span></span><code>"soil_moisture.actual_evapotranspiration",
+["soil_column.layers.moisture", [1, 3]],
+{"path": "current_crop_module.leaf_area_index", "name": "LAI"}
+</code></pre></div>
+<p>The object form has these keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>the model value, or an <a href="#output-names">output name</a></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>the column name (default: the path)</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>the unit shown (default: the value's own)</td>
+</tr>
+<tr>
+<td><code>layers</code></td>
+<td>as above: <code>1</code>, <code>[1, 3]</code>, <code>[1, 3, "AVG"]</code>, <code>{"depth": [0, 0.3]}</code></td>
+</tr>
+<tr>
+<td><code>organ</code></td>
+<td>for a value per organ: <code>root</code>, <code>leaf</code>, <code>shoot</code>, <code>fruit</code>, <code>struct</code>, <code>sugar</code></td>
+</tr>
+<tr>
+<td><code>agg</code></td>
+<td>the aggregation over time</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>decimal places (also of a value aggregated over layers or a depth range)</td>
+</tr>
+<tr>
+<td><code>calc</code></td>
+<td>a calculation, see below</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>what a value that isn't there is written as, see <a href="#missing-values-missing">below</a></td>
+</tr>
+</tbody>
+</table>
+<p>The paths start with the parts of the model: <code>soil_column</code> (and its
+<code>layers</code>), <code>soil_moisture</code>, <code>soil_organic</code>, <code>soil_transport</code>,
+<code>current_crop_module</code>, <code>climate_data.#last</code> (today's weather), and
+<code>modules.&lt;process&gt;_drivers.&lt;name&gt;</code> for <a href="../modules/">modules</a>.</p>
+<p>An organ can be named in the path too:
+<code>current_crop_module.organ_biomass.leaf</code>.</p>
+<h3 id="derived-values-derived">Derived values: <code>derived.*</code></h3>
+<p>Some values aren't stored in the model but computed from it: the date's
+parts, the crop's name, the yields, the soil's organic carbon per layer, the
+pools of the organic layers. They have paths of their own under <code>derived.</code>
+and are used like any other path:</p>
+<div class="highlight"><pre><span></span><code>"derived.crop.primary_yield",
+["derived.soil.organic_carbon", {"depth": [0, 0.3]}],
+{"path": "derived.crop.organ_biomass", "organ": "leaf", "round": 1},
+{"path": "derived.date.day_of_year", "cast": "INT"}
+</code></pre></div>
+<p>The complete list, with units, is at the end of the
+<a href="../../../parameters/format2_reference/#derived-values-output-paths">format 2 reference</a>.
+They aren't rounded (neither are the readable names: <code>crop.yield</code> is
+<code>{"path": "derived.crop.primary_yield"}</code>); MONICA 3's names round them as
+before (<code>Yield</code> is <code>{"path": "derived.crop.primary_yield", "round": 1}</code>).</p>
+<h3 id="calculations-calc">Calculations: <code>calc</code></h3>
+<p>A column in the object form can calculate with other values:</p>
+<div class="highlight"><pre><span></span><code>{"path": "soil_moisture.actual_evapotranspiration", "name": "ETa/ET0", "unit": "1",
+ "calc": [["/", "soil_moisture.reference_evapotranspiration"]], "agg": "AVG"},
+{"path": "climate_data.#last.tmax", "name": "hot_days", "unit": "d",
+ "calc": ["&gt;=", 30], "agg": "SUM"}
+</code></pre></div>
+<p><code>calc</code> is a list of steps applied left to right, without precedence; a single
+step may be written without the outer list. A step is <code>[operator, operand]</code>
+or <code>[function]</code>, with the operators and functions of the
+<a href="../run_and_climate/#calculations-calc">climate columns</a> (comparisons give 1 or
+0). An operand is a number or another output in any column form - also an
+object with its own <code>calc</code>, which is how to write brackets. The steps are
+applied each day; the aggregation over time (<code>agg</code>) then works on the
+results. Values per layer are combined layer by layer.</p>
+<p>The arithmetic follows IEEE: a division by zero gives <code>inf</code>, <code>0/0</code> gives
+<code>NaN</code>, and the CSV shows them.</p>
+<p><strong>The conditional step</strong> <code>["?", then, else]</code>: where the value so far isn't 0
+(a comparison gives 1 or 0), <code>then</code>, otherwise <code>else</code> - each a number or an
+output. A ratio without a division by zero:</p>
+<div class="highlight"><pre><span></span><code>{"path": "water.et_potential", "name": "eta_etc", "round": 2,
+ "calc": [["&gt;", 0], ["?", {"path": "water.et_actual", "calc": ["/", "water.et_potential"]}, 1]]}
+</code></pre></div>
+<h3 id="missing-values-missing">Missing values: <code>missing</code></h3>
+<p>A value that isn't there - no crop yet, a layer below the soil profile, an
+organ the species doesn't have - is written as <code>missing</code> says:</p>
+<table>
+<thead>
+<tr>
+<th><code>missing</code></th>
+<th>written</th>
+<th>in a layer aggregate (<code>AVG</code>, <code>SUM</code>, ...)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code> (the default, as MONICA 3)</td>
+<td>0</td>
+<td>counts as 0</td>
+</tr>
+<tr>
+<td>a number, e.g. <code>-9999</code></td>
+<td>that number</td>
+<td>left out</td>
+</tr>
+<tr>
+<td><code>"NaN"</code></td>
+<td><code>NaN</code></td>
+<td>left out</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>an empty cell (<code>null</code> in JSON)</td>
+<td>left out; the aggregation over time leaves it out too</td>
+</tr>
+<tr>
+<td><code>"last"</code></td>
+<td>for a layer: the value of the last layer there is</td>
+<td>left out</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>{"path": "crop.lai", "missing": null, "agg": "AVG"}   // the average LAI of the days with a crop
+</code></pre></div>
+<p>In a <code>calc</code> a missing value stays missing (also through the branch a <code>"?"</code>
+takes, not through the other one), and the result is written as <code>missing</code>
+says - <code>crop.lai + 1</code> without a crop is not 1.</p>
+<h3 id="output-names">Output names</h3>
+<p>An output name such as <code>crop.lai</code> or <code>soil.moisture</code> is a <strong>definition</strong> of a
+column: a path plus perhaps a unit, layers, a <code>calc</code>, rounding. Where the
+names come from:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Names</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the readable names</td>
+<td><code>crop.lai</code>, <code>crop.yield</code>, <code>water.et_actual</code>, <code>soil.moisture</code>, ... (<a href="#common-output-names">the list</a>)</td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>monica:monica3</code></td>
+<td>MONICA 3's names: <code>LAI</code>, <code>Yield</code>, <code>Act_ET</code>, <code>Mois</code>, ...</td>
+<td>with <code>{"include": "monica:monica3"}</code>; a converted MONICA 3 file has it</td>
+</tr>
+<tr>
+<td><code>monica:icasa</code></td>
+<td>the ICASA codes of AgMIP and AMEI: <code>LAID</code>, <code>CWAD</code>, <code>CWAM</code>, <code>ETCM</code>, ... (<a href="../output_names_icasa/">ICASA codes</a>)</td>
+<td>with <code>{"include": "monica:icasa"}</code></td>
+</tr>
+<tr>
+<td>your own</td>
+<td>anything</td>
+<td>in <code>library.outputs</code>, or a file of them included there</td>
+</tr>
+</tbody>
+</table>
+<p>All of them go into <code>library.outputs</code>: definitions (name → definition), a
+file of definitions, a built-in set, or a list of these - a later definition
+of a name replaces an earlier one:</p>
+<div class="highlight"><pre><span></span><code>"library": {
+  "outputs": [
+    {"include": "monica:monica3"},            // Mois, Yield, ... as in MONICA 3
+    {"include": "../common/my-outputs.jsonc"}, // a file of your own: name -&gt; definition
+    {
+      "yield_t":    {"path": "crop.yield", "calc": ["/", 1000], "unit": "t ha-1", "round": 2},
+      "water_0_30": {"path": "soil.moisture", "layers": {"depth": [0, 0.3, "INT"]}, "round": 4,
+                     "description": "water storage 0-30 cm [m]"},
+      "eta_et0":    {"path": "water.et_actual", "calc": ["/", "water.et0"], "unit": "1", "round": 3},
+      "Mois":       {"path": "Mois", "round": 2}   // MONICA 3's Mois, rounded to 2 digits
+    }
+  ]
+}
+</code></pre></div>
+<p>A definition is a column object (the keys above, and <code>description</code>). The
+names are then used like any other:</p>
+<div class="highlight"><pre><span></span><code>{"event": "crop", "columns": ["crop.name", ["yield_t", "LAST"], ["water_0_30", "AVG"]]},
+{"event": "daily", "columns": ["date", "eta_et0", ["Mois", [1, 3]]]}
+</code></pre></div>
+<p>(<code>eta_et0</code> is daily here: on a day with <code>water.et0</code> = 0 the ratio is <code>NaN</code> or
+<code>inf</code>, and an average over the crop's days would be too.)</p>
+<ul>
+<li><strong><code>path</code></strong> is a path into the model or another output's name. A name
+  brings its definition along (rounding, unit, layers, <code>calc</code>), which the
+  definition's other keys then change.</li>
+<li><strong>Where a name is looked up:</strong> in the document's definitions (with the
+  included files and <code>monica:icasa</code>), then in MONICA 3's names (if
+  included), then in the readable names, then as a path. A definition may use
+  its own name for the built-in one (<code>"Mois"</code> above). One that comes back to
+  itself (<code>A</code> → <code>B</code> → <code>A</code>) is left out with a message.</li>
+<li><strong>With a <code>calc</code></strong> the value and its operands are read unrounded and only the result is
+  rounded, as <code>round</code> says; the column has no unit unless <code>unit</code> gives one. A
+  name's own <code>calc</code> comes first, then the steps of the column that uses it.</li>
+<li><strong>Everywhere an output name goes:</strong> in the array form (<code>["yield_t", "MAX"]</code>,
+  <code>["water_0_30", "AVG"]</code>), as an operand of a <code>calc</code>, as a column object's
+  <code>path</code>, in an event's condition, in a <a href="../rotations_and_worksteps/"><code>SetValue</code></a>
+  workstep. A display name works as with any name: <code>"yield_t|yield"</code>.</li>
+<li><strong>Your own sets:</strong> a file of definitions (name → definition, comments
+  allowed) is included with <code>{"include": "file.jsonc"}</code>, relative to the
+  document - so a project, a group or an exercise shares one list of output
+  names, and each document switches it on where it wants it.</li>
+</ul>
+<p>A definition is checked when the document is read (it needs a <code>path</code>, only
+the keys above); whether its path and <code>calc</code> work is checked when a column
+uses it.</p>
+<h4 id="the-readable-names">The readable names</h4>
+<p>They are defined in
+<a href="https://github.com/zalf-rpm/monica/blob/main/src/monica/io/outputs-named.jsonc"><code>outputs-named.jsonc</code></a>,
+which is built into MONICA: <code>domain.quantity</code>, with the domains <code>date</code>,
+<code>weather</code>, <code>crop</code>, <code>water</code>, <code>soil</code>, <code>nitrogen</code>, <code>carbon</code> and <code>management</code>.
+Each has the value of a MONICA 3 name (its description names it), without
+rounding and with the unit of the model's value. MONICA 3's duplicates are
+gone, and some values have a name for the first time (<code>water.drainage</code>,
+<code>water.transpiration_potential</code>, <code>soil.mineral_n_mass</code>,
+<code>soil.water_storage</code>, <code>crop.harvest_index</code>, ...).</p>
+<div class="admonition warning">
+<p class="admonition-title">The stresses are turned around</p>
+<p><code>crop.water_stress</code>, <code>crop.n_stress</code>, <code>crop.heat_stress</code>,
+<code>crop.frost_stress</code>, <code>crop.oxygen_stress</code> are <strong>0 = no stress, 1 = the
+process stops</strong> (as DSSAT and AgMIP report stresses): 1 minus MONICA 3's
+factors <code>TraDef</code>, <code>NDef</code>, <code>HeatRed</code>, <code>FrostRed</code>, <code>OxRed</code> (1 = no stress).
+Without a crop they are 0.</p>
+</div>
+<h4 id="monica-3s-names-monicamonica3">MONICA 3's names: <code>monica:monica3</code></h4>
+<p>MONICA 3's 182 output names (<code>AbBiom</code>, <code>Act_ET</code>, <code>Mois</code>, <code>TraDef</code>, ...) are
+defined in
+<a href="https://github.com/zalf-rpm/monica/blob/main/src/monica/io/outputs.jsonc"><code>outputs.jsonc</code></a>:
+a path plus rounding, e.g.
+<code>"Act_ET": {"path": "soil_moisture.actual_evapotranspiration", "round": 1, "unit": "mm"}</code>,
+a <a href="#derived-values-derived">derived value</a> (<code>"Yield": {"path": "derived.crop.primary_yield", "round": 1}</code>)
+or a <code>calc</code> (<code>Pot_ET</code>, <code>ETa/ETc</code>). They give exactly MONICA 3's values.</p>
+<p>A format 2 document has them only with</p>
+<div class="highlight"><pre><span></span><code>"library": {"outputs": {"include": "monica:monica3"}}
+</code></pre></div>
+<p>Without it, a MONICA 3 name is left out with a message that gives the
+readable name: <code>ignoring output "Mois" - a MONICA 3 name: use
+"soil.moisture", or include MONICA 3's names: ...</code>. A MONICA 3 file
+(sim.json + crop.json + site.json, also a request to a server in the old
+format) is converted with the include, so it runs as it did;
+<a href="../converting_from_monica_3/"><code>monica-run convert</code></a> writes it into the new
+document.</p>
+<p>Unlike your own definitions, MONICA 3's names don't round a value
+aggregated over layers or a depth range (as in MONICA 3). The organic outputs
+(<code>SOMf</code>, <code>Nmin</code>, <code>OrgN</code>, ...) have <code>"missing": "last"</code>: below the organic
+layers they repeat the last organic layer's value, as MONICA 3 did - except
+that a layer range past them now has as many values as columns (MONICA 3
+wrote fewer, and the row's later columns shifted).</p>
+<h4 id="the-icasa-codes-monicaicasa">The ICASA codes: <code>monica:icasa</code></h4>
+<p>For AgMIP and AMEI exercises, <code>{"include": "monica:icasa"}</code> makes the ICASA
+codes output names. Some of them only make sense in a particular event
+(<code>CWAA</code> at anthesis, <code>CWAM</code> at maturity, <code>ETCM</code> summed over the season):
+see <a href="../output_names_icasa/">ICASA output codes</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An unknown output name or path is left out with a message, e.g.
+<code>parse_output_ids: ignoring output "Tavgg" - no field "Tavgg" on Monica_Model</code>.
+(MONICA 3 left it out silently.)</p>
+</div>
+<hr />
+<h2 id="common-output-names">Common output names</h2>
+<p>The complete list, with every name's path and description, is MONICA's
+<a href="https://github.com/zalf-rpm/monica/blob/main/src/monica/io/outputs-named.jsonc"><code>outputs-named.jsonc</code></a>;
+the <a href="../../../parameters/format2_reference/">format 2 reference</a> gives the
+units of the paths. MONICA 3's names (with <code>monica:monica3</code>) are in
+<a href="https://github.com/zalf-rpm/monica/blob/main/src/monica/io/outputs.jsonc"><code>outputs.jsonc</code></a>;
+the MONICA 3 documentation describes them by topic.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Unit</th>
+<th></th>
+<th>MONICA 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code>, <code>date.year</code>, <code>date.month</code>, <code>date.day_of_year</code></td>
+<td></td>
+<td>the date</td>
+<td><code>Date</code>, <code>Year</code>, <code>Month</code>, <code>DOY</code></td>
+</tr>
+<tr>
+<td><code>crop.name</code></td>
+<td></td>
+<td>the crop's name</td>
+<td><code>Crop</code></td>
+</tr>
+<tr>
+<td><code>management.cultivation_method</code></td>
+<td></td>
+<td>the number of the cultivation method</td>
+<td><code>CM-count</code></td>
+</tr>
+<tr>
+<td><code>crop.stage</code></td>
+<td></td>
+<td>the development stage (from 1)</td>
+<td><code>Stage</code></td>
+</tr>
+<tr>
+<td><code>crop.temperature_sum</code></td>
+<td>°C d</td>
+<td>temperature sum</td>
+<td><code>TempSum</code></td>
+</tr>
+<tr>
+<td><code>crop.aboveground_biomass</code></td>
+<td>kgDM ha-1</td>
+<td>aboveground biomass</td>
+<td><code>AbBiom</code></td>
+</tr>
+<tr>
+<td><code>crop.organ_biomass</code> (organ)</td>
+<td>kgDM ha-1</td>
+<td>biomass of an organ</td>
+<td><code>OrgBiom</code></td>
+</tr>
+<tr>
+<td><code>crop.yield</code>, <code>crop.secondary_yield</code></td>
+<td>kgDM ha-1</td>
+<td>primary and secondary yield</td>
+<td><code>Yield</code>, <code>SecondaryYield</code></td>
+</tr>
+<tr>
+<td><code>crop.lai</code></td>
+<td>m2 m-2</td>
+<td>leaf area index</td>
+<td><code>LAI</code></td>
+</tr>
+<tr>
+<td><code>crop.height</code></td>
+<td>m</td>
+<td>crop height</td>
+<td><code>Height</code></td>
+</tr>
+<tr>
+<td><code>crop.rooting_depth</code>, <code>crop.effective_rooting_depth</code></td>
+<td>m</td>
+<td>rooting depth, effective rooting depth</td>
+<td><code>RootingDepth</code>, <code>EffRootDep</code></td>
+</tr>
+<tr>
+<td><code>crop.n_aboveground</code>, <code>crop.n_yield</code></td>
+<td>kgN ha-1</td>
+<td>N in the aboveground biomass, in the yield</td>
+<td><code>AbBiomN</code>, <code>YieldN</code></td>
+</tr>
+<tr>
+<td><code>crop.protein</code></td>
+<td>kg kg-1</td>
+<td>raw protein concentration</td>
+<td><code>Protein</code></td>
+</tr>
+<tr>
+<td><code>crop.n_uptake</code>, <code>crop.n_uptake_sum</code></td>
+<td>kgN ha-1</td>
+<td>N uptake, cumulated</td>
+<td><code>ActNup</code>, <code>SumNUp</code></td>
+</tr>
+<tr>
+<td><code>crop.n_fixed</code></td>
+<td>kgN ha-1</td>
+<td>biologically fixed N</td>
+<td><code>NFixed</code></td>
+</tr>
+<tr>
+<td><code>water.transpiration</code>, <code>crop.water_stress</code></td>
+<td>mm, 0-1</td>
+<td>transpiration, water stress (0 = none)</td>
+<td><code>Tra</code>, <code>TraDef</code></td>
+</tr>
+<tr>
+<td><code>water.et_ratio</code></td>
+<td></td>
+<td>actual / potential evapotranspiration</td>
+<td><code>ETa/ETc</code></td>
+</tr>
+<tr>
+<td><code>crop.n_stress</code>, <code>crop.heat_stress</code>, <code>crop.frost_stress</code>, <code>crop.oxygen_stress</code></td>
+<td>0-1</td>
+<td>stresses: N, heat, frost, oxygen (0 = none)</td>
+<td><code>NDef</code>, <code>HeatRed</code>, <code>FrostRed</code>, <code>OxRed</code></td>
+</tr>
+<tr>
+<td><code>carbon.gpp</code>, <code>carbon.npp</code>, <code>carbon.autotrophic_respiration</code></td>
+<td>kgC ha-1</td>
+<td>gross and net primary production, autotrophic respiration</td>
+<td><code>GPP</code>, <code>NPP</code>, <code>Ra</code></td>
+</tr>
+<tr>
+<td><code>soil.moisture</code> (layers)</td>
+<td>m3 m-3</td>
+<td>soil moisture</td>
+<td><code>Mois</code></td>
+</tr>
+<tr>
+<td><code>soil.available_water</code> (layers)</td>
+<td>m3 m-3</td>
+<td>plant-available soil water</td>
+<td><code>PASW</code></td>
+</tr>
+<tr>
+<td><code>soil.temperature</code> (layers), <code>soil.surface_temperature</code></td>
+<td>°C</td>
+<td>soil and surface temperature</td>
+<td><code>STemp</code>, <code>SurfTemp</code></td>
+</tr>
+<tr>
+<td><code>soil.no3</code>, <code>soil.nh4</code>, <code>soil.no2</code>, <code>soil.urea</code> (layers)</td>
+<td>kgN m-3</td>
+<td>nitrate, ammonium, nitrite, urea</td>
+<td><code>NO3</code>, <code>NH4</code>, <code>NO2</code>, <code>Carb</code></td>
+</tr>
+<tr>
+<td><code>soil.mineral_n</code> (layers)</td>
+<td>kgN m-3</td>
+<td>mineral N</td>
+<td><code>N</code></td>
+</tr>
+<tr>
+<td><code>nitrogen.mineralization_layer</code> (layers)</td>
+<td>kgN ha-1</td>
+<td>net N mineralization</td>
+<td><code>Nmin</code></td>
+</tr>
+<tr>
+<td><code>soil.soc</code> (layers)</td>
+<td>kgC kg-1</td>
+<td>soil organic carbon</td>
+<td><code>SOC</code></td>
+</tr>
+<tr>
+<td><code>soil.soc_stock</code> (layers)</td>
+<td>gC m-2</td>
+<td>soil organic carbon</td>
+<td><code>SOC-X-Y</code></td>
+</tr>
+<tr>
+<td><code>weather.precipitation</code>, <code>water.irrigation</code></td>
+<td>mm</td>
+<td>precipitation, irrigation</td>
+<td><code>Precip</code>, <code>Irrig</code></td>
+</tr>
+<tr>
+<td><code>water.et0</code>, <code>water.et_actual</code>, <code>water.evaporation</code></td>
+<td>mm</td>
+<td>reference and actual evapotranspiration, actual evaporation</td>
+<td><code>ET0</code>, <code>Act_ET</code>, <code>Act_Ev</code></td>
+</tr>
+<tr>
+<td><code>water.infiltration</code>, <code>water.runoff</code>, <code>water.recharge</code></td>
+<td>mm</td>
+<td>infiltration, surface runoff, groundwater recharge</td>
+<td><code>Infilt</code>, <code>RunOff</code>, <code>Recharge</code></td>
+</tr>
+<tr>
+<td><code>water.percolation</code>, <code>water.capillary_rise</code> (layers)</td>
+<td>mm</td>
+<td></td>
+<td><code>PercolationRate</code>, <code>CapillaryRise</code></td>
+</tr>
+<tr>
+<td><code>water.snow_depth</code>, <code>water.frost_depth</code></td>
+<td>mm, m</td>
+<td>snow depth, frost depth</td>
+<td><code>SnowD</code>, <code>FrostD</code></td>
+</tr>
+<tr>
+<td><code>water.groundwater_depth</code></td>
+<td>m</td>
+<td>groundwater depth</td>
+<td><code>Groundw</code></td>
+</tr>
+<tr>
+<td><code>nitrogen.leaching</code></td>
+<td>kgN ha-1</td>
+<td>N leaching</td>
+<td><code>NLeach</code></td>
+</tr>
+<tr>
+<td><code>nitrogen.fertilizer_mineral</code></td>
+<td>kgN ha-1</td>
+<td>mineral N fertilization</td>
+<td><code>NFert</code></td>
+</tr>
+<tr>
+<td><code>nitrogen.n2o</code>, <code>nitrogen.volatilization</code>, <code>nitrogen.denitrification</code></td>
+<td>kgN ha-1</td>
+<td>N2O, NH3 volatilization, denitrification</td>
+<td><code>N2O</code>, <code>NH3</code>, <code>Denit</code></td>
+</tr>
+<tr>
+<td><code>carbon.nep</code>, <code>carbon.nee</code>, <code>carbon.heterotrophic_respiration</code></td>
+<td>kgC ha-1</td>
+<td>net ecosystem production and exchange, heterotrophic respiration</td>
+<td><code>NEP</code>, <code>NEE</code>, <code>Rh</code></td>
+</tr>
+<tr>
+<td><code>weather.tmin</code>, <code>weather.tavg</code>, <code>weather.tmax</code> / <code>weather.precipitation</code> / <code>weather.radiation</code> / <code>weather.wind</code> / <code>weather.relative_humidity</code> / <code>weather.sunshine_hours</code></td>
+<td>°C / mm / MJ m-2 / m s-1 / % / h</td>
+<td>today's weather</td>
+<td><code>Tmin</code>, <code>Tavg</code>, <code>Tmax</code> / <code>Precip</code> / <code>Globrad</code> / <code>Wind</code> / <code>Relhumid</code> / <code>Sunhours</code></td>
+</tr>
+<tr>
+<td><code>weather.co2</code></td>
+<td>ppm</td>
+<td>atmospheric CO2</td>
+<td><code>AtmCO2</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="../../../javascripts/tablesort.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

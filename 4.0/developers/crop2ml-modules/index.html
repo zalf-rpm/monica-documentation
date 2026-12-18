@@ -1,0 +1,4555 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Model for Nitrogen and Carbon in Agro-ecosystems">
+      
+      
+      
+        <link rel="canonical" href="https://zalf-rpm.github.io/monica-documentation/4.0/developers/crop2ml-modules/">
+      
+      
+        <link rel="prev" href="../module-plugins/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Crop2ML modules - MONICA 4 Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#swappable-processes-modules" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MONICA 4 Documentation" class="md-header__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MONICA 4 Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Crop2ML modules
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  For AI agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user_guide/overview/" class="md-tabs__link">
+          
+  
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../parameters/overview/" class="md-tabs__link">
+          
+  
+  
+  Parameter Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../model_testing_and_applications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Validation and Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_science/soil_processes/overview/" class="md-tabs__link">
+          
+  
+  
+  Model Science and Algorithm
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../references/publications/" class="md-tabs__link">
+          
+  
+  
+  References and Further Reading
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../support_and_community/faq_and_support/" class="md-tabs__link">
+          
+  
+  
+  Support and Community
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MONICA 4 Documentation" class="md-nav__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MONICA 4 Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/whats_new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's new in MONICA 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/release_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release packages (Windows, Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/dependencies_and_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python support and dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run MONICA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run MONICA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/command_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA from the command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA in Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/python_producer_consumer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running with the Python producer-consumer pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/rundeck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA via Rundeck
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration (format 2)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration (format 2)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/run_and_climate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and climate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/site_and_soil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site and soil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/rotations_and_worksteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library, rotations and worksteps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/output_names_icasa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICASA output codes (AgMIP, AMEI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/intercropping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercropping (research extension)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules (Crop2ML, experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/converting_from_monica_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Converting from MONICA 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced and Distributed Execution
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced and Distributed Execution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/monica_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/hpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPC clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/singularity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Singularity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/troubleshooting/troubleshooting_installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parameter Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/species_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Species parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/cultivar_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cultivar parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/crop_residue_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop residue parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_organic_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil organic parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_moisture_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_temperature_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_transport_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil transport parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Management parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/management_parameters/mineral_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mineral fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/management_parameters/organic_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/environment_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/crop_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop module parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/simulation_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/format2_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All names (format 2 reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_testing_and_applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Science and Algorithm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Science and Algorithm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/evaporation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaporation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_moisture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_frost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil frost
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/snow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/organic_matter_turn-over/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic matter turn-over
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/nitrification_and_denitrification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrification and denitrification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/matter_transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matter transport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/photosynthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photosynthesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Respiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/assimilate_partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assimilate partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/phenology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phenology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/root_growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Root growth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/leaf_area_and_ground_coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leaf area and ground coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/transpiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transpiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/n_uptake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N uptake
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/n_concentration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N concentration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/drought_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drought stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/nitrogen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrogen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/oxygen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxygen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/heat_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heat stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/yield/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yield
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    References and Further Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support and Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Support and Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support_and_community/faq_and_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ & Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process-slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mass-balances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass balances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop2ML modules
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop2ML modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#hard-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hard requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Background
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Background">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-processs-parameter-list-is-its-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A process's parameter list is its interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pycrop2mls-odin-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyCrop2ML's Odin target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-c-amei-branch-reference-not-copied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The C++ AMEI branch (reference, not copied)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-one-union-per-process-monicas-own-implementation-as-its-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 One union per process, MONICA's own implementation as its default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-shared-output-and-shared-input-only-where-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Shared output, and shared input only where needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-one-binding-per-generated-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 One binding per generated module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-configuration-and-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Configuration and modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-where-the-code-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Where the code lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-state-and-serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 State and serialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-monica-needs-from-pycrop2mls-odin-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What MONICA needs from PyCrop2ML's Odin target
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-how-the-modules-are-generated-and-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. How the modules are generated and checked
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. How the modules are generated and checked">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-generating-standalone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Generating, standalone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-monica-as-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 MONICA as driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-integrated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Integrated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-soil-temperature-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 The soil temperature modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-evapotranspiration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Evapotranspiration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-the-module-table-r3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 The module table (R3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-known-issues-in-the-modules-fix-in-the-crop2ml-packages-not-in-bindings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Known issues in the modules (fix in the Crop2ML packages, not in bindings)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="swappable-processes-modules">Swappable processes (modules)</h1>
+<p>MONICA's processes can be swapped at runtime. A process (soil temperature,
+evapotranspiration) can be computed by:</p>
+<ul>
+<li><strong>MONICA's own implementation</strong>: the default;</li>
+<li>a <strong>Crop2ML module</strong>: Odin code generated by PyCrop2ML (the AMEI soil temperature and
+  evapotranspiration models);</li>
+<li>a <strong>hand-written variant</strong>: e.g. a PhD student's experimental version of a process (none
+  exists yet, see <code>docs/open-issues.md</code>).</li>
+</ul>
+<p>The C++ MONICA 3 needed a branch of its own for AMEI (<code>monica_amei</code>, branch <code>amei</code>) because it
+has no module support. Here the module support is part of MONICA, so AMEI needs no fork.</p>
+<p>Each non-default module can run in three modes:</p>
+<ol>
+<li><strong>standalone</strong>: the module runs from a file of inputs, without MONICA (<code>monica-module</code>);</li>
+<li><strong>MONICA as driver</strong>: MONICA supplies the inputs, the module's results are only reported;</li>
+<li><strong>integrated</strong>: the module replaces MONICA's own implementation, and its results feed the
+   rest of the model.</li>
+</ol>
+<p>Modules can also come from shared libraries loaded at startup: <code>docs/module-plugins.md</code>. How
+to configure and run them: <code>docs/how-to-use.md</code>.</p>
+<h2 id="hard-requirements">Hard requirements</h2>
+<ul>
+<li><strong>R1 Off by default, byte-identical.</strong> With nothing configured, MONICA runs exactly the code
+  of its own implementation, and <code>tests/diff_outputs.sh</code> stays byte-identical.</li>
+<li><strong>R2 No noticeable cost.</strong> The module mechanism must not slow MONICA down measurably, in the
+  default configuration nor when MONICA's own implementation is selected explicitly.</li>
+<li><strong>R3 Cheap to extend.</strong> A new variant of a process is one Odin package plus one line that
+  registers it (in <code>src/monica/core/builtin_modules.odin</code> or a plugin package). No other files
+  change.</li>
+</ul>
+<p>Related: <code>docs/CONVENTIONS.md</code> (rules for Odin code here), <code>docs/how-to-use.md</code> "Saving and
+loading the model state", the C++ AMEI branch (frozen, reference only), and in PyCrop2ML
+<code>doc/odin-target.md</code> and <code>plan-odin-target.md</code> (the B numbers below, B9-B12, are that file's).</p>
+<hr />
+<h2 id="0-background">0. Background</h2>
+<h3 id="a-processs-parameter-list-is-its-interface">A process's parameter list is its interface</h3>
+<p>MONICA 4 passes a process its inputs as explicit parameters, where the C++ uses back-pointers,
+e.g.</p>
+<div class="highlight"><pre><span></span><code><span class="nc">soil</span><span class="err">.</span><span class="nc">soil_temperature_step</span><span class="p">(</span><span class="nc">&amp;st, tmin, tmax, globrad, soil_coverage,</span>
+<span class="nc">                           snow_depth, temperature_under_snow</span><span class="p">)</span>
+</code></pre></div>
+<p>in <code>monica_model_general_step</code> (<code>src/monica/core/monica_model.odin</code>). That parameter list <em>is</em>
+the interface of the process. The module mechanism wraps this call.</p>
+<h3 id="pycrop2mls-odin-target">PyCrop2ML's Odin target</h3>
+<p><code>cyml -p &lt;package&gt; odin</code> generates one Odin package per Crop2ML package:</p>
+<ul>
+<li><code>&lt;Comp&gt;_State</code>, <code>_Rate</code>, <code>_Auxiliary</code> and <code>_Exogenous</code> structs with <code>destroy_*</code> procs;</li>
+<li>one struct per ModelUnit (its parameters) with <code>make_*</code> (defaults), <code>destroy_*</code>, <code>*_init</code> and
+  <code>*_calculate_model</code>;</li>
+<li>a Component struct holding the ModelUnits, with setters for the composition parameters and
+  <code>*_init</code> / <code>*_calculate_model</code> procs.</li>
+</ul>
+<p>The generated packages pass <code>odin check -vet</code>, and their results equal those of the generated
+Python code (bit-identical, or within about 1e-14 relative where <code>cr_math</code> and libm differ),
+except BiomaSurfacePartonSoilSWATHourlyPartonC, which can't run on any target (B9).</p>
+<h3 id="the-c-amei-branch-reference-not-copied">The C++ AMEI branch (reference, not copied)</h3>
+<ul>
+<li>One adapter per module (<code>src/modules/&lt;process&gt;/&lt;Model&gt;_monica_interface.{h,cpp}</code> there,
+  deriving from <code>monica::Run</code>), owning the generated Component and its five structs.</li>
+<li>Selection by name in sim.json (<code>SoilTempModel</code>, <code>EvapotranspirationModel</code>), dispatched by an
+  if/else chain in <code>monica-model.cpp</code>.</li>
+<li>"MONICA as driver" is a compile-time switch (<code>AMEI_SENSITIVITY_ANALYSIS</code>) and takes extra
+  inputs from <code>simPs.customData</code> and spare climate columns (<code>x1</code>…<code>x6</code>).</li>
+<li>Outputs are per-module ids in <code>build-output.cpp</code> that dereference the adapter without a null
+  check.</li>
+</ul>
+<p>Taken from it: adapters (bindings) as the only code that knows both MONICA and a module;
+selection by name. Not taken: the compile-time mode, implicit inputs, per-module output ids,
+repeated input code.</p>
+<hr />
+<h2 id="1-design">1. Design</h2>
+<h3 id="11-one-union-per-process-monicas-own-implementation-as-its-default">1.1 One union per process, MONICA's own implementation as its default</h3>
+<div class="highlight"><pre><span></span><code><span class="err">S</span><span class="nc">oil_Temperature_Impl</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">union</span><span class="w"> </span><span class="err">#</span><span class="nc">no_nil</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="err">S</span><span class="nc">oil_Temperature</span><span class="p">,</span><span class="w">           </span><span class="p">//</span><span class="w"> </span><span class="err">MONICA'</span><span class="nc">s</span><span class="w"> </span><span class="nc">own</span><span class="p">,</span><span class="w"> </span><span class="nc">unchanged</span>
+<span class="w">    </span><span class="err">^S</span><span class="nc">oil_Temperature_Module</span><span class="p">,</span><span class="w">   </span><span class="p">//</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">module</span><span class="w"> </span><span class="p">(</span><span class="nc">built in or from a plugin</span><span class="p">)</span><span class="w"> </span><span class="nc">behind</span><span class="w"> </span><span class="nc">its</span><span class="w"> </span><span class="nc">binding</span><span class="w"> </span><span class="p">(</span><span class="nc">§1.3</span><span class="p">)</span>
+<span class="err">}</span>
+</code></pre></div>
+<p><code>#no_nil</code> makes the first variant the zero value, so an unconfigured <code>Monica_Model</code> selects
+MONICA's own implementation (<code>src/monica/core/soil_temperature_impl.odin</code>). Dispatch in
+<code>monica_model_general_step</code> is a <code>switch</code> on the union: MONICA's own case calls
+<code>soil_temperature_step</code> with the same arguments as without modules.</p>
+<p>Why this meets R1 and R2:</p>
+<ul>
+<li>The default branch calls the existing proc with the existing arguments in the existing order.
+  No data is copied, and no arithmetic changes, so byte-identity holds by construction; the
+  test only confirms it.</li>
+<li>A <code>switch</code> on a union per process per day costs nanoseconds, against many thousands of
+  floating-point operations in the step. Union dispatch is preferable to proc pointers: the
+  compiler sees every case, and the default case can be inlined.</li>
+<li>The other places that touch <code>model.soil_temperature</code> (init, reflective outputs, other
+  processes reading soil temperature results) go through the same <code>switch</code>, or through the
+  shared output of §1.2: the automatic sowing's soil temperature average and the <code>STemp</code>
+  output read <code>model.soil_column</code> directly. <code>reflectpath</code> traverses unions: a field segment is
+  looked up in the variants (struct or pointer to struct, first match wins) and reads as missing
+  while another variant is active (§1.5; <code>tests/reflectpath_test.odin</code>).</li>
+</ul>
+<p>Evapotranspiration has no union: its modules hook into the soil moisture step, and an unset
+<code>Soil_Moisture.et_module</code> (the evapotranspiration slot, <a href="../process-slots/"><code>process-slots.md</code></a>) means MONICA's own <code>evapotranspiration</code>, called unchanged
+(<code>src/monica/core/soil_evapotranspiration_impl.odin</code>).</p>
+<h3 id="12-shared-output-and-shared-input-only-where-needed">1.2 Shared output, and shared input only where needed</h3>
+<p>What the <em>rest of MONICA</em> reads from a process stays where it is: the soil temperatures live in
+the soil column (<code>soil_column.layers[i].soil_temperature</code>, <code>soil_column.soil_surface_temperature</code>),
+the soil moisture and the ET results in soil moisture. A module in integrated mode writes there
+(scatter). MONICA's own implementation writes there directly.</p>
+<p>For modules that don't read <code>Monica_Model</code> directly (generated modules, standalone mode), a
+process has an <code>Input</code> and an <code>Output</code> struct (<code>src/monica/modules/&lt;process&gt;/&lt;process&gt;.odin</code>):
+the per-run values (site, soil per layer, layer thicknesses, ...), the daily ones grouped as
+<code>Daily</code> (weather, ET0, Kc, evaporation, snow, crop biomass, height and LAI, ...), all in
+MONICA's units; the output is what the process computes (surface and layer temperatures; ET0,
+potential ET, E/T/ET with their layers, surface water, soil moisture). The fields are what the
+bound modules read.</p>
+<p><strong>Gather</strong> (<code>Monica_Model</code> -&gt; <code>Input</code>) happens only when a module runs. Its buffers are
+allocated once in <code>init</code> and reused every day, never allocated per step (R2).
+<code>core.soil_temperature_daily</code> gathers the daily values once per day for all modules.</p>
+<p><strong>Per run or daily?</strong> The bindings read a module's soil properties (bulk density, wilting
+point, field capacity, texture, organic carbon/matter, ...) once, when the module is made, as
+MONICA's own soil temperature and the C++ AMEI adapters do. That is correct as long as these
+properties don't change during a run. In the C++ MONICA they didn't: only four values had
+setters (soil moisture among them), so the soil was effectively an immutable input. MONICA 4
+can change any field by path (SetValue), and MONICA itself changes some over time (organic
+matter). Rule: an input that SetValue or the model itself can change during a run has to be
+gathered daily, like the soil moisture. The evapotranspiration binding does this for wilting
+point and field capacity, because MONICA's own ET reads them every day (<code>sim-min-setvalue</code>
+changes the wilting point). The soil temperature modules don't (<code>docs/open-issues.md</code>).</p>
+<h3 id="13-one-binding-per-generated-module">1.3 One binding per generated module</h3>
+<p>A binding holds the generated Component and its five structs, and has <code>init(b, input)</code>,
+<code>step(b, input, output)</code>, <code>destroy(b)</code>. It is the only code that knows both sides: unit
+conversions (m -&gt; cm, kg m-3 -&gt; g cm-3, fractions -&gt; %) and the layer mapping (§1.6). It uses
+the generated Component's <code>init</code>, not single ModelUnit inits (the Odin Component's init applies
+renamed inputs; B3).</p>
+<p>Before each <code>calculate_model</code>, the binding copies the state <code>s</code> into the previous-day state
+<code>s1</code> (<code>c2m.copy_state</code>, <code>src/monica/modules/crop2ml/state.odin</code>): that is the host's job in
+Crop2ML, and models with <code>&lt;x&gt;_t1</code> inputs read yesterday's values from <code>s1</code>. The packages bound
+now don't read <code>s1</code>; the copy is for those that will (<code>docs/architecture.md</code>, Crop2ML's s and s1).</p>
+<p>Each binding is its own package, <code>src/monica/modules/&lt;process&gt;/&lt;name&gt;/</code>, importing only its
+process's interface, and ends with its table row (§1.4). Binding decisions (unit conversions,
+deviations from the C++ adapters) are documented in the binding files.</p>
+<p>A hand-written variant can skip the input struct and read <code>Monica_Model</code> directly, like
+MONICA's own implementation, if it only ever runs integrated; it then has to live in <code>core</code>
+(§1.7).</p>
+<h3 id="14-configuration-and-modes">1.4 Configuration and modes</h3>
+<p>In a format 2 document (MONICA 3's sim.json: <code>"Modules"</code> with <code>SoilTemperature</code>, <code>impl</code>, ...,
+converted); absent = MONICA's own:</p>
+<div class="highlight"><pre><span></span><code>"modules": {
+  "soil_temperature": {"module": "DSSAT_ST_standalone"},
+  "soil_temperature_drivers": ["Monica_SoilTemp", "DSSAT_ST_standalone"],
+  "evapotranspiration": {"module": "internal"},
+  "evapotranspiration_drivers": [],
+  "plugins": ["build/plugins/amei"]
+}
+</code></pre></div>
+<ul>
+<li><code>module</code>: that implementation replaces MONICA's own (integrated; R1 doesn't apply, it's
+  explicitly configured). <code>"internal"</code> (or no entry) is MONICA's own and behaves exactly like no
+  configuration (tested).</li>
+<li><code>..._drivers</code>: modules that run <em>alongside</em> (MONICA as driver). MONICA's own implementation
+  (or the integrated module) still computes what MONICA uses, and the listed modules are only
+  reported. Unlike the C++ sensitivity build, nothing else in MONICA changes.</li>
+<li><code>plugins</code>: libraries with more modules (<code>docs/module-plugins.md</code>).</li>
+</ul>
+<p>Parsed in <code>src/monica/params/modules_config.odin</code>; unknown names, duplicates and modules that
+can't run integrated are refused by <code>core.check_modules_config</code> before the model is made.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Input from</th>
+<th>Output goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>standalone</td>
+<td>a JSON/CSV file (weather per day, soil profile, site)</td>
+<td>a CSV file</td>
+</tr>
+<tr>
+<td>MONICA as driver</td>
+<td>gather from <code>Monica_Model</code></td>
+<td>reported only</td>
+</tr>
+<tr>
+<td>integrated</td>
+<td>gather from <code>Monica_Model</code></td>
+<td>scatter into the soil column / soil moisture; MONICA's own step not run</td>
+</tr>
+</tbody>
+</table>
+<p>Standalone: <code>monica-module run &lt;process&gt; &lt;module&gt; &lt;input.json&gt; [out.csv]</code> (<code>internal</code> is
+MONICA's own on the same input), and <code>monica-module from-sim &lt;sim.json&gt; &lt;input.json&gt;</code>, which
+writes an input file from a MONICA setup (the soil after MONICA's pedotransfer functions, the
+initial moisture, the climate). The input format is documented in
+<code>src/cmd/monica-module/main.odin</code> and <code>evapotranspiration.odin</code>; the output has 17 significant
+digits.</p>
+<p>A table of <code>Module_Entry</code> rows (one per process: name, type, make, init, step, destroy;
+evapotranspiration's also <code>integrated</code>, <code>needs_layers</code>, <code>inputs</code>, <code>outputs</code>) replaces the C++ if/else chain (R3). The
+extra driver inputs the C++ branch took from <code>customData</code> and <code>x1…x6</code> are explicit <code>Input</code>
+fields.</p>
+<h3 id="15-outputs">1.5 Outputs</h3>
+<p>Results are reachable by path: the integrated result through the soil column's paths, driver
+results under e.g.
+<code>modules.soil_temperature_drivers.DSSAT_ST_standalone.output.layer_temperature</code>, their inputs
+under <code>....input.&lt;field&gt;</code>, and raw generated state under e.g. <code>....module.Dssat_St.s.srftemp</code>
+(a segment naming a union variant's type selects it). An unconfigured module's path resolves to
+"not found" instead of dereferencing nil.</p>
+<h3 id="16-layers">1.6 Layers</h3>
+<p>A module's layers are MONICA's layers, one to one. The count comes from the site
+(<code>number_of_layers</code>). The thickness is passed per layer (<code>Input.layer_thickness</code>), so bindings
+handle layers of different thickness. A module's extra layers stay inside its binding, which
+maps them to MONICA's layers:</p>
+<ul>
+<li>1:1: DSSAT, Bioma, Stics, Simplace;</li>
+<li>Monica_SoilTemp: <code>n+2</code> temperature layers (ground and bottom layer appended), <code>n+3</code> for the
+  secondary diagonal;</li>
+<li>ApsimCampbell: offset 2 (air and surface node);</li>
+<li>SQ: no layers, the same value for every layer.</li>
+</ul>
+<p>There is no remapping between different layer grids; a module that needs its own grid would
+bring that mapping in its binding.</p>
+<h3 id="17-where-the-code-lives">1.7 Where the code lives</h3>
+<ul>
+<li><code>src/monica/modules/&lt;process&gt;/</code>: the <code>Input</code>/<code>Output</code> structs, <code>Module_Entry</code>, the table of
+  modules (<code>register_builtin</code>, plugin lookup), and one package per binding. <code>core</code> imports them.</li>
+<li><code>src/monica/core/soil_temperature_impl.odin</code>, <code>soil_evapotranspiration_impl.odin</code>: the union, the
+  name table, the dispatch, gather and scatter. They are in <code>core</code> because <code>Monica_Model</code> holds
+  the union. So a hand-written variant that reads <code>Monica_Model</code> directly has to live in <code>core</code>
+  too; one that works on the input/output structs can be its own package.</li>
+<li><code>src/amei/&lt;package&gt;/</code>: generated Crop2ML packages, never edited. <code>pixi run gen-amei</code>
+  regenerates them from the pinned sources (<code>versions.json</code>, <code>crop2ml</code>;
+  <code>docs/UPDATING_VERSIONS.md</code>), and CI checks that regenerating changes nothing.</li>
+<li><code>src/plugins/amei/</code>: the AMEI modules as a plugin library; MONICA's own two are built in
+  (<code>src/monica/core/builtin_modules.odin</code>).</li>
+</ul>
+<h3 id="18-state-and-serialization">1.8 State and serialization</h3>
+<p>A saved model state (<code>src/monica/run/state.odin</code>, <code>docs/how-to-use.md</code> "Saving and loading the
+model state") has the modules' state:
+a built-in module's binding struct is written by <code>support/serde</code> like the rest of the model
+(the generated structs are plain data), as <code>{"Dssat_St": {...}}</code>; a plugin module's by the
+plugin (<code>state_save</code>, <code>state_load</code>, <code>docs/module-plugins.md</code>), as <code>{"plugin": {...}}</code>. Loading
+needs the same modules in the run (the document's <code>Modules</code>): the state is written into the
+modules the run has made.</p>
+<hr />
+<h2 id="2-what-monica-needs-from-pycrop2mls-odin-target">2. What MONICA needs from PyCrop2ML's Odin target</h2>
+<ol>
+<li><strong><code>cr_math</code> for transcendental functions.</strong> <code>CONVENTIONS.md</code> requires <code>support/cr_math</code> for
+   <code>exp</code>, <code>log</code>, <code>log2</code>, <code>log10</code>, <code>pow</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>. The
+   generator's <code>CYML_ODIN_MATH</code> selects it (its value is the import path of <code>support/cr_math</code>
+   as seen from the generated package); <code>sqrt</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>is_nan</code>, <code>sum</code> and
+   <code>PI</code> stay <code>core:math</code>. <code>math.ln(x)</code> -&gt; <code>cr_math.log(x)</code>, <code>log(x, base)</code> -&gt;
+   <code>cr_math.log(x) / cr_math.log(base)</code>. <code>core:math</code>'s <code>sqrt</code> is allowed (<code>CONVENTIONS.md</code>
+   §1): it is the intrinsic, IEEE-correctly rounded.</li>
+<li><strong>Allocator.</strong> <code>make_*</code> and <code>init</code> take <code>allocator := context.allocator</code>, like the procs here.</li>
+<li>Package names come from directory names; import with an alias.</li>
+<li><strong>Units as struct tags</strong> (PyCrop2ML e3e0194). Output paths print a field's <code>unit</code> tag
+   (<code>CONVENTIONS.md</code> §9a), so the generator writes each variable's unit from the Crop2ML XML
+   onto its field (<code>srftemp: f64</code>unit:"degC"<code>`), verbatim. The packages spell units
+   inconsistently (</code>degC<code>,</code>°C<code>,</code>oC<code>,</code>Â°C<code>, om-1.8 URIs such as</code>http://www.wurvoc.org/vocabularies/om-1.8/degree_Celsius`); those are fixed in the packages
+   (§4).</li>
+</ol>
+<hr />
+<h2 id="3-how-the-modules-are-generated-and-checked">3. How the modules are generated and checked</h2>
+<p>R1 is checked by <code>diff_outputs.sh</code> and the C++ suites, byte-identical with no configuration. R2
+was checked by timing the fixtures with and without the mechanism (<code>hyperfine</code>, several rounds,
+binaries alternating): every difference stayed within run-to-run noise (about 1-2 %, both
+signs).</p>
+<p>The generator options of §2.1 and §2.2 are documented in PyCrop2ML's <code>doc/odin-target.md</code>.
+The pinned Odin compiler rejects <code>#no_nil</code> on a union with a single variant, so a process's union
+needs at least one module variant besides MONICA's own.</p>
+<h3 id="31-generating-standalone">3.1 Generating, standalone</h3>
+<p><code>cmd/monica-module</code> runs a module standalone; the generated code and its checks:</p>
+<ul>
+<li><code>pixi run gen-amei</code> (<code>tools/odinw.py gen-amei</code>) fetches PyCrop2ML and the Crop2ML source
+  repositories at the pinned commits into <code>build/crop2ml/</code>, deletes their committed <code>src/odin</code>
+  and <code>src/py</code> (a stale committed file was picked up otherwise), and runs PyCrop2ML in its own
+  pixi environment on a copy of each listed package, targets <code>odin</code> and <code>py</code>, with
+  <code>CYML_ODIN_MATH</code>. The Odin code goes to <code>src/amei/&lt;package&gt;/</code> (committed); the Python stays in
+  the build directory for the reference. Generation is deterministic.</li>
+<li><code>tools/module_reference.py</code> runs the generated Python on the same input, with the same
+  mapping, through PyCrop2ML's <code>PythonReference</code> (<code>test/cyml/odin_reference.py</code>), and compares
+  two CSVs (<code>--compare</code>). <code>--dynamic</code> derives a variant of an input with crop cover, snow (10 of
+  every 30 days) and daily soil moisture between the wilting point and field capacity.
+  Parameters the binding doesn't set get what the generated Odin's <code>make_*</code> gives them (the
+  default, also an arithmetic expression; otherwise zero or empty). PyCrop2ML's <code>Inputs</code>
+  invents values in both cases (ApsimCampbell's Python ran with a time step of 1 s) - worth
+  fixing there.</li>
+<li><code>tests/check_modules.sh</code> runs all of it (CI, Linux).</li>
+<li>Monica_SoilTemp's Crop2ML source keeps MONICA's evaluation order, so it is bit-identical to
+  MONICA's own (<code>internal</code>) on the same input.</li>
+</ul>
+<h3 id="32-monica-as-driver">3.2 MONICA as driver</h3>
+<p>The drivers, the gather in <code>monica_model_general_step</code>, the output paths:</p>
+<ul>
+<li>The per-run input is gathered right after MONICA's own soil temperature is made. Not later:
+  <code>make_soil_organic</code> moves part of the organic carbon into its pools, which changes the
+  organic matter MONICA's own soil temperature has already read (gathering at the end of
+  <code>make_monica_model</code> gave a heat capacity about 1 % off). <code>tav</code>/<code>tamp</code> come from the climate
+  (<code>clim.data_accessor_calc_tamp_and_tav</code>). The daily input is gathered right after MONICA's own
+  step: the same values it got, and the soil moisture before the day's moisture step, as in the
+  C++ adapters. The init runs on the first step, as in the C++ adapters.</li>
+<li>Memory: module steps allocate temporaries into a scratch arena reset after each day's
+  modules (under a server's per-call arena they would otherwise pile up for the whole run). A
+  module's first step runs with the model's allocator, the following ones with the scratch
+  (ApsimCampbell sizes state arrays lazily in its first step).</li>
+<li><code>output.csv.precision</code> (significant digits, default 6, the C++ formatting): 17 for checks that
+  compare values exactly. NOTE(deviation), not in the C++.</li>
+<li>Checks (<code>tests/check_drivers.py</code>, run by <code>check_modules.sh</code>): drivers change nothing (MONICA's
+  outputs byte-identical with them); the Monica_SoilTemp driver equals MONICA's own soil
+  temperature exactly; every driver equals <code>monica-module</code> run standalone on the inputs it got
+  (reported through <code>....input.*</code>); the raw state path gives the output's value.</li>
+<li>Against the C++ AMEI build (integrated DSSAT on bare soil; its sensitivity build takes
+  <code>customData</code> constants, not MONICA's values): surface temperature equal within the 6 printed
+  digits, layers up to 0.018 °C apart - entirely the AMEI branch's MONICA, whose soil moisture
+  differs from the C++ MONICA 3's by up to 0.036 m3 m-3. Run standalone on the AMEI branch's
+  moisture, Odin's DSSAT is within 0.00025 °C of the C++ AMEI DSSAT (the precision of the
+  available outputs).</li>
+</ul>
+<h3 id="33-integrated">3.3 Integrated</h3>
+<p><code>soil_temperature_module_scatter</code> writes the module's output into the
+soil column: the layers' <code>soil_temperature</code> and <code>soil_surface_temperature</code>, which the crop
+module reads (MONICA's own step writes the same two). One <code>Soil_Temperature_Module</code> struct
+serves an integrated module and a driver (module, input, output): both are made at the same
+point, step through the same proc on the same daily values, and share the scratch arena.</p>
+<ul>
+<li><code>SurfTemp</code> reads <code>soil_column.soil_surface_temperature</code> (NOTE(deviation); MONICA's own sets it
+  to the same value, so R1 holds). The C++ path read MONICA's own object, which an integrated
+  module doesn't have.</li>
+<li>Layers: §1.6, one to one.</li>
+<li>Monica_SoilTemp keeps MONICA's constant soil moisture (§4). Integrated, it then is exactly
+  MONICA's own soil temperature. The actual moisture would change MONICA's algorithm; if
+  wanted, that is a variant of its own, not a binding setting.</li>
+</ul>
+<p>Checks: Monica_SoilTemp integrated gives byte-identical output to the default run; every
+module integrated runs the fixtures to the end without panic, NaN or inf; with itself as a
+driver too, the soil column's temperatures equal the driver's outputs exactly (the scatter is
+exact). DSSAT_ST_standalone integrated changes the results through the feedback, e.g.
+sim.json's yields by up to about 10 %.</p>
+<h3 id="34-the-soil-temperature-modules">3.4 The soil temperature modules</h3>
+<p>All nine packages with a C++ AMEI adapter, one binding each, after its adapter. Not included: BiomaSurfacePartonSoilSWATHourlyPartonC (B9) and campbell_SoilTemp (no
+adapter). Deviations from the adapters, documented in each binding: thicknesses in cm are
+rounded, not truncated (<code>thickness_cm</code>; DSSAT, EPIC, Stics: <code>int(0.29 * 100)</code> is 28);
+ApsimCampbell gets the canopy height in mm (the adapter passed metres) and the soil albedo from
+MONICA (the adapter left it at 0); Bioma keeps the adapter's "volumetric water content" =
+moisture - wilting point.</p>
+<p>Odin vs the generated Python (<code>check_modules.sh</code>, Hohenfinow2 sim-min 1991-1997, 2557 days,
+and its dynamic variant), largest relative difference (<code>cr_math</code> vs libm):</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>sim-min</th>
+<th>dynamic variant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monica_SoilTemp</td>
+<td>identical</td>
+<td>identical</td>
+</tr>
+<tr>
+<td>DSSAT_ST_standalone</td>
+<td>≤ 2.4e-14</td>
+<td>≤ 2.1e-14</td>
+</tr>
+<tr>
+<td>DSSAT_EPICST_standalone</td>
+<td>≤ 4.7e-14</td>
+<td>≤ 4.5e-14</td>
+</tr>
+<tr>
+<td>ApsimCampbell</td>
+<td>≤ 6.2e-15</td>
+<td>≤ 2.9e-15</td>
+</tr>
+<tr>
+<td>BiomaSurfacePartonSoilSWATC</td>
+<td>identical</td>
+<td>≤ 8.4e-16</td>
+</tr>
+<tr>
+<td>BiomaSurfaceSWATSoilSWATC</td>
+<td>identical</td>
+<td>≤ 1.5e-15</td>
+</tr>
+<tr>
+<td>Simplace_Soil_Temperature</td>
+<td>identical</td>
+<td>≤ 1.7e-16</td>
+</tr>
+<tr>
+<td>SQ_Soil_Temperature</td>
+<td>identical</td>
+<td>identical</td>
+</tr>
+<tr>
+<td>Stics_soil_temperature</td>
+<td>≤ 2.4e-15</td>
+<td>≤ 2.4e-15</td>
+</tr>
+</tbody>
+</table>
+<p>As drivers, all nine give exactly what they give standalone on the inputs they received.
+Integrated, all nine run the fixtures without NaN or inf, and the soil column equals the
+module's output exactly. Integrated, sim.json takes about 2 s with every module except
+ApsimCampbell (3.3 s: its internal sub-daily iterations).</p>
+<p>Against the C++ AMEI build, integrated on bare soil (sim-min without crops), 2557 days x 20
+layers, largest absolute difference:</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>layers [°C]</th>
+<th>surface [°C]</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSSAT_ST_standalone</td>
+<td>0.018</td>
+<td>0.00005</td>
+<td>the AMEI branch's soil moisture (§3.2)</td>
+</tr>
+<tr>
+<td>DSSAT_EPICST_standalone</td>
+<td>0.017</td>
+<td>0.00005</td>
+<td>same</td>
+</tr>
+<tr>
+<td>BiomaSurfacePartonSoilSWATC</td>
+<td>0.010</td>
+<td>0.0001</td>
+<td>same</td>
+</tr>
+<tr>
+<td>BiomaSurfaceSWATSoilSWATC</td>
+<td>0.0096</td>
+<td>0.0001</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Simplace_Soil_Temperature</td>
+<td>0.059</td>
+<td>0.0026</td>
+<td>same, via the profile's water</td>
+</tr>
+<tr>
+<td>SQ_Soil_Temperature</td>
+<td>0.00005</td>
+<td>0.00005</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Stics_soil_temperature</td>
+<td>0.0001</td>
+<td>1.07</td>
+<td>C++'s <code>AMEI_..._SurfTemp</code> reports <code>canopy_temp_avg</code>, not the <code>temp_profile[0]</code> its adapter writes into the soil column</td>
+</tr>
+<tr>
+<td>Monica_SoilTemp</td>
+<td>3.5</td>
+<td>0.0001</td>
+<td>the C++ binary predates the unit order fix (B12), and its adapter's constant moisture differs (§4)</td>
+</tr>
+<tr>
+<td>ApsimCampbell</td>
+<td>3.5</td>
+<td>4.7</td>
+<td>soil albedo 0 in C++ (with 0 here too: 2.1 / 3.0), the rest the hand-edited C++ code (§4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-evapotranspiration">3.5 Evapotranspiration</h3>
+<p>In the C++ AMEI branch the module replaces exactly one call:
+<code>SoilMoisture::fm_Evapotranspiration</code> inside the soil moisture step, after infiltration and
+percolation, before the capillary rise. Unlike soil temperature, it changes MONICA's state (soil
+moisture, surface water) and needs crop values (transpiration, remaining ET, intercepted
+evaporation, gross photosynthesis). Here the same place: <code>soil_moisture_step</code> calls MONICA's own
+<code>evapotranspiration</code> unchanged while <code>Soil_Moisture.et_module</code> is unset (R1); otherwise
+<code>evapotranspiration_with_modules</code> gathers the input there (a snapshot of soil moisture and
+surface water), runs the integrated module and scatters its output (soil moisture, surface
+water, ET0, net radiation, E/T/ET with their layers) or runs MONICA's own; then the drivers run
+on the same snapshot. The FAO-56 dual Kc is MONICA's own only: an integrated module together
+with <code>"evapotranspiration-method": "FAO-56-Dual"</code> is refused. The binding sets what the C++
+adapter left at 0: CO2, the crop's gross photosynthesis and carboxylation pathway, stomata
+alpha/beta, and the fixed stomata resistance without a crop (100 s m-1).</p>
+<p>The three packages:</p>
+<ul>
+<li><strong>Monica_Evapotranspiration</strong>: MONICA's soil-moisture ET as a Crop2ML package (the
+  composition <code>Evapotranspiration</code>, its units radiation, vapour pressures, net radiation,
+  stomata resistance, ET0, potential ET and <code>ActualEvapotranspiration</code>). Only surface water and
+  soil moisture are states; the day's results are auxiliaries, which the binding reads from <code>a</code>.
+  The binding overwrites both states with MONICA's before every step, and refreshes wilting
+  point and field capacity every day (§1.2). Integrated, it is byte-identical to MONICA's own ET
+  in all suite simulations and the <code>check_drivers.py</code> fixtures (a CI check). It has no FAO-56
+  dual Kc.</li>
+<li><strong>Monica_AMEI_potential_Evapotranspiration</strong> (for the first phase of the AMEI
+  evapotranspiration exercise): only ET0 and the potential ET, from intermediates (vapour
+  pressures, net radiation, stomata resistance). A driver and standalone only (<code>integrated =
+  false</code>: it has no evaporation, transpiration or soil water); its C++ adapter, integrated,
+  replaced the whole <code>fm_Evapotranspiration</code> while only setting ET0. As a driver the gather
+  computes the intermediates of the ET0 MONICA uses - the crop module's
+  (<code>fc_reference_evapotranspiration</code>) with a crop (developmental stage &gt; 0), soil moisture's
+  without - with an optional <code>terms</code> parameter, on a copy, so MONICA's state isn't written.
+  Not taken from MONICA's own calculation: with an ET0 from the climate data or an integrated
+  module MONICA doesn't calculate it. On sim-min its ET0 equals MONICA's, and its potential ET
+  equals MONICA's <em>before</em> evaporation from surface water (the full module reports it after
+  that, so the two differ on surface water days).</li>
+<li><strong>Monica_Reference_Evapotranspiration</strong>: only the ET0, from the same intermediates (the
+  package takes the saturation deficit, which the binding calculates from the two vapour
+  pressures as MONICA does). A driver only; its ET0 equals MONICA's on sim-min. It needed its
+  package, its binding and one table row (R3).</li>
+</ul>
+<p>Evapotranspiration's <code>Module_Entry</code> has <code>integrated</code>, <code>needs_layers</code> and <code>inputs</code>/<code>outputs</code>
+(the <code>Daily</code> fields a module reads and the <code>Output</code> fields it computes; nil: all) for these. Standalone:
+<code>monica-module run evapotranspiration &lt;module&gt; &lt;input.json&gt; [out.csv]</code> (per-run values in JSON,
+the daily ones in a CSV with the <code>Daily</code> field names as columns). Odin == the generated Python
+for both driver-only packages (every value).</p>
+<p><strong>MONICA's ET and Monica_Evapotranspiration agree</strong> because MONICA (MONICA 4 and the C++
+MONICA 3 alike) computes the ET as follows; MONICA versions without these points differ from the
+module (soil evaporation by up to 3 mm on some days, ET0 with a crop by up to 1.2 mm):</p>
+<ol>
+<li><code>eReducer1</code> uses the current soil moisture (after infiltration), not the soil column's
+   start-of-day value, which is only written back at the end of the step.</li>
+<li>CO2 is set in <code>step()</code> before the crop step, so the crop module and the soil moisture see
+   the same day's value (the crop's stomata resistance used the previous day's).</li>
+<li>The crop module's <code>Rs/Rso</code> is capped at 1.0 (1.0 for <code>Rso &lt;= 0</code>), as in the soil
+   moisture's ET0 and FAO-56 (it mattered on 28 of 1961 crop days on Hohenfinow2, clear days in
+   late winter and early spring).</li>
+<li>The soil moisture step ignores a crop marked <code>clearCropUponNextDay</code> (harvested, removed the
+   next day); otherwise it would report yesterday's crop ET0 on harvest days.</li>
+<li>The soil moisture's ET0 computes the extraterrestrial radiation with the solar constant
+   0.082 and the aerodynamic term as <code>rs / ra</code>, as the crop module does (MONICA had
+   <code>(rs / 208) * u2</code>, which differs in the last bits).</li>
+</ol>
+<p>In the Crop2ML source (EvapoTranspirationModels b65ec8c): MONICA's grouping <code>pet * (1.1 / kc)</code>
+and <code>pet * (kc / 1.1)</code>, and <code>transpiration[i] = 0</code> also with snow without a crop. The C++ AMEI
+branch has fixes 1-4; with public getters for gross photosynthesis and carboxylation pathway
+its adapter agrees with its own ET (tested by patching, not committed in <code>monica_amei</code>).</p>
+<h3 id="36-the-module-table-r3">3.6 The module table (R3)</h3>
+<p>A table row carries the procedures, so a new module needs no <code>switch</code> case anywhere (Odin
+doesn't require a type <code>switch</code> to be exhaustive, so a forgotten case would not be a compile
+error):</p>
+<div class="highlight"><pre><span></span><code><span class="err">M</span><span class="nc">odule_Entry</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="l">name:</span><span class="p"> </span><span class="w">   </span><span class="nc">string</span><span class="p">,</span>
+<span class="w">    </span><span class="l">type:</span><span class="p"> </span><span class="w">   </span><span class="nc">typeid</span><span class="p">,</span>
+<span class="w">    </span><span class="l">make:</span><span class="p"> </span><span class="w">   </span><span class="nc">proc</span><span class="p">(</span><span class="nc">allocator: Allocator</span><span class="p">)</span><span class="w"> </span><span class="err">-</span><span class="p">&gt;</span><span class="w"> </span><span class="err">M</span><span class="nc">odule</span><span class="p">,</span>
+<span class="w">    </span><span class="l">init:</span><span class="p"> </span><span class="w">   </span><span class="nc">proc</span><span class="p">(</span><span class="nc">m: Module, in_: ^Input, allocator: Allocator</span><span class="p">),</span>
+<span class="w">    </span><span class="l">step:</span><span class="p"> </span><span class="w">   </span><span class="nc">proc</span><span class="p">(</span><span class="nc">m: Module, in_: ^Input, out: ^Output, allocator: Allocator</span><span class="p">),</span>
+<span class="w">    </span><span class="l">destroy:</span><span class="p"> </span><span class="nc">proc</span><span class="p">(</span><span class="nc">m: Module, allocator: Allocator</span><span class="p">),</span>
+<span class="w">    </span><span class="l">plugin:</span><span class="p"> </span><span class="w"> </span><span class="err">^</span><span class="nc">pl</span><span class="err">.M</span><span class="nc">odule_Info</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">plugin</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">module</span><span class="w"> </span><span class="p">(</span><span class="nc">docs/module-plugins.md</span><span class="p">)</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="err">}</span>
+</code></pre></div>
+<p>Each binding package ends with its row as a constant, with one-line wrappers that cast
+<code>m.data</code> to the binding's own struct and call its named, typed procedures. A module instance
+keeps its row and calls <code>m.entry.step(...)</code>. <code>tests/modules_test.odin</code> checks what the
+compiler doesn't: every row has all procedures, names are unique, and each row makes its own
+type. R2: table dispatch costs nothing measurable (<code>-o:speed</code>, with and without modules).</p>
+<p>The hand-written "PhD student" variant that would prove R3 for a new kind of implementation
+isn't written: <code>docs/open-issues.md</code>.</p>
+<hr />
+<h2 id="4-known-issues-in-the-modules-fix-in-the-crop2ml-packages-not-in-bindings">4. Known issues in the modules (fix in the Crop2ML packages, not in bindings)</h2>
+<p>Open ones are also listed in <code>docs/open-issues.md</code>.</p>
+<ul>
+<li>MONICA evapotranspiration, <code>radiation.pyx</code> lines 41-45 and <code>stomata_resistance.pyx</code> line 5:
+  a result stays unassigned with the default input (B10/B11). In Odin it silently becomes 0.0.</li>
+<li>BiomaSurfacePartonSoilSWATHourlyPartonC can't run (B9).</li>
+<li>Unit order in compositions (B12): fixed in PyCrop2ML (4683b96); the C++ AMEI binary is older
+  (the Monica_SoilTemp row in §3.4).</li>
+<li>ApsimCampbell's cpp2 code in <code>monica_amei</code> was hand-edited; the Odin code is generated from
+  the Crop2ML sources, so compare behaviour, not code.</li>
+<li>Monica_SoilTemp's C++ adapter uses a constant soil moisture per layer, <code>pwp + awc * (fc - pwp)</code>
+  with <code>awc = 0.25</code>. MONICA's own soil temperature uses a different constant:
+  <code>SoilTemperatureParameters.SoilMoisture</code>, 0.25 m3 m-3 in every layer (<code>soil_temperature.odin</code>,
+  <code>soil_moisture_const</code>). The other modules get the actual moisture per layer. The Odin binding
+  uses MONICA's own constant, which makes Monica_SoilTemp bit-identical to MONICA's own soil
+  temperature (§3.3).</li>
+<li>ApsimCampbell's adapter sets both Eo and Eos to the potential ET (with a <code>!!!</code> comment
+  questioning it), and Simplace's sets <code>iRAIN = precip</code> "so that no snowcover will build up".
+  Adapter decisions, carried into the bindings explicitly and documented there.</li>
+<li>Stics_soil_temperature: from about 50 cm down, every layer has the same temperature, which
+  follows the season without damping or lag. So in summer the deep layers are warmer than the
+  surface (Hohenfinow2, 15 July 1992: 18.7 °C at 50-200 cm, 15.6 °C at the surface). The
+  generated Python and the C++ AMEI build agree, so it is the module's behaviour with MONICA's
+  20 x 10 cm profile, not a binding error. To check against STICS.</li>
+<li>Simplace_Soil_Temperature declares <code>cInitialSnowWaterContent</code> in percent; the module computes
+  with mm, which is what the adapter and the binding pass.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

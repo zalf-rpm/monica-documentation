@@ -1,0 +1,7893 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Model for Nitrogen and Carbon in Agro-ecosystems">
+      
+      
+      
+        <link rel="canonical" href="https://zalf-rpm.github.io/monica-documentation/4.0/developers/components/">
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../process-slots/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The components - MONICA 4 Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-crop-components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MONICA 4 Documentation" class="md-header__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MONICA 4 Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  For AI agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user_guide/overview/" class="md-tabs__link">
+          
+  
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../parameters/overview/" class="md-tabs__link">
+          
+  
+  
+  Parameter Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../model_testing_and_applications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Validation and Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_science/soil_processes/overview/" class="md-tabs__link">
+          
+  
+  
+  Model Science and Algorithm
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../references/publications/" class="md-tabs__link">
+          
+  
+  
+  References and Further Reading
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../support_and_community/faq_and_support/" class="md-tabs__link">
+          
+  
+  
+  Support and Community
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MONICA 4 Documentation" class="md-nav__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MONICA 4 Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/whats_new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's new in MONICA 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/release_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release packages (Windows, Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/dependencies_and_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python support and dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run MONICA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run MONICA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/command_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA from the command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA in Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/python_producer_consumer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running with the Python producer-consumer pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/rundeck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA via Rundeck
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration (format 2)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration (format 2)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/run_and_climate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and climate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/site_and_soil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site and soil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/rotations_and_worksteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library, rotations and worksteps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/output_names_icasa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICASA output codes (AgMIP, AMEI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/intercropping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercropping (research extension)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules (Crop2ML, experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/converting_from_monica_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Converting from MONICA 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced and Distributed Execution
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced and Distributed Execution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/monica_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/hpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPC clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/singularity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Singularity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/troubleshooting/troubleshooting_installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parameter Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/species_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Species parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/cultivar_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cultivar parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/crop_residue_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop residue parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_organic_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil organic parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_moisture_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_temperature_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_transport_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil transport parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Management parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/management_parameters/mineral_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mineral fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/management_parameters/organic_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/environment_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/crop_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop module parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/simulation_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/format2_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All names (format 2 reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_testing_and_applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Science and Algorithm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Science and Algorithm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/evaporation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaporation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_moisture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_frost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil frost
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/snow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/organic_matter_turn-over/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic matter turn-over
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/nitrification_and_denitrification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrification and denitrification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/matter_transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matter transport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/photosynthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photosynthesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Respiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/assimilate_partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assimilate partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/phenology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phenology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/root_growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Root growth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/leaf_area_and_ground_coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leaf area and ground coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/transpiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transpiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/n_uptake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N uptake
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/n_concentration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N concentration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/drought_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drought stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/nitrogen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrogen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/oxygen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxygen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/heat_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heat stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/yield/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yield
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    References and Further Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support and Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Support and Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support_and_community/faq_and_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ & Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The components
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#radiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radiation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phenology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phenology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canopy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#photosynthesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Photosynthesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stress
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#n_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N_Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Growth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#root_system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root_System
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#et0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Et0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#water_uptake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Water_Uptake
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#n_uptake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N_Uptake
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#carbon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Carbon
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Management
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process-slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mass-balances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass balances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crop2ml-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop2ML modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- generated by `pixi run python tools/component_check.py doc` - don't edit -->
+<h1 id="the-crop-components">The crop components</h1>
+<p>Generated from the state structs and the tagged inputs in <code>src/monica/core/crop/crop_*.odin</code>
+(<a href="../CONVENTIONS/">CONVENTIONS.md</a> 9b). Solid arrows: the same day's value;
+dashed: the previous day's (<code>lag:"1d"</code>, from <code>Crop_Carry_Over</code>, or read in place before
+the source runs). Same-day edges from a component to itself are left out; the inputs from the
+weather, the soil, the site and the parameters are in the tables. What the crop gives the soil
+is <code>Crop_To_Soil</code> (<code>crop_to_soil.odin</code>).</p>
+<pre class="mermaid"><code>flowchart LR
+    Radiation[Radiation]
+    Phenology[Phenology]
+    Canopy[Canopy]
+    Photosynthesis[Photosynthesis]
+    O3[O3]
+    Voc[Voc]
+    Stress[Stress]
+    N_Status[N_Status]
+    Growth[Growth]
+    Root_System[Root_System]
+    Et0[Et0]
+    Water_Uptake[Water_Uptake]
+    N_Uptake[N_Uptake]
+    Carbon[Carbon]
+    Management[Management]
+    Canopy --&gt;|"crop_height, leaf_area_index"| Photosynthesis
+    Canopy --&gt;|"lai"| Voc
+    Canopy --&gt;|"crop_height, kc_factor, soil_coverage"| Water_Uptake
+    Decomposition --&gt;|"smb_co2_evolution_rate"| Denitrification
+    Denitrification --&gt;|"actual_denitrification_rate"| N2O
+    Et0 -.-&gt;|"reference_et0"| O3
+    Et0 -.-&gt;|"reference_et0"| Photosynthesis
+    Et0 --&gt;|"reference_evapotranspiration"| Water_Uptake
+    Growth -.-&gt;|"leaf_growth_increment, leaf_senescence_increment"| Canopy
+    Growth -.-&gt;|"aboveground_biomass, belowground_biomass"| N_Status
+    Growth --&gt;|"5 values"| N_Uptake
+    Growth -.-&gt;|"organ_green_biomass"| Photosynthesis
+    Growth --&gt;|"dead_root_biomass, root_biomass"| Root_System
+    Growth -.-&gt;|"leaf_green_biomass"| Voc
+    Management --&gt;|"cutting_delay, transplant_efficiency"| Photosynthesis
+    Management --&gt;|"transplant_efficiency"| Water_Uptake
+    N_Status --&gt;|"critical_n_concentration, crop_n_reduction, target_n_concentration"| Growth
+    N_Status --&gt;|"n_concentration_aboveground_biomass_old"| N_Uptake
+    N_Status -.-&gt;|"n_stress"| Phenology
+    N_Status -.-&gt;|"n_stress"| Photosynthesis
+    N_Status -.-&gt;|"n_stress"| Voc
+    N_Uptake -.-&gt;|"n_concentration_root, total_biomass_n_content"| Growth
+    N_Uptake -.-&gt;|"n_concentration_aboveground_biomass, n_concentration_root"| N_Status
+    N_Uptake -.-&gt;|"n_concentration_root"| Root_System
+    Nitrification --&gt;|"actual_nitrification_rate"| N2O
+    Phenology --&gt;|"current_temperature_sum, current_total_temperature_sum, developmental_stage"| Canopy
+    Phenology --&gt;|"4 values"| Growth
+    Phenology --&gt;|"developmental_stage, final_developmental_stage"| N_Uptake
+    Phenology --&gt;|"relative_total_development, temperature_sum_to_flowering, total_temperature_sum"| O3
+    Phenology -.-&gt;|"day_length_factor, vernalization_factor"| Phenology
+    Phenology --&gt;|"4 values"| Photosynthesis
+    Phenology --&gt;|"developmental_stage"| Root_System
+    Phenology --&gt;|"4 values"| Stress
+    Phenology -.-&gt;|"developmental_stage"| Stress
+    Phenology --&gt;|"4 values"| Water_Uptake
+    Photosynthesis --&gt;|"gross_assimilates, total_respired"| Carbon
+    Photosynthesis --&gt;|"gross_photosynthesis_reference_mol"| Et0
+    Photosynthesis --&gt;|"assimilates, k_tkc"| Growth
+    Photosynthesis --&gt;|"shaded, sunlit"| O3
+    Photosynthesis --&gt;|"hours"| Voc
+    Radiation --&gt;|"extraterrestrial_radiation, global_radiation"| Et0
+    Radiation --&gt;|"effective_day_length, photoperiodic_day_length"| Phenology
+    Radiation --&gt;|"radiation"| Photosynthesis
+    Root_System --&gt;|"total_root_length"| Growth
+    Root_System --&gt;|"5 values"| N_Uptake
+    Root_System -.-&gt;|"rooting_layers"| O3
+    Root_System -.-&gt;|"rooting_layers"| Photosynthesis
+    Root_System -.-&gt;|"rooting_layers"| Stress
+    Root_System --&gt;|"root_density, rooting_layers, rooting_zone"| Water_Uptake
+    Stress --&gt;|"crop_heat_reduction, drought_impact_on_fertility"| Growth
+    Stress --&gt;|"oxygen_deficit"| Phenology
+    Stress --&gt;|"oxygen_deficit"| Photosynthesis
+    Stress -.-&gt;|"frost_redux"| Photosynthesis
+    Stress --&gt;|"oxygen_deficit"| Water_Uptake
+    Water_Uptake --&gt;|"transpiration"| N_Uptake
+    Water_Uptake -.-&gt;|"water_stress"| Phenology
+    Water_Uptake -.-&gt;|"water_stress"| Photosynthesis
+    Water_Uptake -.-&gt;|"water_stress"| Root_System
+    Water_Uptake -.-&gt;|"water_stress"| Stress
+    Water_Uptake -.-&gt;|"water_stress"| Voc</code></pre>
+<h2 id="radiation">Radiation</h2>
+<p><code>src/monica/core/shared/radiation.odin</code></p>
+<p>State <code>Crop_Radiation</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>declination</code></td>
+<td><code>f64</code></td>
+<td>°</td>
+</tr>
+<tr>
+<td><code>astronomic_day_length</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+</tr>
+<tr>
+<td><code>effective_day_length</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+</tr>
+<tr>
+<td><code>photoperiodic_day_length</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+</tr>
+<tr>
+<td><code>extraterrestrial_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+</tr>
+<tr>
+<td><code>clear_day_radiation</code></td>
+<td><code>f64</code></td>
+<td>J m-2</td>
+</tr>
+<tr>
+<td><code>overcast_day_radiation</code></td>
+<td><code>f64</code></td>
+<td>J m-2</td>
+</tr>
+<tr>
+<td><code>mean_par</code></td>
+<td><code>f64</code></td>
+<td>J m-2</td>
+</tr>
+<tr>
+<td><code>global_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Radiation_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>julian_day</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>latitude</code></td>
+<td><code>f64</code></td>
+<td>°</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>global_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sunshine_hours</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="phenology">Phenology</h2>
+<p><code>src/monica/core/crop/crop_phenology.odin</code></p>
+<p>State <code>Crop_Phenology</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>final_developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_temperature_sum</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>°C d</td>
+</tr>
+<tr>
+<td><code>current_total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+</tr>
+<tr>
+<td><code>total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+</tr>
+<tr>
+<td><code>temperature_sum_to_flowering</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+</tr>
+<tr>
+<td><code>relative_total_development</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>day_length_factor</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>vernalization_factor</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>vernalization_days</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>growth_cycle_ended</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>perennial_crop_dormancy_period_end_date</code></td>
+<td><code>d.Date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>no_of_crop_steps</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>stem_elongation_event_fired</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>anthesis_day</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>maturity_day</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>maturity_reached</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Daylength_Factor_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daylength_requirement</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>cultivar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>base_daylength</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>cultivar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>effective_day_length</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>Radiation</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>photoperiodic_day_length</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>Radiation</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Phenology_Events_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>old_developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>before today's development</td>
+</tr>
+<tr>
+<td><code>julian_day</code></td>
+<td><code>int</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_developmental_stages</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Phenology_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_date</code></td>
+<td><code>d.Date</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_temperature_top</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>soil</td>
+<td></td>
+<td>layer 0</td>
+</tr>
+<tr>
+<td><code>soil_moisture_top</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>field_capacity_top</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>permanent_wilting_point_top</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>surface_water_storage</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>water_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Water_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>N_Status</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>day_length_factor</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Phenology</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>vernalization_factor</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Phenology</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>oxygen_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Stress</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_organ</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_developmental_stages</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_emergence_moisture_control</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_emergence_flooding_control</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enable_wang_engel_temperature_response</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Vernalisation_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vernalization_requirement</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td>cultivar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vernalization_days</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td>Phenology</td>
+<td></td>
+<td>so far</td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>enable_fix</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td>vernalisation_factor_fix_enabled</td>
+</tr>
+</tbody>
+</table>
+<h2 id="canopy">Canopy</h2>
+<p><code>src/monica/core/crop/crop_canopy.odin</code></p>
+<p>State <code>Crop_Canopy</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crop_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>crop_diameter</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>leaf_area_index</code></td>
+<td><code>f64</code></td>
+<td>m2 m-2</td>
+</tr>
+<tr>
+<td><code>green_area_index</code></td>
+<td><code>f64</code></td>
+<td>m2 m-2</td>
+</tr>
+<tr>
+<td><code>soil_coverage</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>kc_factor</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>kcb_factor</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>kcb_ini</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>kcb_mid</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>kcb_end</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Canopy_Growth_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_crop_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_temperature_sum</code></td>
+<td><code>[]f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td>per stage</td>
+</tr>
+<tr>
+<td><code>leaf_growth_increment</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>leaf_senescence_increment</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_temperature_response_of_leaf_expansion</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Canopy_Kc_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_temperature_sum</code></td>
+<td><code>[]f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td>per stage</td>
+</tr>
+<tr>
+<td><code>kc_factor_before_emergence</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="photosynthesis">Photosynthesis</h2>
+<p><code>src/monica/core/crop/crop_photosynthesis.odin</code></p>
+<p>State <code>Crop_Photosynthesis</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>co2_method</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>assimilation_rate</code></td>
+<td><code>f64</code></td>
+<td>kgCO2 ha-1 h-1</td>
+</tr>
+<tr>
+<td><code>gross_photosynthesis</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>gross_photosynthesis_mol</code></td>
+<td><code>f64</code></td>
+<td>mol m-2 s-1</td>
+</tr>
+<tr>
+<td><code>gross_photosynthesis_reference_mol</code></td>
+<td><code>f64</code></td>
+<td>mol m-2 s-1</td>
+</tr>
+<tr>
+<td><code>gross_assimilates</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>assimilates</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>growth_respiration</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>maintenance_respiration</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>net_maintenance_respiration</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>total_respired</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>sunlit_leaf_area_index</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>m2 m-2</td>
+</tr>
+<tr>
+<td><code>shaded_leaf_area_index</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>m2 m-2</td>
+</tr>
+<tr>
+<td><code>k_tkc</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>k_tko</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>fraction_of_intercepted_radiation1</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>fraction_of_intercepted_radiation2</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>max_assimilation_rate</code></td>
+<td><code>f64</code></td>
+<td>kgCO2 ha-1 h-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Photosynthesis_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atmospheric_co2_concentration</code></td>
+<td><code>f64</code></td>
+<td>ppm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atmospheric_o3_concentration</code></td>
+<td><code>f64</code></td>
+<td>ppb</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_date</code></td>
+<td><code>d.Date</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>latitude</code></td>
+<td><code>f64</code></td>
+<td>°</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>radiation</code></td>
+<td><code>shared.Crop_Radiation</code></td>
+<td></td>
+<td>Radiation</td>
+<td></td>
+<td>today's</td>
+</tr>
+<tr>
+<td><code>water_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Water_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>N_Status</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>frost_redux</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Stress</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rooting_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>Root_System</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference_et0</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>Et0</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>organ_green_biomass</code></td>
+<td><code>[]f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td>yes</td>
+<td>per organ</td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>relative_total_development</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>temperature_sum_to_flowering</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>leaf_area_index</code></td>
+<td><code>f64</code></td>
+<td>m2 m-2</td>
+<td>Canopy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>oxygen_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Stress</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cutting_delay</code></td>
+<td><code>int</code></td>
+<td>d</td>
+<td>Management</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transplant_efficiency</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Management</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>no_of_organs</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_water_deficit_response</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td>for the O3 uptake</td>
+</tr>
+<tr>
+<td><code>crop_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>Canopy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>intercropping_other_crop_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>intercropping</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>intercropping_other_lai</code></td>
+<td><code>f64</code></td>
+<td>m2 m-2</td>
+<td>intercropping</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>intercropping_is_second_crop</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>intercropping</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="o3">O3</h2>
+<p><code>src/monica/core/crop/hourly/crop_o3.odin</code></p>
+<p>State <code>Crop_O3</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>o3_short_term_damage</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>o3_long_term_damage</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>o3_senescence</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>o3_sum_uptake</code></td>
+<td><code>f64</code></td>
+<td>umol m-2</td>
+</tr>
+<tr>
+<td><code>o3_water_stress_stomatal_closure</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>O3_Hourly_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hour</code></td>
+<td><code>int</code></td>
+<td>h</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sunlit</code></td>
+<td><code>Fvcb_Leaf_Fraction</code></td>
+<td></td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shaded</code></td>
+<td><code>Fvcb_Leaf_Fraction</code></td>
+<td></td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rooting_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>Root_System</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td>FC, PWP, soil moisture in the rooted zone</td>
+</tr>
+<tr>
+<td><code>reference_et0</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>Et0</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>atmospheric_o3_concentration</code></td>
+<td><code>f64</code></td>
+<td>ppb</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>relative_total_development</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>temperature_sum_to_flowering</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_water_deficit_response</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="voc">Voc</h2>
+<p><code>src/monica/core/crop/hourly/crop_voc.odin</code></p>
+<p>State <code>Crop_Voc</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step_size24</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_size240</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rad24</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>W m-2</td>
+</tr>
+<tr>
+<td><code>rad240</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>W m-2</td>
+</tr>
+<tr>
+<td><code>tfol24</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>°C</td>
+</tr>
+<tr>
+<td><code>tfol240</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>°C</td>
+</tr>
+<tr>
+<td><code>index24</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>index240</code></td>
+<td><code>int</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>full24</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>full240</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>guenther_emissions</code></td>
+<td><code>Voc_Emissions</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>jjv_emissions</code></td>
+<td><code>Voc_Emissions</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>voc_species</code></td>
+<td><code>Voc_Species_Data</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crop_photosynthesis_results</code></td>
+<td><code>Voc_Cp_Data</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Voc_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hours</code></td>
+<td><code>[24]Voc_Hour</code></td>
+<td></td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lai</code></td>
+<td><code>f64</code></td>
+<td>m2 m-2</td>
+<td>Canopy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>leaf_green_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>specific_leaf_area</code></td>
+<td><code>f64</code></td>
+<td>ha kg-1</td>
+<td>cultivar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atmospheric_co2_concentration</code></td>
+<td><code>f64</code></td>
+<td>ppm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>n_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>N_Status</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>water_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Water_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stress">Stress</h2>
+<p><code>src/monica/core/crop/crop_stress.odin</code></p>
+<p>State <code>Crop_Stress</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oxygen_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>time_under_anoxia</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>time_under_anoxia_threshold_default</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>crop_heat_reduction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>days_after_begin_flowering</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>total_crop_heat_impact</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>crop_frost_reduction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>lt50</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+</tr>
+<tr>
+<td><code>lt50_min</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+</tr>
+<tr>
+<td><code>drought_impact_on_fertility</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Drought_Impact_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>water_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Water_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_organ</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Frost_Kill_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>snow</code></td>
+<td><code>shared.Snow_For_Crop</code></td>
+<td></td>
+<td>soil moisture</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>snow_depth</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>soil</td>
+<td></td>
+<td>for the respiratory stress</td>
+</tr>
+<tr>
+<td><code>surface_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>top_soil_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>soil</td>
+<td></td>
+<td>layer 0</td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vernalization_factor</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_temperature_sum</code></td>
+<td><code>[]f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td>per stage</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Heat_Stress_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Oxygen_Deficiency_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>critical_oxygen_content</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+<td>species</td>
+<td>yes</td>
+<td>at yesterday's stage</td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rooting_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>Root_System</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>time_under_anoxia_threshold</code></td>
+<td><code>[]int</code></td>
+<td>d</td>
+<td>crop module parameters</td>
+<td></td>
+<td>per stage</td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td>saturation, soil moisture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="n_status">N_Status</h2>
+<p><code>src/monica/core/crop/crop_n_status.odin</code></p>
+<p>State <code>Crop_N_Status</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>critical_n_concentration</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+</tr>
+<tr>
+<td><code>target_n_concentration</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+</tr>
+<tr>
+<td><code>crop_n_reduction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>root_n_reduction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>n_concentration_aboveground_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+</tr>
+<tr>
+<td><code>n_concentration_root_old</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>N_Status_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aboveground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>belowground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n_concentration_aboveground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>n_concentration_root</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_nitrogen_response</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="growth">Growth</h2>
+<p><code>src/monica/core/crop/crop_growth.odin</code></p>
+<p>State <code>Crop_Growth</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>organ_biomass</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>organ_green_biomass</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>organ_dead_biomass</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>organ_growth_increment</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>organ_senescence_increment</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>aboveground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>aboveground_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>belowground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>belowground_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>total_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>reserve_assimilate_pool</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>net_photosynthesis</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+</tr>
+<tr>
+<td><code>crop_n_demand</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>max_n_uptake</code></td>
+<td><code>f64</code></td>
+<td>kgN m-1 d-1</td>
+</tr>
+<tr>
+<td><code>assimilate_part_coeffs_reduced</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dying_out</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Growth_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assimilates</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>k_tkc</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crop_heat_reduction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Stress</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drought_impact_on_fertility</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Stress</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crop_n_reduction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>N_Status</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>critical_n_concentration</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Status</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>target_n_concentration</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Status</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_temperature_sum</code></td>
+<td><code>[]f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td>per stage</td>
+</tr>
+<tr>
+<td><code>n_concentration_root</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_biomass_n_content</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+<td>N_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>no_of_organs</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>storage_organ</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td>the organ index</td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_crop_n_demand</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1 d-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Growth_N_Limit_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>total_root_length</code></td>
+<td><code>f64</code></td>
+<td>m m-2</td>
+<td>Root_System</td>
+<td></td>
+<td>today's</td>
+</tr>
+<tr>
+<td><code>current_total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="root_system">Root_System</h2>
+<p><code>src/monica/core/crop/crop_root_system.odin</code></p>
+<p>State <code>Crop_Root_System</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rooting_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+</tr>
+<tr>
+<td><code>rooting_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>rooting_zone</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+</tr>
+<tr>
+<td><code>max_rooting_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>soil_specific_max_rooting_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>root_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>root_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>root_density</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>m m-3</td>
+</tr>
+<tr>
+<td><code>root_diameter</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>total_root_length</code></td>
+<td><code>f64</code></td>
+<td>m m-2</td>
+</tr>
+<tr>
+<td><code>current_total_temperature_sum_root</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Root_System_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td></td>
+<td>today's root organ biomass</td>
+</tr>
+<tr>
+<td><code>dead_root_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td></td>
+<td>today's</td>
+</tr>
+<tr>
+<td><code>n_concentration_root</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>water_stress</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Water_Uptake</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_developmental_stages</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_organic_layers</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>impenetrable_layer_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_effective_rooting_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_pasw_root_penetration</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_daily_root_biomass_to_soil</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="et0">Et0</h2>
+<p><code>src/monica/core/crop/crop_et0.odin</code></p>
+<p>State <code>Crop_Et0</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reference_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>stomata_resistance</code></td>
+<td><code>f64</code></td>
+<td>s m-1</td>
+</tr>
+<tr>
+<td><code>net_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Crop_Et0_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>relative_humidity</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>weather</td>
+<td></td>
+<td>&lt;= 0: unknown</td>
+</tr>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed</code></td>
+<td><code>f64</code></td>
+<td>m s-1</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>atmospheric_co2_concentration</code></td>
+<td><code>f64</code></td>
+<td>ppm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>gross_photosynthesis_reference_mol</code></td>
+<td><code>f64</code></td>
+<td>mol m-2 s-1</td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>extraterrestrial_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+<td>Radiation</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>global_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+<td>Radiation</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>saturation_beta</code></td>
+<td><code>f64</code></td>
+<td>kPa</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>stomata_conductance_alpha</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference_albedo</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>latent_heat_of_vaporization</code></td>
+<td><code>f64</code></td>
+<td>MJ kg-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td>&lt;= 0: MONICA's 0.408</td>
+</tr>
+</tbody>
+</table>
+<h2 id="water_uptake">Water_Uptake</h2>
+<p><code>src/monica/core/crop/crop_water_uptake.odin</code></p>
+<p>State <code>Crop_Water_Uptake</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>interception_storage</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>net_precipitation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>evaporated_from_intercept</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>remaining_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>potential_transpiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>actual_transpiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>transpiration</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>transpiration_reduction</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>root_effectivity</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>crop_water_uptake</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>transpiration_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>potential_transpiration_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>actual_transpiration_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>transpiration_reduced</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>accumulated_actual_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>accumulated_transpiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Water_Uptake_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gross_precipitation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>groundwater_table_layer</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>current_total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_temperature_sum</code></td>
+<td><code>f64</code></td>
+<td>°C d</td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>final_developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crop_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>Canopy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>kc_factor</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+<td>Canopy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_coverage</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Canopy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>oxygen_deficit</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Stress</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>Et0</td>
+<td></td>
+<td>today's</td>
+</tr>
+<tr>
+<td><code>root_density</code></td>
+<td><code>[]f64</code></td>
+<td>m m-3</td>
+<td>Root_System</td>
+<td></td>
+<td>per layer</td>
+</tr>
+<tr>
+<td><code>rooting_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rooting_zone</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transplant_efficiency</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>Management</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_water_deficit_response</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_potential_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm d-1</td>
+<td>soil moisture parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_effective_rooting_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="n_uptake">N_Uptake</h2>
+<p><code>src/monica/core/crop/crop_n_uptake.odin</code></p>
+<p>State <code>Crop_N_Uptake</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_uptake_from_layer</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgN m-2</td>
+</tr>
+<tr>
+<td><code>fixed_n</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>n_concentration_aboveground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+</tr>
+<tr>
+<td><code>n_concentration_root</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+</tr>
+<tr>
+<td><code>total_biomass_n_content</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>total_n_input</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>total_n_uptake</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>sum_total_n_uptake</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>n_content_deficit</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>N_Uptake_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groundwater_table_layer</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td>NO3, moisture</td>
+</tr>
+<tr>
+<td><code>transpiration</code></td>
+<td><code>[]f64</code></td>
+<td>mm</td>
+<td>Water_Uptake</td>
+<td></td>
+<td>per layer, today's</td>
+</tr>
+<tr>
+<td><code>crop_n_demand</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+<td>Growth</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>aboveground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>aboveground_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>belowground_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>belowground_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Growth</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>n_concentration_aboveground_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>N_Status</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>root_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>root_biomass_old</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>root_density</code></td>
+<td><code>[]f64</code></td>
+<td>m m-3</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>root_diameter</code></td>
+<td><code>[]f64</code></td>
+<td>m</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rooting_zone</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>Root_System</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>final_developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>Phenology</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>time_step</code></td>
+<td><code>f64</code></td>
+<td>d</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tortuosity</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>minimum_available_n</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>minimum_n_concentration_root</code></td>
+<td><code>f64</code></td>
+<td>kgN kgDM-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_crop_n_demand</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1 d-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="carbon">Carbon</h2>
+<p><code>src/monica/core/crop/crop_carbon.odin</code></p>
+<p>State <code>Crop_Carbon</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gross_primary_production</code></td>
+<td><code>f64</code></td>
+<td>kgC ha-1</td>
+</tr>
+<tr>
+<td><code>net_primary_production</code></td>
+<td><code>f64</code></td>
+<td>kgC ha-1</td>
+</tr>
+<tr>
+<td><code>respiration</code></td>
+<td><code>f64</code></td>
+<td>kgC ha-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Carbon_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gross_assimilates</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_respired</code></td>
+<td><code>f64</code></td>
+<td>kgCH2O ha-1</td>
+<td>Photosynthesis</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="management">Management</h2>
+<p><code>src/monica/core/crop/crop_management.odin</code></p>
+<p>State <code>Crop_Management</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transplant_shock_duration</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>days_since_transplant</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>transplant_efficiency</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>cutting_delay</code></td>
+<td><code>int</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>exported_cut_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>sum_exported_cut_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>residue_cut_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+<tr>
+<td><code>sum_residue_cut_biomass</code></td>
+<td><code>f64</code></td>
+<td>kgDM ha-1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="the-soil-components">The soil components</h1>
+<p>The parts of <code>soil_moisture.odin</code> and <code>soil_organic.odin</code> with declared inputs; their states are embedded in <code>Soil_Moisture</code> and <code>Soil_Organic</code> with <code>using</code>. What they read from the crop is <code>Crop_To_Soil</code> (src <code>crop</code>), the crop reads the soil through <code>Soil_To_Crop</code> (<code>crop_to_soil.odin</code>).</p>
+<h2 id="water_balance">Water_Balance</h2>
+<p><code>src/monica/core/soil/soil_moisture.odin</code></p>
+<p>State <code>Soil_Water_Balance</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>net_precipitation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>infiltration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>surface_runoff</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>sum_surface_runoff</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>percolation_rate</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm d-1</td>
+</tr>
+<tr>
+<td><code>gravitational_water</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>water_flux_below</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>moisture_below</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+</tr>
+<tr>
+<td><code>field_capacity_below</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+</tr>
+<tr>
+<td><code>pore_volume_below</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+</tr>
+<tr>
+<td><code>lambda_below</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>groundwater_table_layer</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+</tr>
+<tr>
+<td><code>groundwater_added</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>groundwater_inflow</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>with_groundwater</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>capillary_water</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>capillary_water70</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>capillary_rise_added</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>shared_transpiration</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>shared_transpiration_sum</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>minimum_moisture_added</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>available_water</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>soil_moisture_deficit</code></td>
+<td><code>f64</code></td>
+<td>m3 m-3</td>
+</tr>
+<tr>
+<td><code>heat_conductivity</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>J m-1 d-1</td>
+</tr>
+<tr>
+<td><code>total_water_removal</code></td>
+<td><code>f64</code></td>
+<td>m3</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Soil_Moisture_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crop</code></td>
+<td><code>shared.Crop_To_Soil</code></td>
+<td></td>
+<td>crop</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>groundwater_depth</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>precipitation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>relative_humidity</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed</code></td>
+<td><code>f64</code></td>
+<td>m s-1</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>global_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sunshine_hours</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>julian_day</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>external_et0</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>irrigation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>irrigation</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dual_kc_method</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>other_transpiration</code></td>
+<td><code>[]f64</code></td>
+<td>mm</td>
+<td>intercropping</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="evapotranspiration">Evapotranspiration</h2>
+<p><code>src/monica/core/soil/soil_evapotranspiration.odin</code></p>
+<p>State <code>Soil_Evapotranspiration</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evaporated_from_surface</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>actual_evaporation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>actual_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>actual_transpiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>evaporation</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>evapotranspiration</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>transpiration</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>residual_evapotranspiration</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>reference_evapotranspiration</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>net_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+</tr>
+<tr>
+<td><code>kc_factor</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>ke</code></td>
+<td><code>f64</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>soil_coverage</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>interception</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+</tr>
+<tr>
+<td><code>xsa_critical_soil_moisture</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>last_wetting_was_rain</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>irrigation_wetted_fraction</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+</tr>
+<tr>
+<td><code>irrigation_is_drip</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>took_from_layers</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Evapotranspiration_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>relative_humidity</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed</code></td>
+<td><code>f64</code></td>
+<td>m s-1</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed_height</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>global_radiation</code></td>
+<td><code>f64</code></td>
+<td>MJ m-2</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sunshine_hours</code></td>
+<td><code>f64</code></td>
+<td>h</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>precipitation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>julian_day</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>external_et0</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>irrigation</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>irrigation</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dual_kc_method</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>simulation parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>developmental_stage</code></td>
+<td><code>int</code></td>
+<td></td>
+<td>crop</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>crop</code></td>
+<td><code>shared.Crop_To_Soil</code></td>
+<td></td>
+<td>crop</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>snow_depth</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>snow</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>surface_water_storage</code></td>
+<td><code>f64</code></td>
+<td>mm</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>layer_thickness</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>latitude</code></td>
+<td><code>f64</code></td>
+<td>°</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td><code>f64</code></td>
+<td>m</td>
+<td>site</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference_albedo</code></td>
+<td><code>f64</code></td>
+<td>0-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>latent_heat_of_vaporization</code></td>
+<td><code>f64</code></td>
+<td>MJ kg-1</td>
+<td>crop module parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="urea">Urea</h2>
+<p><code>src/monica/core/soil/soil_nitrogen.odin</code></p>
+<p>State <code>Soil_Urea</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hydrolysis</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgN m-3 d-1</td>
+</tr>
+<tr>
+<td><code>carbamid_aq_top</code></td>
+<td><code>f64</code></td>
+<td>kmol m-3</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Urea_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_organic_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="volatilisation">Volatilisation</h2>
+<p><code>src/monica/core/soil/soil_nitrogen.odin</code></p>
+<p>State <code>Soil_Volatilisation</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nh4_volatilising</code></td>
+<td><code>f64</code></td>
+<td>kgN m-3 d-1</td>
+</tr>
+<tr>
+<td><code>manure_volatilised</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+</tr>
+<tr>
+<td><code>nh3_volatilized</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+</tr>
+<tr>
+<td><code>total_nh3_volatilized</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+</tr>
+<tr>
+<td><code>sum_nh3_volatilized</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Manure_Volatilisation_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top_layer</code></td>
+<td><code>shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mean_air_temperature</code></td>
+<td><code>f64</code></td>
+<td>°C</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wind_speed</code></td>
+<td><code>f64</code></td>
+<td>m s-1</td>
+<td>weather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>organic_matter_added</code></td>
+<td><code>bool</code></td>
+<td></td>
+<td>organic matter</td>
+<td></td>
+<td>today</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Volatilisation_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top_layer</code></td>
+<td><code>shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="nitrification">Nitrification</h2>
+<p><code>src/monica/core/soil/soil_nitrogen.odin</code></p>
+<p>State <code>Soil_Nitrification</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actual_ammonia_oxidation_rate</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgN m-3 d-1</td>
+</tr>
+<tr>
+<td><code>actual_nitrification_rate</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgN m-3 d-1</td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td><code>bool</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Nitrification_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_organic_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="denitrification">Denitrification</h2>
+<p><code>src/monica/core/soil/soil_nitrogen.odin</code></p>
+<p>State <code>Soil_Denitrification</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actual_denitrification_rate</code></td>
+<td><code>[dynamic]f64</code></td>
+<td>kgN m-3 d-1</td>
+</tr>
+<tr>
+<td><code>total_denitrification</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+</tr>
+<tr>
+<td><code>sum_denitrification</code></td>
+<td><code>f64</code></td>
+<td>kgN m-2</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>Denitrification_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_organic_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>smb_co2_evolution_rate</code></td>
+<td><code>[]f64</code></td>
+<td>kgC m-3 d-1</td>
+<td>Decomposition</td>
+<td></td>
+<td>per layer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="n2o">N2O</h2>
+<p><code>src/monica/core/soil/soil_nitrogen.odin</code></p>
+<p>State <code>Soil_N2O</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n2o_produced</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>n2o_produced_nitrification</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>n2o_produced_denitrification</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+<tr>
+<td><code>sum_n2o_produced</code></td>
+<td><code>f64</code></td>
+<td>kgN ha-1</td>
+</tr>
+</tbody>
+</table>
+<p>Input <code>N2O_In</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Unit</th>
+<th>From</th>
+<th>Previous day</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>soil_layers</code></td>
+<td><code>[]shared.Soil_Layer</code></td>
+<td></td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>number_of_organic_layers</code></td>
+<td><code>int</code></td>
+<td>layer#</td>
+<td>soil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>actual_nitrification_rate</code></td>
+<td><code>[]f64</code></td>
+<td>kgN m-3 d-1</td>
+<td>Nitrification</td>
+<td></td>
+<td>per layer</td>
+</tr>
+<tr>
+<td><code>actual_denitrification_rate</code></td>
+<td><code>[]f64</code></td>
+<td>kgN m-3 d-1</td>
+<td>Denitrification</td>
+<td></td>
+<td>per layer</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

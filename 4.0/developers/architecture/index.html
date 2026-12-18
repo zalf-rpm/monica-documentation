@@ -1,0 +1,5271 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Model for Nitrogen and Carbon in Agro-ecosystems">
+      
+      
+      
+        <link rel="canonical" href="https://zalf-rpm.github.io/monica-documentation/4.0/developers/architecture/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../components/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Architecture - MONICA 4 Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#monica-4s-structure-packages-dependencies-and-the-crop-components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MONICA 4 Documentation" class="md-header__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MONICA 4 Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  For AI agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user_guide/overview/" class="md-tabs__link">
+          
+  
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../parameters/overview/" class="md-tabs__link">
+          
+  
+  
+  Parameter Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../model_testing_and_applications/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Validation and Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../model_science/soil_processes/overview/" class="md-tabs__link">
+          
+  
+  
+  Model Science and Algorithm
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../references/publications/" class="md-tabs__link">
+          
+  
+  
+  References and Further Reading
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../support_and_community/faq_and_support/" class="md-tabs__link">
+          
+  
+  
+  Support and Community
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MONICA 4 Documentation" class="md-nav__button md-logo" aria-label="MONICA 4 Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MONICA 4 Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zalf-rpm/monica-documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    monica-documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/whats_new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's new in MONICA 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/release_packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release packages (Windows, Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building from source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/installation/dependencies_and_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python support and dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run MONICA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Run MONICA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/command_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA from the command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA in Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/python_producer_consumer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running with the Python producer-consumer pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/how_to_run/rundeck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running MONICA via Rundeck
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration (format 2)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration (format 2)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/run_and_climate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and climate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/site_and_soil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site and soil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/rotations_and_worksteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library, rotations and worksteps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/output_names_icasa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICASA output codes (AgMIP, AMEI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/intercropping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercropping (research extension)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules (Crop2ML, experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/configuration/converting_from_monica_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Converting from MONICA 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced and Distributed Execution
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced and Distributed Execution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/monica_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/hpc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPC clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/advanced/singularity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Singularity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MONICA Versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/troubleshooting/troubleshooting_installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation and setup issues
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parameter Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/species_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Species parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/cultivar_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cultivar parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/crop_parameters/crop_residue_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop residue parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_organic_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil organic parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_moisture_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_temperature_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/soil_parameters/soil_transport_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil transport parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Management parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/management_parameters/mineral_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mineral fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/management_parameters/organic_fertilizer_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic fertilizer parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/environment_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/crop_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop module parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/general_parameters/simulation_parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parameters/format2_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All names (format 2 reference)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_testing_and_applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation and Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Science and Algorithm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model Science and Algorithm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soil Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil temperature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/evaporation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaporation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_moisture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil moisture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/soil_frost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soil frost
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/snow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/organic_matter_turn-over/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organic matter turn-over
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/nitrification_and_denitrification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrification and denitrification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/soil_processes/matter_transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matter transport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop Processes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crop Processes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/photosynthesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photosynthesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Respiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/assimilate_partitioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assimilate partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/phenology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phenology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/root_growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Root growth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/leaf_area_and_ground_coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leaf area and ground coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/transpiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transpiration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/n_uptake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N uptake
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/n_concentration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N concentration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/drought_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drought stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/nitrogen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nitrogen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/oxygen_deficiency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oxygen deficiency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/heat_stress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heat stress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model_science/crop_processes/yield/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yield
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References and Further Reading
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    References and Further Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/publications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support and Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Support and Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support_and_community/faq_and_support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ & Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Packages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Packages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-and-its-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        core and its packages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-inside-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Inside core
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Inside core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-calibrated-model-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The calibrated model at a glance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-crop-components-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The crop components at a glance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-files-of-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files of core
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-crop-soil-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The crop ↔ soil interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-a-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. A day
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-crop-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The crop components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The crop components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#field-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#couplings-to-know-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Couplings to know about
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-previous-day-values-the-carry-over-struct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Previous-day values: the carry-over struct
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-crop-soil-exchange-structs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The crop ↔ soil exchange structs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-soil-components-and-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The soil components and the model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-what-explicit-interfaces-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. What explicit interfaces cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-crop2mls-s-and-s1-and-rates-and-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Crop2ML's s and s1, and rates and states
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Crop2ML&#39;s s and s1, and rates and states">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s-and-s1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        s and s1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rates-and-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rates and states
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-declared-interfaces-global-map-parameter-lists-or-something-between" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Declared interfaces: global map, parameter lists, or something between
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Declared interfaces: global map, parameter lists, or something between">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-two-extremes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two extremes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input-state-and-output-per-component-wired-in-one-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input, state and output per component, wired in one place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-order-of-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The order of evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#designs-not-taken-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designs not taken up
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process-slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mass-balances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass balances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONVENTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crop2ml-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop2ML modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="monica-4s-structure-packages-dependencies-and-the-crop-components">MONICA 4's structure: packages, dependencies, and the crop components</h1>
+<p>The structure of MONICA 4's code: which package depends on which (section 1),
+the files of <code>core</code> and how a day runs (sections 2-3), the crop components
+and how they exchange values (sections 4-6), the soil components and the
+model (section 7), and the reasons behind the design (sections 8-10).</p>
+<p>Related documents:</p>
+<ul>
+<li><a href="../components/"><code>components.md</code></a>: the components as they are - graph,
+  state, inputs - generated from the code (<code>pixi run gen-components-doc</code>).</li>
+<li><a href="../CONVENTIONS/"><code>CONVENTIONS.md</code></a> §9b: the rules a component follows.</li>
+<li><a href="../process-slots/"><code>process-slots.md</code></a>: where an alternative process can
+  replace MONICA's own.</li>
+<li><a href="../mass-balances/"><code>mass-balances.md</code></a>: the water, N and C balances per
+  component.</li>
+</ul>
+<p>The dependencies can be scanned with <code>tools/field_deps.py</code> (from the
+repository root):</p>
+<pre><code>pixi run python tools/field_deps.py files src/monica/core/crop
+pixi run python tools/field_deps.py fields src/monica/core/crop/crop_module.odin Crop_Module cm
+pixi run python tools/field_deps.py fields src/monica/core/soil/soil_moisture.odin Soil_Moisture sm --soil sm.soil_column
+pixi run python tools/field_deps.py writers src/monica/core/shared/soil_column.odin Soil_Layer_Mineral_N src/monica
+</code></pre>
+<p><code>files</code>: which file of a package uses which other file's declarations;
+<code>fields</code>: per procedure the struct's fields written and read (including those
+of the procedures it calls), soil values read, procedures called; <code>writers</code>:
+which files and procedures assign each field of a struct. It is a text scan,
+not a parser: check what matters by hand. The components' declared inputs
+are checked by <code>pixi run check-components</code> (<code>tools/component_check.py</code>).</p>
+<h2 id="1-packages">1. Packages</h2>
+<pre class="mermaid"><code>flowchart TB
+    subgraph cmd["cmd/ (programs)"]
+        RUN[monica-run]
+        ZMQS[monica-zmq-server]
+        ZMQP[monica-zmq-proxy]
+        CAPS[monica-capnp-server]
+        FBP[monica-capnp-fbp-component]
+        MOD[monica-module]
+    end
+    subgraph monica["monica/"]
+        mrun[run&lt;br/&gt;env, worksteps, cultivation methods,&lt;br/&gt;state files, ZMQ serving]
+        mcapnp["capnp&lt;br/&gt;Cap'n Proto service"]
+        io[io&lt;br/&gt;outputs, output paths, calc]
+        core[core&lt;br/&gt;the model, see below]
+        modules[modules&lt;br/&gt;soil_temperature, evapotranspiration,&lt;br/&gt;plugin, crop2ml]
+        params[params]
+        soilp[soil_params&lt;br/&gt;soil parameters, PTFs]
+        names[names&lt;br/&gt;parameter and output names]
+        version
+    end
+    amei[amei/&lt;br/&gt;generated Crop2ML packages]
+    subgraph support["support/"]
+        climate
+        jsonx
+        date
+        tools
+        crmath[cr_math]
+        reflectpath
+        serde
+        deflate
+        units
+        calc
+        zeromq
+        capnpdyn[capnp]
+        sfbp[fbp]
+    end
+
+    RUN --&gt; mrun &amp; mcapnp &amp; io
+    ZMQS --&gt; mrun &amp; mcapnp &amp; zeromq
+    ZMQP --&gt; zeromq
+    CAPS --&gt; mrun &amp; mcapnp
+    FBP --&gt; mrun &amp; mcapnp &amp; sfbp
+    MOD --&gt; core &amp; modules &amp; mrun &amp; params
+    RUN &amp; ZMQS &amp; ZMQP &amp; CAPS &amp; FBP --&gt; version
+
+    mcapnp --&gt; mrun &amp; io &amp; params &amp; capnpdyn
+    mrun --&gt; core &amp; io &amp; modules &amp; params &amp; soilp &amp; names &amp; version
+    mrun --&gt; zeromq &amp; serde &amp; deflate &amp; units
+    io --&gt; core &amp; params &amp; reflectpath &amp; units &amp; calc
+    core --&gt; modules &amp; params &amp; soilp
+    modules --&gt; amei &amp; params &amp; serde
+    params --&gt; soilp &amp; names
+    soilp --&gt; names
+
+    core &amp; io &amp; mrun --&gt; climate
+    climate --&gt; jsonx &amp; date &amp; tools
+    jsonx --&gt; date &amp; tools
+    date &amp; tools --&gt; crmath
+    sfbp --&gt; capnpdyn</code></pre>
+<p>(Edges to <code>support/date</code>, <code>tools</code>, <code>jsonx</code>, <code>reflectpath</code> and <code>cr_math</code>
+from most packages left out.) The package level has no cycles, and the
+layers are clear - programs → <code>run</code>/<code>capnp</code> → <code>io</code> → <code>core</code> → <code>modules</code> →
+<code>amei</code>, with <code>params</code>, <code>soil_params</code> and <code>names</code> below <code>core</code>.</p>
+<h3 id="core-and-its-packages"><code>core</code> and its packages</h3>
+<p>The model is split into packages, so the compiler keeps its boundaries: a
+package can't use another one it doesn't import, and imports can't form a
+cycle.</p>
+<pre class="mermaid"><code>flowchart TB
+    core["core&lt;br/&gt;the model: Monica_Model, the day's order,&lt;br/&gt;mass balances, the module glue,&lt;br/&gt;the crop ↔ soil exchange"]
+    crop["core/crop&lt;br/&gt;the crop components"]
+    hourly["core/crop/hourly&lt;br/&gt;hourly FvCB photosynthesis, O3, VOC&lt;br/&gt;(research)"]
+    soil["core/soil&lt;br/&gt;water, ET, snow, frost, temperature,&lt;br/&gt;organic matter, N, transport"]
+    stics["core/soil/stics&lt;br/&gt;STICS nitrification, denitrification, N2O&lt;br/&gt;(research)"]
+    ic["core/intercropping&lt;br/&gt;the link between two crops' runs&lt;br/&gt;(research)"]
+    shared["core/shared&lt;br/&gt;Soil_Column, Soil_Layer, Crop_To_Soil,&lt;br/&gt;Soil_To_Crop, ET0, radiation"]
+
+    core --&gt; crop &amp; soil &amp; stics &amp; ic &amp; shared
+    crop --&gt; hourly &amp; shared
+    hourly --&gt; shared
+    soil --&gt; shared
+    stics --&gt; soil &amp; shared
+    ic --&gt; crop &amp; soil &amp; shared</code></pre>
+<ul>
+<li>The crop and the soil don't know each other: what both use is in
+  <code>shared</code>, and what one needs from the other goes through the model
+  (<code>Crop_To_Soil</code>/<code>Soil_To_Crop</code> filled in <code>crop_soil_exchange.odin</code>), or
+  through a procedure the model gives (the dead roots: <code>Dead_Roots_Sink</code>).</li>
+<li>The research packages (marked above) are not part of the calibrated
+  model: each one's header says what it is, how it is switched on and how far
+  it is tested. MONICA's daily code reaches them only through one call or
+  slot: <code>hourly_photosynthesis</code> from <code>photosynthesis_step</code>; soil organic's
+  nitrification/denitrification/N2O slots, which the model fills with STICS'
+  procedures (<code>monica_model_choose_n_processes</code>); the crop's
+  <code>Crop_Ic_Hooks</code> and the model's <code>ic_*</code> calls for intercropping. The slots
+  are described in <a href="../process-slots/"><code>process-slots.md</code></a>.</li>
+<li>Outside <code>core</code>, <code>run</code>, <code>io</code> and <code>cmd/monica-module</code> import the packages
+  they use (<code>crop.Crop_Module</code>, <code>soil.Soil_Moisture</code>, ...). Output paths and
+  state files name fields, not packages.</li>
+</ul>
+<h2 id="2-inside-core">2. Inside <code>core</code></h2>
+<h3 id="the-calibrated-model-at-a-glance">The calibrated model at a glance</h3>
+<p>Only MONICA's own, calibrated components: no research packages (hourly
+photosynthesis, O3, VOC, STICS, intercropping) and no Crop2ML modules. The
+crop runs first, then the soil components in the order top to bottom; each
+reads what the ones before it wrote into the soil column.</p>
+<pre class="mermaid"><code>flowchart LR
+    W[/"weather of the day, CO2,&lt;br/&gt;groundwater depth"/]
+    MGMT[/"worksteps: sowing, fertiliser,&lt;br/&gt;irrigation, tillage, harvest"/]
+    CROP["crop&lt;br/&gt;(13 components, below)"]
+    subgraph SOIL["soil"]
+        direction TB
+        ST[soil temperature]
+        SM["soil moisture&lt;br/&gt;water balance, ET, snow, frost"]
+        SO["soil organic&lt;br/&gt;decomposition, urea, volatilisation,&lt;br/&gt;nitrification, denitrification, N2O"]
+        TR["soil transport&lt;br/&gt;N movement and leaching"]
+        ST --&gt; SM --&gt; SO --&gt; TR
+    end
+    COL[("soil column&lt;br/&gt;per layer: water, NO3, NH4,&lt;br/&gt;temperature, organic matter")]
+
+    W --&gt; CROP &amp; SOIL
+    MGMT --&gt; CROP &amp; COL
+    COL --&gt;|"Soil_To_Crop: water, N,&lt;br/&gt;temperature (yesterday's)"| CROP
+    SM --&gt;|"snow (Snow_For_Crop)"| CROP
+    CROP --&gt;|"soil coverage"| ST
+    CROP --&gt;|"Crop_To_Soil: transpiration,&lt;br/&gt;Kc, coverage, net precipitation"| SM
+    CROP --&gt;|"NPP; dead roots&lt;br/&gt;(Dead_Roots_Sink)"| SO
+    CROP --&gt;|"N uptake per layer"| TR
+    SOIL &lt;--&gt; COL</code></pre>
+<p>The crop and the soil components don't call each other: the model
+(<code>monica_model.odin</code>) passes the values between them, built in
+<code>crop_soil_exchange.odin</code> (<code>Crop_To_Soil</code>) and <code>shared/crop_to_soil.odin</code>
+(<code>Soil_To_Crop</code>). Section 3 shows the same day as a sequence.</p>
+<h3 id="the-crop-components-at-a-glance">The crop components at a glance</h3>
+<p>The crop's calibrated components and the values each passes on the same day
+(generated in full, with the values named and the research components O3 and
+VOC, in <a href="../components/"><code>components.md</code></a>). Left out: the previous day's
+feedbacks (water and N stress, the leaf increments, the rooting layers, ...;
+dashed in <code>components.md</code>, from <code>Crop_Carry_Over</code>, section 5).</p>
+<pre class="mermaid"><code>flowchart LR
+    RAD[Radiation]
+    PHE[Phenology]
+    CAN[Canopy]
+    MAN[Management]
+    STR[Stress]
+    PS[Photosynthesis]
+    ET0[Et0]
+    ROOT[Root_System]
+    WUP[Water_Uptake]
+    NST[N_Status]
+    GRO[Growth]
+    NUP[N_Uptake]
+    CARB[Carbon]
+
+    RAD --&gt; PHE &amp; PS &amp; ET0
+    PHE --&gt; CAN &amp; STR &amp; PS &amp; ROOT &amp; WUP &amp; GRO &amp; NUP
+    STR --&gt; PHE &amp; PS &amp; WUP &amp; GRO
+    CAN --&gt; PS &amp; WUP
+    MAN --&gt; PS &amp; WUP
+    PS --&gt; ET0 &amp; GRO &amp; CARB
+    ET0 --&gt; WUP
+    ROOT --&gt; WUP &amp; NUP &amp; GRO
+    WUP --&gt; NUP
+    NST --&gt; GRO &amp; NUP
+    GRO --&gt; ROOT &amp; NUP</code></pre>
+<p><code>crop_module_step</code> (<code>crop/crop_module.odin</code>) calls them and wires their
+inputs; each has its own file (<code>crop/crop_phenology.odin</code>, ...) with a state
+struct and a declared <code>*_In</code> input (<a href="../CONVENTIONS/"><code>CONVENTIONS.md</code></a> §9b).
+Stress and Phenology pass values both ways on the same day because Stress
+has two parts: the oxygen deficit before phenology, the heat, frost and
+drought effects after photosynthesis. Section 4 describes the components.</p>
+<h3 id="the-files-of-core">The files of <code>core</code></h3>
+<p>The files per package and the main references between them (an arrow: uses
+declarations of). Research packages are marked.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph P_core["core"]
+        MM[monica_model]
+        CSE[crop_soil_exchange]
+        MB[mass_balance]
+        STI[soil_temperature_impl]
+        ETI[soil_evapotranspiration_impl]
+        BMP["builtin_modules,&lt;br/&gt;module_paths"]
+    end
+    subgraph P_crop["core/crop"]
+        CM[crop_module]
+        CCOMP["crop_phenology, crop_canopy,&lt;br/&gt;crop_photosynthesis, crop_stress,&lt;br/&gt;crop_n_status, crop_growth,&lt;br/&gt;crop_root_system, crop_et0,&lt;br/&gt;crop_water_uptake, crop_n_uptake,&lt;br/&gt;crop_carbon, crop_management"]
+        CCO["crop_carry_over,&lt;br/&gt;crop_events"]
+    end
+    subgraph P_hourly["core/crop/hourly (research)"]
+        HP[crop_photosynthesis_hourly]
+        HREST["crop_photosynthesis_fvcb,&lt;br/&gt;crop_o3, crop_o3_impact,&lt;br/&gt;crop_voc, crop_voc_common,&lt;br/&gt;crop_voc_guenther, crop_voc_jjv"]
+    end
+    subgraph P_soil["core/soil"]
+        SM[soil_moisture]
+        SMX["soil_evapotranspiration,&lt;br/&gt;soil_snow, soil_frost"]
+        STE[soil_temperature]
+        SO[soil_organic]
+        SOX["soil_organic_matter,&lt;br/&gt;soil_nitrogen"]
+        SMN[soil_mineral_n]
+        TR[soil_transport]
+    end
+    subgraph P_stics["core/soil/stics (research)"]
+        SP[stics_processes]
+        STX[stics]
+    end
+    subgraph P_ic["core/intercropping (research)"]
+        IC[intercropping]
+    end
+    subgraph P_shared["core/shared"]
+        SC[soil_column]
+        CTS[crop_to_soil]
+        SHX["et0, radiation"]
+    end
+
+    MM --&gt; CSE &amp; MB &amp; STI &amp; ETI
+    MM --&gt; CM &amp; SM &amp; STE &amp; SO &amp; SMN &amp; TR &amp; SP &amp; IC
+    CSE --&gt; CM &amp; SO &amp; SM &amp; CTS
+    CM --&gt; CCOMP &amp; CCO
+    CCOMP --&gt;|"one call"| HP
+    HP --&gt; HREST
+    SM --&gt; SMX
+    SO --&gt; SOX
+    SO &lt;--&gt; SMN
+    SMN --&gt; TR
+    SP --&gt; STX
+    SP --&gt;|"slot types"| SOX
+    IC --&gt; CM &amp; SM
+    CM &amp; SM &amp; SO &amp; TR &amp; STE --&gt; SC &amp; CTS
+    CCOMP &amp; SMX --&gt; SHX</code></pre>
+<p><code>monica_model.odin</code> owns <code>Monica_Model</code> and the day's order (section 3);
+<code>soil_temperature_impl.odin</code> and <code>soil_evapotranspiration_impl.odin</code>
+dispatch to MONICA's own soil temperature and ET or to the Crop2ML modules
+(<code>modules/</code>); <code>builtin_modules.odin</code> and <code>module_paths.odin</code> register the
+built-in modules and their output paths at program start (no calls from the
+other files). <code>soil_mineral_n.odin</code> is the N step "as rates"
+(<code>use_mineral_n_as_rates</code>), which runs soil organic's and transport's parts
+together. How the research packages are reached (one call or a slot) is in
+section 1 and <a href="../process-slots/"><code>process-slots.md</code></a>.</p>
+<h3 id="the-crop-soil-interface">The crop ↔ soil interface</h3>
+<p>The crop never writes into the soil column. What crosses between the crop
+and the soil is declared in a few types (section 6):</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Direction</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Soil_To_Crop</code> (<code>shared/crop_to_soil.odin</code>)</td>
+<td>soil → crop</td>
+<td>a read-only view of the layers, plus surface water, surface temperature, snow depth, groundwater layer, organic layers; refreshed before each crop step</td>
+</tr>
+<tr>
+<td><code>Snow_For_Crop</code> (<code>shared/crop_to_soil.odin</code>)</td>
+<td>soil moisture → crop</td>
+<td>snow and frost depth of the end of yesterday, for frost kill</td>
+</tr>
+<tr>
+<td><code>Crop_To_Soil</code> (<code>shared/crop_to_soil.odin</code>)</td>
+<td>crop → soil components</td>
+<td>transpiration and N uptake per layer, Kc, Kcb, coverage, height, LAI, ET0, net precipitation, NPP, ...; filled by the model before the soil components run</td>
+</tr>
+<tr>
+<td><code>Dead_Roots_Sink</code> (<code>crop/crop_module.odin</code>)</td>
+<td>crop → soil organic</td>
+<td>where the dead roots go during the crop step</td>
+</tr>
+<tr>
+<td><code>Irrigation_Crop_Window</code> (<code>shared/crop_to_soil.odin</code>)</td>
+<td>crop → automatic irrigation</td>
+<td>the crop's temperature sum and the cultivar's irrigation window</td>
+</tr>
+<tr>
+<td><code>Crop_Events</code> (<code>crop/crop_events.odin</code>)</td>
+<td>crop → model</td>
+<td>the day's events (emergence, anthesis, maturity, stem elongation, stage changes), the crop step's result</td>
+</tr>
+</tbody>
+</table>
+<p>Outside <code>core</code>, the outputs read the crop too: <code>io/build_output.odin</code>
+through getters (<code>get_primary_crop_yield</code>, ...), and the output paths name
+crop fields (<code>crop.leaf_area_index</code>; <code>reflectpath</code> looks through the
+sub-structs embedded with <code>using</code>). The readable output names (<code>crop.lai</code>,
+...) map onto these paths. So the field names of <code>Crop_Module</code> are public:
+renaming one changes an output path.</p>
+<h2 id="3-a-day">3. A day</h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant M as monica_model_step
+    participant C as crop_module_step
+    participant ST as soil temperature
+    participant SM as soil moisture (incl. ET)
+    participant SO as soil organic
+    participant T as soil transport
+    M-&gt;&gt;M: CO2 of the day
+    M-&gt;&gt;C: weather, CO2, O3, ET0 from climate (if any),&lt;br/&gt;Soil_To_Crop (from the soil column),&lt;br/&gt;Snow_For_Crop, Dead_Roots_Sink
+    Note over C: writes its own per-layer&lt;br/&gt;uptake arrays
+    C-&gt;&gt;SO: dead roots (through the sink)
+    C--&gt;&gt;M: Crop_Events
+    M-&gt;&gt;M: automatic irrigation (Irrigation_Crop_Window),&lt;br/&gt;stress sums
+    M-&gt;&gt;M: Crop_To_Soil from the crop,&lt;br/&gt;groundwater, delayed fertiliser
+    M-&gt;&gt;ST: weather, soil coverage,&lt;br/&gt;snow (soil moisture, yesterday's)
+    M-&gt;&gt;SM: weather, groundwater, irrigation, Crop_To_Soil&lt;br/&gt;(transpiration[], Kc, coverage, net precipitation ...)
+    M-&gt;&gt;SO: tavg, precip, wind, Crop_To_Soil (NPP)
+    M-&gt;&gt;T: Crop_To_Soil (n_uptake_from_layer[])</code></pre>
+<p>The crop runs first, on the soil state of the end of yesterday; the soil
+components then use the crop's results of today, which the model hands them
+as <code>Crop_To_Soil</code> (<code>monica_model_step</code> and <code>monica_model_general_step</code> in
+<code>monica_model.odin</code>). With <code>use_mineral_n_as_rates</code> soil organic and transport
+run as one N step (<code>soil_n_step_as_rates</code>). Intercropping's calls
+(<code>ic_after_crop_step</code>, <code>ic_after_soil_step</code>) are left out.</p>
+<h2 id="4-the-crop-components">4. The crop components</h2>
+<p>The crop module is grouped by the state each part owns and the data the
+parts exchange. A conceptual view (solid arrows: the same day's value;
+dashed: yesterday's, through <code>Crop_Carry_Over</code>, section 5; thick: to the
+soil components). The exact edges, with the values named, are generated in
+<a href="../components/"><code>components.md</code></a>.</p>
+<pre class="mermaid"><code>flowchart TB
+    W(["weather: tavg, tmin, tmax, globrad,&lt;br/&gt;sunshine, rh, wind, precipitation, CO2, O3"])
+    S(["soil: Soil_To_Crop (water, NO3, temperature,&lt;br/&gt;saturation), Snow_For_Crop"])
+
+    RAD["Radiation and day length&lt;br/&gt;(stateless, shared with the soil ET0)"]
+    PHE["Phenology&lt;br/&gt;stage, temperature sums,&lt;br/&gt;vernalisation, daylength factor,&lt;br/&gt;dormancy, events"]
+    CAN["Canopy&lt;br/&gt;height, diameter, LAI, GAI,&lt;br/&gt;soil coverage, Kc, Kcb"]
+    PHO["Photosynthesis and respiration&lt;br/&gt;(daily, or hourly FvCB)"]
+    O3C["O3 impact&lt;br/&gt;(research, hourly only)"]
+    VOCC["VOC emissions&lt;br/&gt;(research, only reported)"]
+    STR["Stress factors&lt;br/&gt;oxygen, heat, frost,&lt;br/&gt;drought on fertility"]
+    NST["Crop N status&lt;br/&gt;critical/target conc., N stress"]
+    GRO["Growth and partitioning&lt;br/&gt;organ biomass, senescence,&lt;br/&gt;reserves, N demand"]
+    ROO["Root system&lt;br/&gt;rooting depth, root density,&lt;br/&gt;dead roots"]
+    ET0["Crop reference ET&lt;br/&gt;(FAO-56 PM, crop stomata)"]
+    WAT["Water uptake&lt;br/&gt;interception, transpiration&lt;br/&gt;per layer, water stress"]
+    NUP["N uptake&lt;br/&gt;per layer, fixation, N contents"]
+    CBA["Carbon balance&lt;br/&gt;GPP, NPP"]
+    MAN["Management&lt;br/&gt;transplant shock, cutting"]
+
+    W --&gt; RAD &amp; PHE &amp; PHO &amp; STR &amp; ET0 &amp; WAT
+    RAD --&gt;|day lengths| PHE
+    RAD --&gt;|radiation| PHO &amp; ET0
+    S --&gt; PHE &amp; STR &amp; ROO &amp; WAT &amp; NUP
+    STR --&gt;|oxygen deficit| PHE &amp; PHO &amp; WAT
+    PHE --&gt;|stage, temp. sums| CAN &amp; PHO &amp; STR &amp; GRO &amp; ROO &amp; WAT &amp; NUP
+    CAN --&gt;|LAI, coverage, height, Kc| PHO &amp; WAT
+    MAN --&gt;|transplant shock, cutting delay| PHO &amp; WAT
+    PHO --&gt; O3C &amp; VOCC
+    PHO --&gt;|assimilates| GRO
+    PHO --&gt;|assimilates, respiration| CBA
+    PHO --&gt;|reference photosynthesis| ET0
+    STR --&gt;|heat, fertility| GRO
+    NST --&gt;|N targets, N stress| GRO &amp; NUP
+    GRO --&gt;|root biomass, dead roots| ROO
+    ROO --&gt;|root length| GRO
+    GRO --&gt;|N demand, biomass| NUP
+    ET0 --&gt; WAT
+    ROO --&gt;|root density, rooting layers| WAT &amp; NUP
+    WAT --&gt;|transpiration| NUP
+
+    WAT -.-&gt;|water stress| PHE &amp; PHO &amp; STR &amp; ROO
+    NST -.-&gt;|N stress| PHE &amp; PHO
+    STR -.-&gt;|frost| PHO
+    GRO -.-&gt;|leaf increments| CAN
+    GRO -.-&gt;|biomass| NST
+    NUP -.-&gt;|N concentrations| NST &amp; GRO &amp; ROO
+    ROO -.-&gt;|rooting layers| PHO &amp; STR
+    ET0 -.-&gt;|ET0| O3C
+
+    WAT ==&gt;|"transpiration[], net precip.,&lt;br/&gt;interception, remaining ET"| SOIL[(soil components)]
+    CAN ==&gt;|Kc, Kcb, coverage, height, LAI| SOIL
+    NUP ==&gt;|"n_uptake_from_layer[]"| SOIL
+    ROO ==&gt;|dead roots, rooting layers| SOIL
+    CBA ==&gt;|NPP| SOIL</code></pre>
+<p>Not shown: the transplant and cutting worksteps, which act between the days
+on phenology, canopy, growth, root system, photosynthesis and N uptake
+(below), and phenology's own previous-day daylength and vernalisation
+factors (section 5).</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>File</th>
+<th>State</th>
+<th>What it computes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radiation</td>
+<td><code>shared/radiation.odin</code></td>
+<td><code>Crop_Radiation</code> (the result of the pure <code>crop_radiation</code>)</td>
+<td>declination, day lengths, extraterrestrial, clear-sky and overcast radiation, PAR; the soil ET0 calls the same function</td>
+</tr>
+<tr>
+<td>Phenology</td>
+<td><code>crop/crop_phenology.odin</code></td>
+<td><code>Crop_Phenology</code></td>
+<td>developmental stage, temperature sums, vernalisation, daylength factor, dormancy, the events, the perennial reset</td>
+</tr>
+<tr>
+<td>Canopy</td>
+<td><code>crop/crop_canopy.odin</code></td>
+<td><code>Crop_Canopy</code></td>
+<td>Kc, Kcb, height, diameter, LAI, GAI, soil coverage</td>
+</tr>
+<tr>
+<td>Photosynthesis</td>
+<td><code>crop/crop_photosynthesis.odin</code></td>
+<td><code>Crop_Photosynthesis</code></td>
+<td>daily gross and net assimilation, growth and maintenance respiration, the reference photosynthesis for the stomata resistance; with <code>use_hourly_fvcb_photosynthesis</code> the hourly FvCB of <code>crop/hourly</code></td>
+</tr>
+<tr>
+<td>O3 (research)</td>
+<td><code>crop/hourly/crop_o3.odin</code></td>
+<td><code>Crop_O3</code></td>
+<td>O3 uptake and damage, with the hourly photosynthesis only</td>
+</tr>
+<tr>
+<td>VOC (research)</td>
+<td><code>crop/hourly/crop_voc.odin</code></td>
+<td><code>Crop_Voc</code></td>
+<td>VOC emissions (Guenther, JJV); nothing in the model reads them, only outputs</td>
+</tr>
+<tr>
+<td>Stress</td>
+<td><code>crop/crop_stress.odin</code></td>
+<td><code>Crop_Stress</code></td>
+<td>oxygen deficiency, heat stress, frost kill, drought impact on fertility</td>
+</tr>
+<tr>
+<td>N status</td>
+<td><code>crop/crop_n_status.odin</code></td>
+<td><code>Crop_N_Status</code></td>
+<td>critical and target N concentration, N stress</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td><code>crop/crop_growth.odin</code></td>
+<td><code>Crop_Growth</code></td>
+<td>organ biomass (green, dead, increments), senescence, reserves, N demand (limited by the root length)</td>
+</tr>
+<tr>
+<td>Root system</td>
+<td><code>crop/crop_root_system.odin</code></td>
+<td><code>Crop_Root_System</code></td>
+<td>rooting depth, layers and zone, root biomass, density, diameter and length, the dead roots per layer</td>
+</tr>
+<tr>
+<td>ET0</td>
+<td><code>crop/crop_et0.odin</code></td>
+<td><code>Crop_Et0</code></td>
+<td>the crop's reference ET: FAO-56 Penman-Monteith (<code>shared/et0.odin</code>) with the crop's stomata resistance; also called by <code>soil_evapotranspiration_impl.odin</code> for the ET modules' inputs</td>
+</tr>
+<tr>
+<td>Water uptake</td>
+<td><code>crop/crop_water_uptake.odin</code></td>
+<td><code>Crop_Water_Uptake</code></td>
+<td>interception, potential and actual transpiration per layer, the transpiration deficit (water stress), net precipitation</td>
+</tr>
+<tr>
+<td>N uptake</td>
+<td><code>crop/crop_n_uptake.odin</code></td>
+<td><code>Crop_N_Uptake</code></td>
+<td>N uptake per layer (mass flow and diffusion), N fixation, the crop's N contents and concentrations</td>
+</tr>
+<tr>
+<td>Carbon</td>
+<td><code>crop/crop_carbon.odin</code></td>
+<td><code>Crop_Carbon</code></td>
+<td>GPP, NPP</td>
+</tr>
+<tr>
+<td>Management</td>
+<td><code>crop/crop_management.odin</code></td>
+<td><code>Crop_Management</code></td>
+<td>transplant shock, cutting delay, cut biomass; <code>force_transplant_state</code> and <code>apply_cutting</code> pass the workstep on to each owning component (<code>phenology_transplant</code>, <code>growth_cut</code>, <code>photosynthesis_cut</code>, ...)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="field-ownership">Field ownership</h3>
+<p><code>Crop_Module</code> (<code>crop/crop_module.odin</code>) embeds the components' states with
+<code>using</code>, so <code>cm.leaf_area_index</code> and the output paths work unchanged, and
+the type shows who owns which field. A component's procedures write only
+its own state. Direct fields of <code>Crop_Module</code> are the parameters, the
+<code>Soil_To_Crop</code> view, the intercropping hooks, the error state and a few
+counts (organs, stages, storage organ); <code>Crop_Intercropping</code> holds the other
+crop's height and LAI.</p>
+<p><code>crop_module_step</code> itself writes into components' states in a few places,
+each from a value it got as a result:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Written by the step</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Crop_Radiation</code></td>
+<td>all of it</td>
+<td><code>crop_radiation</code></td>
+</tr>
+<tr>
+<td><code>Crop_Phenology</code></td>
+<td><code>day_length_factor</code>, <code>vernalization_factor</code>, <code>vernalization_days</code></td>
+<td>the pure <code>crop_daylength_factor</code>, <code>crop_vernalisation_factor</code></td>
+</tr>
+<tr>
+<td><code>Crop_Phenology</code></td>
+<td><code>growth_cycle_ended</code></td>
+<td><code>growth_step</code>'s result</td>
+</tr>
+<tr>
+<td><code>Crop_N_Uptake</code></td>
+<td><code>total_biomass_n_content</code></td>
+<td><code>growth_step</code>'s result</td>
+</tr>
+<tr>
+<td><code>Crop_Et0</code></td>
+<td><code>reference_evapotranspiration</code>, <code>stomata_resistance</code>, <code>net_radiation</code></td>
+<td><code>crop_et0</code>, or the ET0 from the climate data</td>
+</tr>
+<tr>
+<td><code>Crop_Water_Uptake</code></td>
+<td><code>transpiration_deficit</code></td>
+<td>the clamp of yesterday's water stress to ≥ 0 (below)</td>
+</tr>
+<tr>
+<td><code>Crop_Module</code></td>
+<td><code>error_status</code>, <code>error_message</code></td>
+<td>an irregular developmental stage</td>
+</tr>
+</tbody>
+</table>
+<h3 id="couplings-to-know-about">Couplings to know about</h3>
+<ul>
+<li><strong>The perennial reset replaces the parameters mid-step.</strong> When a
+  perennial crop starts a new cycle, <code>fc_update_crop_parameters_for_perennial</code>
+  replaces <code>crop_params</code> (and resets <code>max_assimilation_rate</code>, the organ and
+  stage counts), then phenology resets with the new parameters. This is why
+  the step reads parameters only through pointers.</li>
+<li><strong>The water-stress clamp.</strong> As in MONICA 3, the drought impact on
+  fertility clamps the water stress to ≥ 0. The step does this on
+  yesterday's value and writes it back into <code>transpiration_deficit</code>: at the
+  final developmental stage water uptake doesn't overwrite it, so the
+  clamped value is what the next day and the model's stress sum see.</li>
+<li><strong>Cutting reduces the assimilation rate.</strong> <code>photosynthesis_cut</code> reduces
+  <code>Crop_Photosynthesis.max_assimilation_rate</code>, a copy of the cultivar's
+  parameter (MONICA 3 changes the parameter itself).</li>
+<li><strong>Management and outputs set the stage.</strong> <code>set_stage</code> is called by
+  transplanting, cutting, and from the outputs (the settable "Stage").</li>
+<li><strong>Read in place, not through the carry-over.</strong> Photosynthesis reads
+  growth's <code>organ_green_biomass</code> of the day before (maintenance respiration)
+  directly from growth's state, because it is an array (section 5).</li>
+<li><strong>The ET modules read the crop.</strong> <code>soil_evapotranspiration_impl.odin</code> takes
+  the whole crop (read only) for the Crop2ML ET modules' inputs and the ET0
+  terms (<code>crop_et0_in</code>, <code>crop_et0</code>).</li>
+<li><strong>The model reads the stress factors</strong> for its stress sums
+  (<code>crop_n_reduction</code>, <code>transpiration_deficit</code>, <code>crop_heat_reduction</code>,
+  <code>oxygen_deficit</code>).</li>
+</ul>
+<h2 id="5-previous-day-values-the-carry-over-struct">5. Previous-day values: the carry-over struct</h2>
+<p>Within <code>crop_module_step</code>, some components read a value that another
+component computes only later in the step - so they get yesterday's value.
+These are the real loops between the components:</p>
+<table>
+<thead>
+<tr>
+<th>Reader</th>
+<th>Yesterday's</th>
+<th>Writer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stress (oxygen deficiency)</td>
+<td>developmental stage, rooting layers</td>
+<td>phenology, root system</td>
+</tr>
+<tr>
+<td>phenology</td>
+<td>water stress (<code>transpiration_deficit</code>), N stress (<code>crop_n_reduction</code>)</td>
+<td>water uptake, N status</td>
+</tr>
+<tr>
+<td>phenology</td>
+<td>daylength and vernalisation factors</td>
+<td>phenology - computed <em>after</em> the stage</td>
+</tr>
+<tr>
+<td>canopy (green area)</td>
+<td>leaf growth and senescence increments</td>
+<td>growth</td>
+</tr>
+<tr>
+<td>canopy (size, with intercropping)</td>
+<td>crop height</td>
+<td>canopy</td>
+</tr>
+<tr>
+<td>photosynthesis</td>
+<td>water, N and frost stress, rooting layers, ET0 (O3 uptake)</td>
+<td>water uptake, N status, stress, root system, ET0</td>
+</tr>
+<tr>
+<td>N status</td>
+<td>above- and belowground biomass, N concentrations</td>
+<td>growth, N uptake</td>
+</tr>
+<tr>
+<td>growth, root system</td>
+<td>N concentration of the roots</td>
+<td>N uptake</td>
+</tr>
+<tr>
+<td>root system</td>
+<td>water stress (clamped)</td>
+<td>water uptake</td>
+</tr>
+</tbody>
+</table>
+<p>That phenology uses yesterday's daylength and vernalisation factors is
+probably not intended, but it is what MONICA 3 does, and MONICA 4 keeps it
+for identical results (<code>NOTE(c++-quirk)</code> in the step).</p>
+<p><code>Crop_Carry_Over</code> (<code>crop/crop_carry_over.odin</code>) holds exactly these values,
+and each component gets them as explicit inputs (tagged <code>lag:"1d"</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="err">C</span><span class="nc">rop_Carry_Over</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">developmental_stage</span><span class="err">:</span><span class="w">                 </span><span class="nc">int</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">phenology</span><span class="p">,</span><span class="w"> </span><span class="nc">read</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="nc">oxygen</span><span class="w"> </span><span class="nc">deficiency</span>
+<span class="w">    </span><span class="nc">water_stress</span><span class="err">:</span><span class="w">                        </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">water</span><span class="w"> </span><span class="nc">uptake</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">transpiration_deficit</span>
+<span class="w">    </span><span class="nc">n_stress</span><span class="err">:</span><span class="w">                            </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="err">N</span><span class="w"> </span><span class="nc">status</span><span class="err">'</span><span class="w"> </span><span class="nc">crop_n_reduction</span>
+<span class="w">    </span><span class="nc">frost_redux</span><span class="err">:</span><span class="w">                         </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">frost</span><span class="w"> </span><span class="nc">kill</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">crop_frost_reduction</span>
+<span class="w">    </span><span class="nc">day_length_factor</span><span class="err">:</span><span class="w">                   </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">phenology</span><span class="p">,</span><span class="w"> </span><span class="nc">computed</span><span class="w"> </span><span class="nc">after</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">stage</span>
+<span class="w">    </span><span class="nc">vernalization_factor</span><span class="err">:</span><span class="w">                </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">rooting_layers</span><span class="err">:</span><span class="w">                      </span><span class="nc">int</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">root</span><span class="w"> </span><span class="nc">system</span>
+<span class="w">    </span><span class="nc">leaf_growth_increment</span><span class="err">:</span><span class="w">               </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">growth</span><span class="p">,</span><span class="w"> </span><span class="nc">read</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">green</span><span class="w"> </span><span class="nc">area</span>
+<span class="w">    </span><span class="nc">leaf_senescence_increment</span><span class="err">:</span><span class="w">           </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">reference_evapotranspiration</span><span class="err">:</span><span class="w">        </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="err">ET</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nc">read</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="nc">photosynthesis</span><span class="w"> </span><span class="p">(</span><span class="nc">O3 uptake</span><span class="p">)</span>
+<span class="w">    </span><span class="nc">crop_height</span><span class="err">:</span><span class="w">                         </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">canopy</span><span class="p">,</span><span class="w"> </span><span class="nc">for</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">intercropping</span><span class="w"> </span><span class="nc">height</span><span class="w"> </span><span class="nc">reduction</span>
+<span class="w">    </span><span class="nc">aboveground_biomass</span><span class="err">:</span><span class="w">                 </span><span class="nc">f64</span><span class="p">,</span><span class="w">  </span><span class="p">//</span><span class="w"> </span><span class="nc">growth</span><span class="w"> </span><span class="nc">and</span><span class="w"> </span><span class="err">N</span><span class="w"> </span><span class="nc">uptake</span><span class="p">,</span><span class="w"> </span><span class="nc">read</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="err">N</span><span class="w"> </span><span class="nc">status</span>
+<span class="w">    </span><span class="nc">belowground_biomass</span><span class="err">:</span><span class="w">                 </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">n_concentration_aboveground_biomass</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">n_concentration_root</span><span class="err">:</span><span class="w">                </span><span class="nc">f64</span><span class="p">,</span>
+<span class="err">}</span>
+
+<span class="nc">crop_module_step</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">proc</span><span class="p">(</span><span class="nc">cm: ^Crop_Module, ...</span><span class="p">)</span><span class="w"> </span><span class="err">-</span><span class="p">&gt;</span><span class="w"> </span><span class="p">(</span><span class="nc">events: Crop_Events</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="nc">prev</span><span class="w"> </span><span class="err">:</span><span class="o">=</span><span class="w"> </span><span class="nc">crop_carry_over_of</span><span class="p">(</span><span class="nc">cm</span><span class="p">)</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">taken</span><span class="w"> </span><span class="nc">at</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="err">START</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">day</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="nc">phenology_development</span><span class="p">(</span><span class="nc">&amp;cm.phenology, &amp;cm.crop_params, phenology_in(cm, ...,</span>
+<span class="nc">        prev.water_stress, prev.n_stress, prev.day_length_factor, prev.vernalization_factor</span><span class="p">)</span><span class="err">)</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="err">}</span>
+</code></pre></div>
+<p>(Units are in the struct tags of the code.)</p>
+<p><strong>Why a small struct and not Crop2ML's <code>s</code>/<code>s1</code> for the whole crop.</strong> A
+Crop2ML model gets its state twice: <code>s1</code>, the state at the end of the
+previous day, which it reads, and <code>s</code>, today's, which it writes; the host
+copies <code>s</code> to <code>s1</code> between the days (section 9). Copying the whole crop every
+day would work, but would hide what matters: only these values cross from
+one component to another with a day's delay. Most of the rest is a
+component's own state, updated in place (temperature sums, organ biomass),
+and some values are read the <em>same</em> day after they are written,
+deliberately. A full <code>s1</code> doesn't say which is which.</p>
+<p>Three details:</p>
+<ul>
+<li><strong>Taken at the start of the step, not at the end of the previous one.</strong>
+  Between two crop steps, management changes the crop (cutting reduces
+  biomass and LAI, <code>set_stage</code> from the outputs, transplanting), and the
+  components must see those changes. A snapshot at the start of the day is
+  exactly what the components would read in place, because they read before
+  the writer runs.</li>
+<li><strong>In-between corrections are explicit.</strong> The clamp of the water stress is
+  a line in the step (<code>water_stress := prev.water_stress &lt; 0.0 ? 0.0 :
+  prev.water_stress</code>), not a hidden write by another component.</li>
+<li><strong>Only scalars.</strong> The leaf increments are one element of the organ arrays,
+  so the element is copied, not the array: a struct copy (<code>prev := cm^</code>, or a
+  full <code>s</code>→<code>s1</code>) copies only the <em>headers</em> of dynamic arrays, so <code>prev.x[i]</code>
+  and <code>cm.x[i]</code> would be the same memory - a correctness trap - and a deep
+  copy would allocate every day. That is why photosynthesis reads growth's
+  <code>organ_green_biomass</code> in place (section 4).</li>
+</ul>
+<p>If a crop component becomes a swappable module, its carry-over values are
+part of its inputs, as exogenous inputs are for a Crop2ML model; a module
+that needs its <em>own</em> previous state can still have an <code>s1</code>.</p>
+<h2 id="6-the-crop-soil-exchange-structs">6. The crop ↔ soil exchange structs</h2>
+<p>The soil components don't hold a pointer to the crop, and the crop doesn't
+hold one to the soil column. They get declared values, which the model
+fills (<code>crop_soil_exchange.odin</code>, <code>shared/crop_to_soil.odin</code>). Field names
+stay those of the crop's fields. As implemented (tags shortened):</p>
+<div class="highlight"><pre><span></span><code><span class="p">//</span><span class="w"> </span><span class="err">W</span><span class="nc">hat</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">crop</span><span class="w"> </span><span class="nc">gives</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">components</span><span class="w"> </span><span class="nc">on</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">day</span><span class="err">.</span><span class="w"> </span><span class="err">O</span><span class="nc">wned</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="err">M</span><span class="nc">onica_Model</span><span class="p">,</span>
+<span class="p">//</span><span class="w"> </span><span class="nc">filled</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="nc">crop_to_soil_of</span><span class="w"> </span><span class="nc">at</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">start</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="nc">monica_model_general_step</span><span class="err">.</span>
+<span class="err">C</span><span class="nc">rop_To_Soil</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">has_crop</span><span class="err">:</span><span class="w">            </span><span class="nc">bool</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">being_cleared</span><span class="err">:</span><span class="w">       </span><span class="nc">bool</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">harvested</span><span class="w"> </span><span class="nc">or</span><span class="w"> </span><span class="nc">incorporated</span><span class="w"> </span><span class="nc">today</span>
+<span class="w">    </span><span class="nc">developmental_stage</span><span class="err">:</span><span class="w"> </span><span class="nc">int</span><span class="p">,</span>
+<span class="w">    </span><span class="p">//</span><span class="w"> </span><span class="nc">canopy</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">moisture</span><span class="p">,</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">temperature</span>
+<span class="w">    </span><span class="nc">soil_coverage</span><span class="err">:</span><span class="w">       </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">kc_factor</span><span class="err">:</span><span class="w">           </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">kcb_factor</span><span class="err">:</span><span class="w">          </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">crop_height</span><span class="err">:</span><span class="w">         </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">leaf_area_index</span><span class="err">:</span><span class="w">     </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">aboveground_biomass</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="p">//</span><span class="w"> </span><span class="nc">water</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">moisture</span>
+<span class="w">    </span><span class="nc">reference_evapotranspiration</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">net_radiation</span><span class="err">:</span><span class="w">                </span><span class="nc">f64</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="nc">reference_evapotranspiration</span>
+<span class="w">    </span><span class="nc">remaining_evapotranspiration</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">net_precipitation</span><span class="err">:</span><span class="w">            </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">evaporated_from_intercept</span><span class="err">:</span><span class="w">    </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">rooting_layers</span><span class="err">:</span><span class="w">               </span><span class="nc">int</span><span class="p">,</span>
+<span class="w">    </span><span class="l">transpiration:</span><span class="p"> </span><span class="w">               </span><span class="p">[]</span><span class="nc">f64</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">per</span><span class="w"> </span><span class="nc">layer</span><span class="p">;</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">view</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">crop</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">array</span>
+<span class="w">    </span><span class="p">//</span><span class="w"> </span><span class="nc">nitrogen</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">transport</span>
+<span class="w">    </span><span class="nc">n_uptake_from_layer</span><span class="err">:</span><span class="w">          </span><span class="p">[]</span><span class="nc">f64</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">per</span><span class="w"> </span><span class="nc">layer</span><span class="p">;</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">view</span><span class="w"> </span><span class="nc">like</span><span class="w"> </span><span class="nc">transpiration</span>
+<span class="w">    </span><span class="p">//</span><span class="w"> </span><span class="nc">carbon</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">organic</span>
+<span class="w">    </span><span class="nc">net_primary_production</span><span class="err">:</span><span class="w">       </span><span class="nc">f64</span><span class="p">,</span>
+<span class="err">}</span>
+
+<span class="p">//</span><span class="w"> </span><span class="err">T</span><span class="nc">he</span><span class="w"> </span><span class="nc">crop</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">side</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">automatic</span><span class="w"> </span><span class="nc">irrigation</span><span class="w"> </span><span class="nc">trigger</span><span class="p">,</span><span class="w"> </span><span class="nc">checked</span><span class="w"> </span><span class="nc">in</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">crop</span>
+<span class="p">//</span><span class="w"> </span><span class="nc">step</span><span class="w"> </span><span class="nc">and</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="err">A</span><span class="nc">utomaticIrrigation</span><span class="w"> </span><span class="nc">workstep</span><span class="err">.</span>
+<span class="err">I</span><span class="nc">rrigation_Crop_Window</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">has_crop</span><span class="err">:</span><span class="w">                      </span><span class="nc">bool</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">current_total_temperature_sum</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">heat_sum_irrigation_start</span><span class="err">:</span><span class="w">     </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">heat_sum_irrigation_end</span><span class="err">:</span><span class="w">       </span><span class="nc">f64</span><span class="p">,</span>
+<span class="err">}</span>
+
+<span class="p">//</span><span class="w"> </span><span class="err">F</span><span class="nc">or</span><span class="w"> </span><span class="nc">frost</span><span class="w"> </span><span class="l">kill:</span><span class="p"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">moisture</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">snow</span><span class="w"> </span><span class="nc">and</span><span class="w"> </span><span class="nc">frost</span><span class="w"> </span><span class="nc">state</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">end</span><span class="w"> </span><span class="nc">of</span>
+<span class="p">//</span><span class="w"> </span><span class="nc">yesterday</span><span class="w"> </span><span class="p">(</span><span class="nc">MONICA 3: a callback into the model</span><span class="p">)</span><span class="err">.</span>
+<span class="err">S</span><span class="nc">now_For_Crop</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">snow_depth</span><span class="err">:</span><span class="w">  </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">frost_depth</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="p">,</span>
+<span class="err">}</span>
+
+<span class="p">//</span><span class="w"> </span><span class="err">W</span><span class="nc">hat</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">crop</span><span class="w"> </span><span class="nc">reads</span><span class="w"> </span><span class="nc">from</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">column</span><span class="p">;</span><span class="w"> </span><span class="nc">refreshed</span><span class="w"> </span><span class="nc">right</span><span class="w"> </span><span class="nc">before</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">crop</span>
+<span class="p">//</span><span class="w"> </span><span class="nc">step</span><span class="err">.</span><span class="w"> </span><span class="err">T</span><span class="nc">he</span><span class="w"> </span><span class="nc">layers</span><span class="w"> </span><span class="nc">are</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="l">view:</span><span class="p"> </span><span class="nc">read</span><span class="w"> </span><span class="nc">them</span><span class="p">,</span><span class="w"> </span><span class="nc">never</span><span class="w"> </span><span class="nc">write</span><span class="w"> </span><span class="nc">through</span><span class="w"> </span><span class="nc">them</span><span class="err">.</span>
+<span class="err">S</span><span class="nc">oil_To_Crop</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="l">layers:</span><span class="p"> </span><span class="w">                  </span><span class="p">[]</span><span class="err">S</span><span class="nc">oil_Layer</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">number_of_organic_layers</span><span class="err">:</span><span class="w"> </span><span class="nc">int</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">groundwater_table_layer</span><span class="err">:</span><span class="w">  </span><span class="nc">int</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">surface_water_storage</span><span class="err">:</span><span class="w">    </span><span class="nc">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">snow_depth</span><span class="err">:</span><span class="w">               </span><span class="nc">f64</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">temperature</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="p">(</span><span class="nc">yesterday's</span><span class="p">)</span>
+<span class="w">    </span><span class="nc">surface_temperature</span><span class="err">:</span><span class="w">      </span><span class="nc">f64</span><span class="p">,</span>
+<span class="err">}</span>
+
+<span class="p">//</span><span class="w"> </span><span class="err">W</span><span class="nc">here</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">dead</span><span class="w"> </span><span class="nc">roots</span><span class="w"> </span><span class="nc">go</span><span class="w"> </span><span class="nc">during</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">crop</span><span class="w"> </span><span class="nc">step</span><span class="w"> </span><span class="p">(</span><span class="nc">MONICA 3: a callback into</span>
+<span class="nc">// the model</span><span class="p">);</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">model</span><span class="w"> </span><span class="nc">gives</span><span class="w"> </span><span class="nc">soil</span><span class="w"> </span><span class="nc">organic</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">add_organic_matter</span><span class="err">.</span>
+<span class="err">D</span><span class="nc">ead_Roots_Sink</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="l">data:</span><span class="p"> </span><span class="nc">rawptr</span><span class="p">,</span>
+<span class="w">    </span><span class="l">add:</span><span class="p"> </span><span class="w"> </span><span class="nc">proc</span><span class="p">(</span><span class="nc">data: rawptr, params: ^p.Organic_Matter_Parameters,</span>
+<span class="nc">               layer_to_amount: map[int]f64, n_concentration: f64</span><span class="p">),</span>
+<span class="err">}</span>
+
+<span class="p">//</span><span class="w"> </span><span class="err">T</span><span class="nc">he</span><span class="w"> </span><span class="nc">crop</span><span class="w"> </span><span class="nc">step</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">result</span><span class="w"> </span><span class="p">(</span><span class="nc">MONICA 3: a callback into the model</span><span class="p">);</span><span class="w"> </span><span class="nc">the</span><span class="w"> </span><span class="nc">model</span>
+<span class="p">//</span><span class="w"> </span><span class="nc">adds</span><span class="w"> </span><span class="nc">them</span><span class="w"> </span><span class="nc">to</span><span class="w"> </span><span class="nc">its</span><span class="w"> </span><span class="nc">current</span><span class="w"> </span><span class="nc">events</span><span class="err">.</span>
+<span class="err">C</span><span class="nc">rop_Events</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">emergence</span><span class="p">,</span><span class="w"> </span><span class="nc">anthesis</span><span class="p">,</span><span class="w"> </span><span class="nc">maturity</span><span class="p">,</span><span class="w"> </span><span class="nc">cereal_stem_elongation</span><span class="err">:</span><span class="w"> </span><span class="nc">bool</span><span class="p">,</span>
+<span class="w">    </span><span class="l">stage:</span><span class="p"> </span><span class="nc">int</span><span class="p">,</span><span class="w"> </span><span class="p">//</span><span class="w"> </span><span class="s">"Stage-&lt;stage&gt;"</span><span class="w"> </span><span class="nc">on</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">stage</span><span class="w"> </span><span class="nc">change</span><span class="p">;</span><span class="w"> </span><span class="mi">0</span><span class="err">:</span><span class="w"> </span><span class="nc">none</span>
+<span class="err">}</span>
+</code></pre></div>
+<p>And the use in the model's day (shortened):</p>
+<div class="highlight"><pre><span></span><code><span class="p">//</span><span class="w"> </span><span class="nc">monica_model_crop_step</span>
+<span class="nc">model</span><span class="err">.</span><span class="nc">current_crop_module</span><span class="err">.</span><span class="nc">soil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">shared</span><span class="err">.</span><span class="nc">soil_to_crop_of</span><span class="p">(</span><span class="nc">&amp;model.soil_column</span><span class="p">)</span>
+<span class="nc">events</span><span class="w"> </span><span class="err">:</span><span class="o">=</span><span class="w"> </span><span class="nc">crop</span><span class="err">.</span><span class="nc">crop_module_step</span><span class="p">(</span><span class="nc">model.current_crop_module, ...,</span>
+<span class="nc">    snow_for_crop(&amp;model.soil_moisture</span><span class="p">),</span><span class="w"> </span><span class="nc">monica_model_dead_roots_sink</span><span class="p">(</span><span class="nc">model</span><span class="p">)</span><span class="err">)</span>
+<span class="nc">monica_model_add_crop_events</span><span class="p">(</span><span class="nc">model, events</span><span class="p">)</span>
+
+<span class="p">//</span><span class="w"> </span><span class="nc">monica_model_general_step</span>
+<span class="nc">model</span><span class="err">.</span><span class="nc">crop_to_soil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">crop_to_soil_of</span><span class="p">(</span><span class="nc">model.current_crop_module, model.clear_crop_upon_next_day</span><span class="p">)</span>
+<span class="p">...</span>
+<span class="nc">soil</span><span class="err">.</span><span class="nc">soil_moisture_step</span><span class="p">(</span><span class="nc">&amp;model.soil_moisture, {crop = model.crop_to_soil, ...}</span><span class="p">)</span>
+<span class="nc">soil</span><span class="err">.</span><span class="nc">soil_organic_step</span><span class="p">(</span><span class="nc">&amp;model.soil_organic, tavg, precip, wind, model.crop_to_soil</span><span class="p">)</span>
+<span class="nc">soil</span><span class="err">.</span><span class="nc">soil_transport_step</span><span class="p">(</span><span class="nc">&amp;model.soil_transport, model.crop_to_soil</span><span class="p">)</span>
+</code></pre></div>
+<p>What this gives:</p>
+<ul>
+<li><strong>The interface is in one place, with units.</strong> Bare soil is
+  <code>has_crop = false</code> and zero values, which is what every reader uses as its
+  default.</li>
+<li><strong>The soil components don't depend on the crop module.</strong> They can be
+  tested, run standalone, or swapped with only a <code>Crop_To_Soil</code> (from a file,
+  as <code>monica-module</code> does), and a different crop model only has to fill this
+  struct. The <code>Input</code> structs of the soil temperature and evapotranspiration
+  modules follow the same pattern: <code>gather</code> in <code>soil_temperature_impl.odin</code>
+  and <code>soil_evapotranspiration_impl.odin</code> fills them.</li>
+<li><strong>No callbacks over a global.</strong> Events come back as values, and the snow
+  state is an input of the crop step.</li>
+</ul>
+<p>Why the details are as they are (each keeps the results identical to
+MONICA 3):</p>
+<ul>
+<li><strong>The dead roots go to the soil during the crop step</strong>, between the root
+  system and N uptake, not after the step. Adding organic matter also adds
+  the residue's NH4 and NO3 to the layers, and the crop's N uptake reads the
+  NO3 later in the same step (most crop residue parameter files have
+  non-zero NH4/NO3 contents). Hence a sink the model gives, not a value the
+  step returns.</li>
+<li><strong><code>Crop_To_Soil</code> is filled right before the soil components run</strong>, not at
+  the end of the crop step. Harvest and incorporation happen in worksteps
+  before the step; that day the crop step is skipped, but the soil components
+  still read the harvested crop's last values (N uptake, NPP, rooting
+  layers), while soil moisture treats the crop as absent. <code>has_crop</code> and
+  <code>being_cleared</code> say which is which.</li>
+<li><strong>The per-layer slices are views</strong> of the crop's arrays, valid for the
+  day they are filled; the model owns both the crop and the struct. No daily
+  copy or allocation.</li>
+<li><strong><code>Soil_To_Crop</code> documents what the crop reads.</strong> The soil column is the
+  shared state of the soil, so reading it is legitimate; the struct makes
+  the crop's reads explicit and read-only.</li>
+</ul>
+<h2 id="7-the-soil-components-and-the-model">7. The soil components and the model</h2>
+<p><strong><code>soil_moisture.odin</code> (about 1000 lines): the water balance.</strong>
+Infiltration, percolation with and without groundwater, capillary rise,
+groundwater and backwater replenishment (<code>Soil_Water_Balance</code>). The
+evapotranspiration is a component of its own (<code>Soil_Evapotranspiration</code>,
+<code>soil_evapotranspiration.odin</code>), as are snow and frost (<code>soil_snow.odin</code>,
+<code>soil_frost.odin</code>); <code>Soil_Moisture</code> embeds them. The soil ET0 shares the
+Penman-Monteith formula (<code>fao56_et0</code>, <code>shared/et0.odin</code>) and the radiation
+(<code>crop_radiation</code>) with the crop, with FAO's fixed stomata resistance
+instead of the crop's. The ET can be replaced by Crop2ML modules
+(<code>soil_evapotranspiration_impl.odin</code>).</p>
+<p><strong><code>soil_organic.odin</code> (about 1100 lines) and its components.</strong>
+<code>soil_organic_step</code> runs the processes in order: urea hydrolysis,
+decomposition (<code>soil_organic_mit</code> - the AOM/SOM/SMB pools), volatilisation,
+nitrification, denitrification, N2O production, pool update. Their states
+are embedded in <code>Soil_Organic</code> with <code>using</code>. Urea, volatilisation,
+nitrification, denitrification and N2O have declared inputs
+(<code>soil_nitrogen.odin</code>); adding organic matter (residues, manure, dead roots)
+is in <code>soil_organic_matter.odin</code>. For nitrification, denitrification and N2O
+there are two models each, MONICA's and STICS', chosen once when the model
+is made (a process slot). Decomposition doesn't have declared inputs yet; it
+still takes <code>^Soil_Organic</code> and reads and writes the layers.</p>
+<p><strong><code>soil_column.odin</code> (about 750 lines): shared state plus management.</strong> It
+holds <code>Soil_Layer</code>, the soil state all components share, and the management
+actions on it: automatic irrigation, tillage, N-min and N-demand
+fertilising, delayed fertiliser, top dressing. Open: these actions could
+move into one management component, together with the crop's management,
+that worksteps and automatic rules act through.</p>
+<p><strong>Shared soil state, owners and changes.</strong> A shared soil column is the right
+design: the soil processes and the crop act on the same physical soil, and
+handing the soil state around as copies would gain nothing. What matters is
+who may change which value. <code>Soil_Layer</code>'s fields are grouped by owner
+(<code>Soil_Layer_Properties</code>, <code>Soil_Layer_Water</code>, <code>temperature</code>,
+<code>Soil_Layer_Mineral_N</code>, <code>Soil_Layer_Organic</code>, embedded with <code>using</code>), and
+<code>field_deps.py writers</code> shows who writes each group:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Written during the day by</th>
+<th>Written by management / outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frozen</code></td>
+<td>frost</td>
+<td></td>
+</tr>
+<tr>
+<td><code>water_flux</code></td>
+<td>soil moisture</td>
+<td></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td>soil temperature (or the integrated module)</td>
+<td>tillage</td>
+</tr>
+<tr>
+<td><code>moisture</code></td>
+<td>soil moisture (infiltration, capillary rise, ET, <code>soil_water_apply</code>) or the integrated ET module; intercropping</td>
+<td>irrigation, tillage, the settable output <code>Mois</code></td>
+</tr>
+<tr>
+<td><code>urea</code>, <code>nh4</code>, <code>no2</code></td>
+<td>soil organic's N processes (each through its <code>*_apply</code>); <code>mineral_n_apply</code> with N as rates</td>
+<td>fertilising, tillage</td>
+</tr>
+<tr>
+<td><code>no3</code></td>
+<td>soil organic's N processes <strong>and</strong> soil transport (transport, deposition, crop uptake); <code>mineral_n_apply</code> with N as rates</td>
+<td>fertilising, irrigation, tillage</td>
+</tr>
+<tr>
+<td>SOM/SMB/AOM pools</td>
+<td>soil organic</td>
+<td>tillage, adding organic matter</td>
+</tr>
+</tbody>
+</table>
+<p>"One writer per value" fits values like temperature or the frozen state, but
+not pools: NO3 and NH4 are changed by several processes on the same day, and
+correctly so. The rule that fits both:</p>
+<ul>
+<li><strong>Every state value has one owner</strong> - the component that holds it and keeps
+  it consistent (the soil N processes for NO3 and NH4, soil moisture for the
+  water content, ...).</li>
+<li><strong>Other processes deliver a change, not a new value</strong>, and the owner applies
+  it. The crop works this way: it computes <code>n_uptake_from_layer[]</code> and
+  <code>transpiration[]</code>, and soil transport and soil moisture subtract them; the
+  crop never writes NO3 or the water content itself.</li>
+<li><strong>Management changes the state on purpose, between the days</strong> (worksteps,
+  settable outputs). Ideally it goes through the owner's procedures ("add
+  fertiliser N to layer i") instead of writing fields, so the owner can keep
+  derived values consistent - tillage, which mixes layers and writes nearly
+  everything, is the extreme case. Today the soil column's management
+  actions still write the fields.</li>
+</ul>
+<p>By default the processes change NO3 <em>in sequence</em> - nitrification sees what
+decomposition left, denitrification what nitrification left - as in
+MONICA 3. The alternative, every process delivers a rate and the owner
+limits and applies them once (also Crop2ML's rate/state separation, section
+9), changes the numbers: the order of the floating-point operations and what
+each process sees both change. That is a model change, to be decided and
+validated as such. It exists behind switches, off by default:
+<code>use_mineral_n_as_rates</code> (<code>soil_mineral_n.odin</code>) and <code>use_water_as_rates</code>
+(<code>soil_water_apply</code>); the open decisions are in
+<a href="https://github.com/zalf-rpm/monica/blob/main/docs/open-issues.md"><code>open-issues.md</code></a> (rates behind switches).</p>
+<p><strong><code>monica_model.odin</code> (about 1050 lines).</strong> Mostly orchestration, which is
+its job. Two parts could move out: harvest and incorporation of the crop
+(<code>monica_model_harvest_current_crop</code>) belong to management; CO2, O3 and
+groundwater for the day (<code>co2_for_date</code>, <code>groundwater_depth_for_date</code>, the
+selection in the step) are the day's boundary conditions and could be one
+small component that gives the other components their weather-like inputs.</p>
+<p><strong>Fine as they are:</strong> <code>soil_transport.odin</code> (one purpose: N transport),
+<code>soil_temperature.odin</code> (swappable with the Crop2ML modules),
+<code>soil_snow.odin</code>, <code>soil_frost.odin</code>, the files of <code>crop/hourly</code>. Outside
+<code>core</code>, <code>io</code> and <code>run</code> are large but organised by purpose (output
+definitions, worksteps).</p>
+<h2 id="8-what-explicit-interfaces-cost">8. What explicit interfaces cost</h2>
+<p>The declared inputs and the exchange structs copy data that could be read
+in place. That cost is negligible:</p>
+<ul>
+<li><strong>The model step takes about 20 µs per day</strong> in an optimized build
+  (<a href="https://github.com/zalf-rpm/monica/blob/main/docs/performance.md"><code>performance.md</code></a>); the time goes into the crop's
+  photosynthesis with its exp/log/trig calls, soil organic's per-layer
+  processes and the soil water loops.</li>
+<li><strong>The copies are tiny in comparison.</strong> <code>Crop_To_Soil</code> is about 20 numbers
+  and two slices, <code>Crop_Carry_Over</code> 15 numbers, an <code>*_In</code> struct a few dozen.
+  Copying that takes nanoseconds to tens of nanoseconds - well under 1 % of a
+  day.</li>
+<li><strong>Many runs don't change the ratio.</strong> Regional runs on the servers multiply
+  the cost per day, but the share stays the same.</li>
+</ul>
+<p>What does cost, and what the design avoids:</p>
+<ol>
+<li><strong>Allocations per day</strong> - a <code>make</code>, a growing <code>append</code>, a map insert cost
+   far more than copying a few hundred bytes. The per-layer slices in the
+   exchange structs are views; scalars are copied freely.</li>
+<li><strong>Deep copies of structs with dynamic arrays</strong> (a Crop2ML-style full
+   <code>s</code>→<code>s1</code> of the crop) - they would allocate, and a shallow copy instead
+   shares the arrays (section 5).</li>
+</ol>
+<p>So whether to make an interface explicit is a question of clarity, not of
+speed. A component that gets a small struct by value even reads contiguous
+memory instead of following pointers into a large struct.</p>
+<h2 id="9-crop2mls-s-and-s1-and-rates-and-states">9. Crop2ML's s and s1, and rates and states</h2>
+<h3 id="s-and-s1">s and s1</h3>
+<p>A Crop2ML model gets its state twice: <code>s</code>, today's, which it writes, and
+<code>s1</code>, the previous day's, which it reads. A model unit asks for yesterday's
+value of a state <code>x</code> by naming an input <code>x_t1</code>; the generator turns that into
+a read of <code>s1.x</code> (<code>odinGenerator.py</code>). SiriusQuality's <code>LeafNumber</code>, for
+example, becomes</p>
+<div class="highlight"><pre><span></span><code><span class="nc">s</span><span class="err">.</span><span class="nc">leaf_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">s1</span><span class="err">.</span><span class="nc">leaf_number</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="nc">min</span><span class="p">(</span><span class="nc">a.delta_tt / phyllochron_, 0.999</span><span class="p">)</span>
+</code></pre></div>
+<p>Filling <code>s1</code> is the host's job: before each call to the composite's
+<code>calculate_model</code>, it copies <code>s</code> - still the end state of the previous day -
+into <code>s1</code>.</p>
+<p>In practice <code>s1</code> is optional. None of the packages bound so far (the soil
+temperature and evapotranspiration models in <code>amei/</code>) has a <code>_t1</code> input: they
+read the state <code>x</code> and write <code>x</code> in place, which is MONICA's style too.
+Phenology models typically do use <code>_t1</code>.</p>
+<p><strong>In place, the call order is the dataflow.</strong> With everything updated in
+place, a reader gets the latest value and can't tell whether it is today's
+from upstream or yesterday's because the writer hasn't run yet. As long as
+every reader runs after its writer, that is what is intended. <code>s1</code> (or the
+carry-over struct of section 5) is only needed where a component reads a
+value <em>before</em> that day's writer has run - and the point of making it
+explicit is that it shows: "the development stage uses yesterday's daylength
+factor" is then in a signature, not hidden in the order of the calls.</p>
+<p><strong>How the bindings do it.</strong> Every binding in <code>src/monica/modules/</code> calls
+<code>c2m.copy_state(&amp;b.s1, &amp;b.s, allocator)</code> (<code>src/monica/modules/crop2ml/state.odin</code>)
+right before <code>calculate_model</code>, so a package with <code>_t1</code> inputs works when it
+is added:</p>
+<ul>
+<li>the copy is deep: <code>s1</code>'s lists get their own memory (a plain struct copy
+  would share the arrays, and a model writing <code>s.x[i]</code> would change
+  <code>s1.x[i]</code>);</li>
+<li>it doesn't allocate daily: <code>s1</code>'s lists are allocated on the first day and
+  reused, grown if <code>s</code>'s get longer. A dynamic array keeps the allocator of its
+  first allocation, and MONICA's first module step gets the model's allocator
+  (the later ones a daily scratch arena), so <code>s1</code> lives as long as the module;</li>
+<li>it supports what the Odin generator emits for a State: numbers, bools,
+  strings, dates, fixed arrays, lists of those; anything else panics with the
+  type's name;</li>
+<li>for the current packages it changes nothing (they don't read <code>s1</code>) and costs
+  a copy of a few hundred bytes a day.</li>
+</ul>
+<p>The Python reference (<code>tools/module_reference.py</code>, which checks the generated
+Odin against the generated Python) does the same: before each day, every
+<code>x_t1</code> gets a copy of yesterday's <code>x</code> (<code>carry_t1</code>). PyCrop2ML's own
+<code>test/cyml/odin_reference.py</code> doesn't yet; that would be a change in the
+PyCrop2ML fork.</p>
+<p>Checked with the real generator output: a one-unit package made from
+SiriusQuality's <code>LeafNumber</code> (PyCrop2ML's <code>pheno_pkg</code> example), generated with
+the pinned PyCrop2ML and stepped four days with ΔTT = 25 °C d and a
+phyllochron of 100 °C d leaf-1:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Odin</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>without the copy</td>
+<td>0.999 0.999 0.999 0.999 (<code>s1</code> is zero: the model's zero-phyllochron guard)</td>
+<td>0.25 0.25 0.25 0.25</td>
+</tr>
+<tr>
+<td>with the copy</td>
+<td>0.25 0.5 0.75 1</td>
+<td>0.25 0.5 0.75 1</td>
+</tr>
+</tbody>
+</table>
+<p><code>tests/crop2ml_state_test.odin</code> covers the copy itself (deep, growing and
+shrinking lists, no leaks, the first allocator kept) and a hand-written model
+of the same form. (The full phenology package doesn't generate yet: the Odin
+target has no rule for Python's <code>list.index</code>.)</p>
+<h3 id="rates-and-states">Rates and states</h3>
+<p>Crop2ML's variables are <code>state</code>, <code>rate</code>, <code>auxiliary</code> or <code>exogenous</code> (in our
+packages' metadata: 294, 25, 128 and 155). The categories make the roles
+visible, but Crop2ML doesn't require a parent to do all the integrating:</p>
+<ul>
+<li><strong>within a unit</strong>, it is normal to compute rates and update the state at
+  the end;</li>
+<li><strong>across units</strong>, upstream units deliver rates (fluxes) and one unit, the
+  owner of the state, integrates them - the <code>rate</code> category makes that hand-over
+  visible.</li>
+</ul>
+<p>So the rule is the one of section 7: <em>a state is changed by its owner; the
+others hand over rates.</em> What the separation gains where several processes
+act on the same state:</p>
+<ol>
+<li><strong>The order of the processes doesn't change the result</strong> - all see the
+   state at the start of the day. In place, nitrification sees what
+   decomposition left, and swapping the two changes the numbers.</li>
+<li><strong>Who gets limited is explicit.</strong> When several processes draw from one pool
+   (NO3: denitrification, crop uptake, leaching), the owner sees all demands
+   and can scale them if the pool doesn't suffice. In place, whoever runs
+   first wins and the later ones are capped - a priority nobody decided.</li>
+<li><strong>Mass balances can be checked</strong>: the sum of the rates is the change of
+   the state.</li>
+<li><strong>Swapping a process is easier</strong>: a replacement delivers the same rate.</li>
+</ol>
+<p>Sequential in-place updating isn't simply wrong, though: as operator splitting
+it is an established numerical method, and for fast, tightly coupled processes
+(infiltration and redistribution of water) it can be more stable than summing
+rates computed from the same start state. And moving a part of MONICA from
+sequential updates to summed rates changes its results: a model change, to be
+validated, not a restructuring.</p>
+<p><strong>Where MONICA stands.</strong> Already rate/state, or close:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>crop → soil water</td>
+<td>the crop computes <code>transpiration[]</code> per layer, soil moisture subtracts it from the water content - a hand-over across components</td>
+</tr>
+<tr>
+<td>crop → soil NO3</td>
+<td>the crop computes <code>n_uptake_from_layer[]</code>, soil transport applies it</td>
+</tr>
+<tr>
+<td>soil organic carbon</td>
+<td>decomposition (<code>soil_organic_mit</code>) writes only deltas (<code>som_fast_delta</code>, <code>smb_slow_delta</code>, the AOM pools' deltas), <code>soil_organic_pool_update</code> adds them to the pools at the end and computes the carbon balance - rate/state within a component</td>
+</tr>
+<tr>
+<td>soil N processes</td>
+<td>urea hydrolysis, nitrification, denitrification compute their rates into their state, and their <code>*_apply</code> procedures change the layers</td>
+</tr>
+<tr>
+<td>crop biomass</td>
+<td><code>organ_growth_increment</code> and <code>organ_senescence_increment</code> are the rates, the organ biomass is updated from them in the same procedure</td>
+</tr>
+<tr>
+<td>temperature sums, vernalisation days</td>
+<td>a daily increment added to a sum</td>
+</tr>
+</tbody>
+</table>
+<p>Where the separation changes results, MONICA has it behind switches, off by
+default (MONICA 3's results):</p>
+<ol>
+<li><strong>Soil mineral N (urea, NH4, NO2, NO3)</strong> - <code>use_mineral_n_as_rates</code>
+   (<code>core/soil/soil_mineral_n.odin</code>). By default the pools are changed in
+   place, in sequence: urea hydrolysis adds NH4; decomposition mineralises or
+   immobilises; volatilisation takes NH4, capped at what is there;
+   nitrification moves NH4 to NO2 to NO3; denitrification takes NO3; soil
+   transport then applies the crop's uptake and leaching. Each step is capped
+   at what the previous ones left, so the call order is an undocumented
+   priority. With the switch, each process delivers its demand from the
+   state at the start of the day, and the owner (<code>mineral_n_apply</code>) limits
+   and applies them under one explicit rule, described in the file's header.</li>
+<li><strong>Soil water within the day</strong> - <code>use_water_as_rates</code>. The transport part
+   (infiltration, percolation) stays deliberate operator splitting; the
+   losses and the capillary rise after it are computed from the same state,
+   limited and applied by <code>soil_water_apply</code> (<code>core/soil/soil_moisture.odin</code>).</li>
+</ol>
+<p>What is open about both (validation data, the sharing rule) is in
+<a href="https://github.com/zalf-rpm/monica/blob/main/docs/open-issues.md"><code>open-issues.md</code></a>. The crop's internals are mostly rate →
+state within a unit, which is fine; their questions are the previous-day
+reads (section 5) and ownership (section 4), not rates.</p>
+<h2 id="10-declared-interfaces-global-map-parameter-lists-or-something-between">10. Declared interfaces: global map, parameter lists, or something between</h2>
+<p>Sub-structs embedded with <code>using</code> only <em>sort</em> the crop's fields: a component
+that reads <code>cm.leaf_area_index</code> through <code>^Crop_Module</code> declares nothing, and
+an adapted algorithm that suddenly needs another component's value just
+reads it - nothing shows that a dependency was added. This section explains
+how MONICA declares inputs and outputs inside the crop (and the soil
+components) without either of two extremes.</p>
+<h3 id="the-two-extremes">The two extremes</h3>
+<p><strong>A global variable map (Simplace).</strong> As far as we know Simplace's design, a
+component declares every variable it uses - name, type, unit, range,
+description, role (constant, input, output, state, rate) - and reaches other
+values only through these declarations, linked by name in the solution file;
+transformers adapt outputs to inputs through the same map. Its strength is that
+the declaration <em>is</em> the access mechanism, so it can't drift from the code, and
+users recombine components without recompiling. The costs: every access is a
+lookup, a missing producer is found at load time instead of compile time, and
+the call order still decides whether a reader sees today's or yesterday's value
+(section 9).</p>
+<p><strong>Everything as parameters and return values.</strong> The compiler checks every
+dependency, and a signature says exactly what a procedure takes and changes.
+At the granularity of single procedures, though, the signatures get long, every
+new dependency has to be threaded through several call levels, and the
+plumbing outweighs the physics.</p>
+<p>MONICA doesn't connect components dynamically, so it doesn't need the map's
+runtime flexibility; what it takes from Simplace is the <em>self-description</em>.</p>
+<h3 id="input-state-and-output-per-component-wired-in-one-place">Input, state and output per component, wired in one place</h3>
+<p>MONICA declares at the level of the components (section 4), not of single
+procedures. Phenology, for example (shortened, tags as in the code):</p>
+<div class="highlight"><pre><span></span><code><span class="p">//</span><span class="w"> </span><span class="err">W</span><span class="nc">hat</span><span class="w"> </span><span class="nc">phenology_development</span><span class="w"> </span><span class="nc">reads</span><span class="w"> </span><span class="nc">on</span><span class="w"> </span><span class="nc">a</span><span class="w"> </span><span class="nc">day</span><span class="err">.</span>
+<span class="err">P</span><span class="nc">henology_In</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">mean_air_temperature</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"°C"</span><span class="p"> </span><span class="l">src:"weather"`</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">soil_temperature_top</span><span class="err">:</span><span class="w"> </span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"°C"</span><span class="p"> </span><span class="l">src:"soil"`</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">water_stress</span><span class="err">:</span><span class="w">         </span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"0-1"</span><span class="p"> </span><span class="l">src:"Water_Uptake"</span><span class="p"> </span><span class="l">lag:"1d"`</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">n_stress</span><span class="err">:</span><span class="w">             </span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"0-1"</span><span class="p"> </span><span class="l">src:"N_Status"</span><span class="p"> </span><span class="l">lag:"1d"`</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">day_length_factor</span><span class="err">:</span><span class="w">    </span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"0-1"</span><span class="p"> </span><span class="l">src:"Phenology"</span><span class="p"> </span><span class="l">lag:"1d"`</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">oxygen_deficit</span><span class="err">:</span><span class="w">       </span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"0-1"</span><span class="p"> </span><span class="l">src:"Stress"`</span><span class="p">,</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="err">}</span>
+
+<span class="p">//</span><span class="w"> </span><span class="err">O</span><span class="nc">wned</span><span class="w"> </span><span class="nc">and</span><span class="w"> </span><span class="nc">persistent</span><span class="p">;</span><span class="w"> </span><span class="nc">written</span><span class="w"> </span><span class="nc">only</span><span class="w"> </span><span class="nc">by</span><span class="w"> </span><span class="nc">phenology</span><span class="err">'</span><span class="nc">s</span><span class="w"> </span><span class="nc">procedures</span><span class="err">.</span>
+<span class="err">C</span><span class="nc">rop_Phenology</span><span class="w"> </span><span class="err">::</span><span class="w"> </span><span class="nc">struct</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">developmental_stage</span><span class="err">:</span><span class="w">     </span><span class="nc">int</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">current_temperature_sum</span><span class="err">:</span><span class="w"> </span><span class="p">[</span><span class="err">dynamic</span><span class="p">]</span><span class="nc">f64</span><span class="w"> </span><span class="err">`</span><span class="l">unit:"°C</span><span class="p"> </span><span class="nc">d</span><span class="s">"`,</span>
+<span class="s">    vernalization_days:      f64 `unit:"</span><span class="nc">d</span><span class="s">"`,</span>
+<span class="s">    ...</span>
+<span class="s">}</span>
+
+<span class="s">phenology_development :: proc(ph: ^Crop_Phenology, ps: ^p.Crop_Parameters,</span>
+<span class="s">    input: Phenology_In) -&gt; (reset_perennial: bool, irregular: bool) {...}</span>
+</code></pre></div>
+<p><code>crop_module_step</code> is the "solution file" - as code the compiler checks: it
+fills each <code>*_In</code> from the weather, <code>Soil_To_Crop</code>, the carry-over and the
+other components' states, and calls the components in order. The names
+follow <a href="../CONVENTIONS/"><code>CONVENTIONS.md</code></a> §9b: state <code>Crop_&lt;Component&gt;</code>,
+inputs <code>&lt;Process&gt;_In</code>, procedures <code>&lt;component&gt;_&lt;process&gt;(state, params,
+input)</code>; <code>input</code>, not <code>in</code>, which is an Odin keyword.</p>
+<ul>
+<li><strong>The declaration is the signature.</strong> A component sees its <code>In</code>, its own
+  state and its parameters, nothing else. A new dependency is one field in
+  <code>In</code> and one wiring line in the step - visible in the diff and in one
+  predictable place, instead of a hidden read or a parameter threaded through
+  three call levels.</li>
+<li><strong>Reading another component's state is free and enforced.</strong> Odin parameters
+  are immutable, and large structs are passed by reference internally, so a
+  component that gets a struct by value can't write it, at no cost. Caveat:
+  slices and dynamic arrays inside such a struct can still be written
+  element-wise; read them, never write through them.</li>
+<li><strong>Inside a component, no ceremony.</strong> Its helper procedures share its state
+  freely and take scalars; that is cohesion, not coupling. The question "who
+  reads what" matters between components, so that is where it is declared.</li>
+<li><strong>Metadata in struct tags.</strong> Units, the source component (<code>src</code>), the lag
+  (<code>lag:"1d"</code>) and optionally the role (<code>cat</code>: state, rate, auxiliary - the
+  Crop2ML categories of section 9) are field tags, which <code>core:reflect</code> reads
+  at runtime (<code>reflectpath</code> resolves the outputs by reflection the same way).
+  From this one source, <a href="../components/"><code>components.md</code></a> - the dependency
+  graph, the states and inputs - is generated instead of drawn by hand.</li>
+<li><strong>Checked.</strong> Odin doesn't warn about struct fields nobody reads.
+  <code>pixi run check-components</code> (<code>tools/component_check.py</code>) reports <code>In</code>
+  fields a component never reads, same-day inputs filled before their source
+  runs, <code>lag:"1d"</code> inputs that don't come from the carry-over, fields filled
+  from another component than their <code>src</code>, and unit mismatches.</li>
+</ul>
+<p>This changes only where a value comes from, not the floating-point operations
+or their order, so the components give the same results as MONICA 3's
+procedures. A new component - an alternative canopy model, say - is written
+in this form from the start: its <code>In</code> says which phenology, growth and
+weather values it needs, and it can be offered as an alternative in a
+process slot (<a href="../process-slots/"><code>process-slots.md</code></a>).</p>
+<h3 id="the-order-of-evaluation">The order of evaluation</h3>
+<p>Three ways to handle it, from compatible to not:</p>
+<ol>
+<li><strong>In place, with the order made explicit</strong> - MONICA's way: the
+   carry-over struct (section 5) holds yesterday's values, the <code>lag</code> tags
+   mark every feedback, and <code>check-components</code> confirms that same-day edges
+   follow the call order. Identical to MONICA 3.</li>
+<li><strong>A derived order.</strong> Components declare their same-day inputs, and the
+   order is the topological sort of the graph. The results stay the same only
+   while the derived order equals the current one; mainly a tooling question,
+   not done.</li>
+<li><strong>Two-phase rate/integrate</strong>, as in DSSAT's CSM (<code>RATE</code>, then <code>INTEGR</code>):
+   every component computes rates from the state at the start of the day, then
+   each owner integrates. The order stops mattering, mass balances can be
+   checked, and competing claims on a pool are limited explicitly (section 9).
+   This changes the results, so MONICA uses it only behind switches, for soil
+   mineral N and soil water (section 9).</li>
+</ol>
+<h3 id="designs-not-taken-up">Designs not taken up</h3>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Gain</th>
+<th>Same results?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The perennial reset swaps a parameter reference instead of replacing the contents of <code>crop_params</code></td>
+<td>parameters stay immutable during a step (section 4)</td>
+<td>probably</td>
+</tr>
+<tr>
+<td>Unit-carrying types (<code>Kg_Per_Ha :: distinct f64</code>)</td>
+<td>unit mismatches become compile errors</td>
+<td>yes, but many casts; worth it at component boundaries at most (the unit tags and <code>check-components</code> cover part of it)</td>
+</tr>
+<tr>
+<td>Global rate/integrate split (above, 3)</td>
+<td>results independent of the order</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Many sites per process, per-layer data as struct-of-arrays (<code>#soa</code>)</td>
+<td>throughput for regional and HPC runs</td>
+<td>per site yes, but a big restructuring</td>
+</tr>
+<tr>
+<td>A declarative model description generating structs, wiring and docs (Crop2ML taken all the way)</td>
+<td>one source of truth</td>
+<td>in principle, but replaces handwritten code</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
