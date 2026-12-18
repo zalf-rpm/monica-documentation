@@ -181,20 +181,9 @@ A legacy version of the documentation is preserved in the [GitLab MONICA documen
 
 ---
 
-### Mailing List & Google Group
-
-The MONICA Google Group is available for discussions and questions:
-[https://groups.google.com/g/zalf-rpm-monica](https://groups.google.com/g/zalf-rpm-monica)
-
-Messages can be read publicly. Membership approval is required before posting.
-
-When asking for help, include the MONICA version, operating system, execution method, relevant error messages, and a minimal example if possible.
-
----
-
 ### Bug Reports & Feature Requests
 
-Use the [MONICA GitHub issue tracker](https://github.com/zalf-rpm/monica/issues) to report reproducible bugs, suggest improvements, or request features.
+Use the [MONICA GitHub issue tracker](https://github.com/zalf-rpm/monica/issues) to ask questions, report reproducible bugs, suggest improvements, or request features.
 
 Before opening an issue, search the existing issues to see whether the problem has already been reported.
 
@@ -231,8 +220,7 @@ MONICA is developed and maintained by the Research Platform [**Simulation and Da
 
 Use the following project channels:
 
-- General questions and discussions: [MONICA Google Group](https://groups.google.com/g/zalf-rpm-monica)
-- Bugs and feature requests: [GitHub issue tracker](https://github.com/zalf-rpm/monica/issues)
+- Questions, bugs and feature requests: [GitHub issue tracker](https://github.com/zalf-rpm/monica/issues)
 - Source code contributions: [GitHub pull requests](https://github.com/zalf-rpm/monica/pulls)
 
 Authors:
