@@ -39,6 +39,10 @@ markdown_extensions:
   - attr_list
   - md_in_html
 
+# The Developers tab: documents of the code repository (hooks/developer_docs.py)
+hooks:
+  - hooks/developer_docs.py
+
 plugins:
   - search
   # llms.txt (https://llmstxt.org) for AI agents, and a Markdown copy of every

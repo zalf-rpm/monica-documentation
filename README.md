@@ -38,6 +38,22 @@ Generate the static documentation:
 mkdocs build
 ```
 The static site will be created in the `site/` directory.
+
+### The Developers tab
+The tab "Developers" shows documents of the code repository
+([zalf-rpm/monica](https://github.com/zalf-rpm/monica), `docs/`): the
+architecture, the components, the conventions, ... They are not copied here.
+`hooks/developer_docs.py` reads them at build time from a checkout of the
+code repository, given by `MONICA_CODE_DIR`, and links into the source code
+lead to GitHub. Without `MONICA_CODE_DIR` the site builds without the tab.
+Locally:
+```
+MONICA_CODE_DIR=~/GitHub/monica mkdocs serve
+```
+In CI the deploy of MONICA 4 checks the code repository out at the ref in
+`.github/workflows/ci.yml` (`main-next` until the code repository's switch,
+then `main`). Which documents the tab shows: `PAGES` in the hook.
+
 ## Versions
 
 The site has a version selector ([mike](https://github.com/jimporter/mike)):
