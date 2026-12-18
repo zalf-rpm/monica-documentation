@@ -1,9 +1,15 @@
+# The site has versions (mike, https://github.com/jimporter/mike):
+#   master    -> MONICA 4, version "4.0" with the alias "latest" (the default)
+#   monica-3  -> MONICA 3 (the C++ versions up to 3.7.x), version "3.7"
+# Each is deployed into its own directory of gh-pages; the version selector at
+# the top of each page switches between them. README.md, "Versions".
 name: ci
 on:
   push:
     branches:
       - master
       - main
+      - monica-3
 permissions:
   contents: write
 jobs:
@@ -11,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # mike commits to gh-pages
       - name: Configure Git Credentials
         run: |
           git config user.name github-actions[bot]
@@ -25,5 +33,40 @@ jobs:
           path: ~/.cache
           restore-keys: |
             mkdocs-material-
-      - run: pip install mkdocs-material
-      - run: mkdocs gh-deploy --force
+      - run: pip install mkdocs-material mkdocs-llmstxt mike
+      # The Developers tab shows docs of the code repository at this ref
+      # (hooks/developer_docs.py). After the switch of the code repository:
+      # main; for a release: its tag.
+      - name: The code repository's docs
+        if: github.ref_name == 'master' || github.ref_name == 'main'
+        uses: actions/checkout@v4
+        with:
+          repository: zalf-rpm/monica
+          ref: main-next
+          path: monica-code
+          sparse-checkout: docs
+      - name: Where the Developers tab finds them
+        if: github.ref_name == 'master' || github.ref_name == 'main'
+        run: |
+          echo "MONICA_CODE_DIR=$GITHUB_WORKSPACE/monica-code" >> $GITHUB_ENV
+          echo "MONICA_CODE_REF=main-next" >> $GITHUB_ENV
+      - name: Deploy MONICA 4 (the default version)
+        if: github.ref_name == 'master' || github.ref_name == 'main'
+        run: |
+          mike deploy --push --update-aliases 4.0 latest
+          mike set-default --push latest
+      # Agents look for /llms.txt at the site's root (https://llmstxt.org); mike
+      # puts it into the version's directory. Its links are absolute (latest/).
+      - name: llms.txt at the site's root
+        if: github.ref_name == 'master' || github.ref_name == 'main'
+        run: |
+          git checkout gh-pages
+          cp latest/llms.txt llms.txt
+          git add llms.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "llms.txt at the root, from latest/llms.txt"
+            git push origin gh-pages
+          fi
+      - name: Deploy MONICA 3
+        if: github.ref_name == 'monica-3'
+        run: mike deploy --push 3.7
