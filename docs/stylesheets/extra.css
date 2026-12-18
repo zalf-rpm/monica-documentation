@@ -17,3 +17,16 @@
   -webkit-mask-image: var(--md-admonition-icon--research);
           mask-image: var(--md-admonition-icon--research);
 }
+
+/* Wider pages on wide screens (Material: 61rem), and tabs that wrap to a
+   second row instead of being cut off at the right edge. */
+.md-grid {
+  max-width: 80rem;
+}
+.md-tabs__list {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.md-tabs__item {
+  white-space: nowrap;
+}
